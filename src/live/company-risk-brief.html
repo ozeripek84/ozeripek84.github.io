@@ -1,0 +1,20 @@
+      <div class="try__head">
+        <h2>Does the source really say that?</h2>
+        <p>A small model summed up ten yearly reports in 170 sentences, each with the passage it cites. The check reads both and throws out what the passage does not say. Every square is a sentence.</p>
+        <div class="try__days" role="group" aria-label="Sentences to try"></div>
+      </div>
+      <form aria-label="The check and one sentence">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="switch"><input type="checkbox" role="switch" name="on" checked> Check every sentence</label>
+        <label class="try__ask">Sentence <select name="which"></select></label>
+        <label class="try__ask">Change a number in it <textarea name="text" rows="4" maxlength="400" autocomplete="off" spellcheck="false"></textarea></label>
+        <div class="actions"><button class="chip" type="button" data-do="undo">As written</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The sentences are loading.</p>
+        <div class="squares squares--small" aria-hidden="true"></div>
+        <p class="queue__key"><span class="queue__on"><b></b> supported, kept</span> <span class="squares__won"><b></b> unsupported, stopped</span> <span class="queue__off"><b></b> supported, thrown out</span> <span class="squares__gone"><b></b> unsupported, got through</span></p>
+        <ul class="notes notes--one"><li></li></ul>
+        <ol class="gates"></ol>
+        <figcaption>Written by a model with 4 billion parameters about reports filed with the SEC in 2024 and 2025; the links open the originals. A sentence can be wrong, that is the point here. The labels came from an AI assistant that did not see what the check said. Not investment advice.</figcaption>
+      </figure>

@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -86,5 +86,9 @@ if (files.finance) {
   for (const [p, v] of want.printed) if (amount(p) !== v && !(amount(p) === 0 && v === 0)) wrong.push({ p, v, got: amount(p) });
   for (const [n, v] of want.signs) if (signed(n, -5) !== v) wrong.push({ n, v });
   report('finance', want.sums.length + want.printed.length + want.signs.length, wrong);
+}
+if (files.brief) {
+  const { missing } = await import(here('company-risk-brief/logic.js')), { rows } = read(here('company-risk-brief/data.json')), want = read(files.brief);
+  report('brief', want.length, want.map(([i, text, out]) => ({ i, text, out, got: missing(text, rows[i]) })).filter((r) => !same(r.out, r.got)));
 }
 process.exit(bad ? 1 : 0);

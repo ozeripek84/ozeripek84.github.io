@@ -141,6 +141,8 @@
     "problem": "Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites.",
     "group": "data",
     "headline": {"show": "15 of 20", "text": "unsupported sentences stopped, at the price of 33 of 150 good ones"},
+    "runs": "the check of every number in a sentence, the same results as the Python version on 2,210 comparisons, and the counting",
+    "recorded": "the 170 sentences, the verdicts of the small checker model and the labels",
     "fields": ["genai", "ml"],
     "measure": "What the check did to 170 written sentences",
     "bars": [

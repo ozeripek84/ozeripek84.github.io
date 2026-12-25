@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company-Risk-Brief-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Company-Risk-Brief-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/company-risk-brief/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/company-risk-brief/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=e52f1034">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--data top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Company-<wbr>Risk-<wbr>Brief-<wbr>RAG</h1>
+      <p class="lead">Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Company-Risk-Brief-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="brief" role="img" aria-label="Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin"><img src="../../posters/brief.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--data">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Does the source really say that?</h2>
+        <p>A small model summed up ten yearly reports in 170 sentences, each with the passage it cites. The check reads both and throws out what the passage does not say. Every square is a sentence.</p>
+        <div class="try__days" role="group" aria-label="Sentences to try"></div>
+      </div>
+      <form aria-label="The check and one sentence">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="switch"><input type="checkbox" role="switch" name="on" checked> Check every sentence</label>
+        <label class="try__ask">Sentence <select name="which"></select></label>
+        <label class="try__ask">Change a number in it <textarea name="text" rows="4" maxlength="400" autocomplete="off" spellcheck="false"></textarea></label>
+        <div class="actions"><button class="chip" type="button" data-do="undo">As written</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The sentences are loading.</p>
+        <div class="squares squares--small" aria-hidden="true"></div>
+        <p class="queue__key"><span class="queue__on"><b></b> supported, kept</span> <span class="squares__won"><b></b> unsupported, stopped</span> <span class="queue__off"><b></b> supported, thrown out</span> <span class="squares__gone"><b></b> unsupported, got through</span></p>
+        <ul class="notes notes--one"><li></li></ul>
+        <ol class="gates"></ol>
+        <figcaption>Written by a model with 4 billion parameters about reports filed with the SEC in 2024 and 2025; the links open the originals. A sentence can be wrong, that is the point here. The labels came from an AI assistant that did not see what the check said. Not investment advice.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the check of every number in a sentence, the same results as the Python version on 2,210 comparisons, and the counting.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the 170 sentences, the verdicts of the small checker model and the labels.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">What the check did to 170 written sentences</p>
+      <ul class="bars">
+        <li class="mine"><span>Unsupported sentences stopped</span><span class="value">15 of 20</span><span class="bar" style="--v:0.7500"></span></li>
+        <li><span>The price: good sentences lost</span><span class="value">33 of 150</span><span class="bar" style="--v:0.2200"></span></li>
+      </ul>
+      <p>Sentences that their own source supports rose from 88% to 96%. Ten companies, and the labels came from an AI assistant, not from people.</p>
+      <p class="tech">Built with Qdrant hybrid search, LangChain, verifier model on ONNX, comparison of years in code, CI quality gate.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Company-Risk-Brief-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--data" href="../financial-reports-multimodal/"><img src="../../posters/finance.webp" alt="" width="1200" height="640" loading="lazy"><b>Financial-<wbr>Reports-<wbr>Multimodal-<wbr>RAG</b></a>
+    <a class="more__link group--data" href="../text2sql-analyst/"><img src="../../posters/sql.webp" alt="" width="1200" height="640" loading="lazy"><b>Text2SQL-<wbr>Analyst-<wbr>RAG</b></a>
+    <a class="more__link group--agents" href="../agent-memory/"><img src="../../posters/memory.webp" alt="" width="1200" height="640" loading="lazy"><b>Agent-<wbr>Memory-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../knowledge-freshness/"><img src="../../posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"><b>Knowledge-<wbr>Freshness-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>
