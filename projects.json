@@ -71,6 +71,20 @@
     "tech": ["MCP server", "search agents", "GraphRAG", "networkx", "paired tests"]
   },
   {
+    "repo": "Company-Risk-Brief-RAG",
+    "scene": "brief",
+    "scene_text": "Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin",
+    "problem": "Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites.",
+    "fields": ["genai", "ml"],
+    "measure": "What the check did to 170 written sentences",
+    "bars": [
+      {"label": "Unsupported sentences stopped", "value": 15, "of": 20, "show": "15 of 20", "mine": true},
+      {"label": "The price: good sentences lost", "value": 33, "of": 150, "show": "33 of 150"}
+    ],
+    "note": "Sentences that their own source supports rose from 88% to 96%. Ten companies, and the labels came from an AI assistant, not from people.",
+    "tech": ["Qdrant hybrid search", "LangChain", "verifier model on ONNX", "comparison of years in code", "CI quality gate"]
+  },
+  {
     "repo": "Agent-Memory-RAG",
     "scene": "memory",
     "scene_text": "Chat bubbles become cards in a box; the card for Rome replaces the one for Paris",

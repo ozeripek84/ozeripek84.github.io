@@ -142,7 +142,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 
 @media (min-width: 64.01rem) {
   /* the first card shown is wide; when that leaves an odd card at the end, the last one is wide too */
-  .projects:has(#f-all:checked) .card:first-child, .projects:has(#f-genai:checked) :nth-child(1 of .genai), .projects:has(#f-genai:checked) :nth-last-child(1 of .genai), .projects:has(#f-ml:checked) :nth-child(1 of .ml), .projects:has(#f-automation:checked) :nth-child(1 of .automation) {
+  .projects:has(#f-all:checked) .card:first-child, .projects:has(#f-genai:checked) :nth-child(1 of .genai), .projects:has(#f-ml:checked) :nth-child(1 of .ml), .projects:has(#f-automation:checked) :nth-child(1 of .automation), .projects:has(#f-all:checked) .end-all, .projects:has(#f-genai:checked) .end-genai, .projects:has(#f-ml:checked) .end-ml, .projects:has(#f-automation:checked) .end-automation {
     grid-column: 1 / -1; grid-template: auto 1fr / minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); padding-top: var(--space-xl);
     & .scene { grid-row: 1 / -1; align-self: center; }
     & h3 { font-size: calc(var(--text-title) * 1.35); }

@@ -22,7 +22,13 @@ def scene(name, text, bars=None):
             f'<img src="posters/{name}.webp" alt="" width="1200" height="640" loading="lazy"></div>')
 
 
-def project(p, i):
+def ends(projects):
+    """the last card of a view is wide when the wide first card leaves an odd number behind it"""
+    views = {"all": projects, **{k: [p for p in projects if k in p["fields"]] for k in FIELDS}}
+    return [(k, v[-1]["repo"]) for k, v in views.items() if len(v) % 2 == 0]
+
+
+def project(p, i, last):
     unknown = set(p["fields"]) - set(FIELDS)
     if unknown:
         sys.exit(f'{p["repo"]}: unknown field {unknown}')
@@ -32,7 +38,7 @@ def project(p, i):
     toy = scene(own, p["scene_text"]) if own else scene(
         "jars", p["measure"], [{"v": b["value"] / b["of"], "mine": b.get("mine", False)} for b in p["bars"]])
     return "\n".join([
-        f'    <article class="card tint-{i % 6 + 1} {" ".join(p["fields"])}{" card--lost" if lost else ""}">',
+        f'    <article class="card tint-{i % 6 + 1} {" ".join(p["fields"])}{" card--lost" if lost else ""}{"".join(f" end-{k}" for k, repo in last if repo == p["repo"])}">',
         f"      {toy}",
         '      <div class="card__text">',
         f'        <h3><a href="{OWNER}{p["repo"]}">{escape(p["repo"]).replace("-", "-<wbr>")}</a></h3>',
@@ -76,7 +82,7 @@ def build():
         lost=sum(bool(p.get("lost")) for p in projects),
         portrait=portrait(),
         filters=filters(projects),
-        projects="\n".join(project(p, i) for i, p in enumerate(projects)),
+        projects="\n".join(project(p, i, ends(projects)) for i, p in enumerate(projects)),
     )
 
 

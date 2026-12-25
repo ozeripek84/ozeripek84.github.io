@@ -117,6 +117,30 @@ export const scenes = {
     };
   } },
 
+  // Company-Risk-Brief-RAG: every sentence goes through the scanner; what the reports do not say ends in the bin
+  brief: { still: 6.95, fov: 23, look: [0, 1.35, 0], build(g) {
+    ['2023', '2024', '2025'].forEach((y, i) => { const b = put(g, group(), -2.75 + [0.06, -0.08, 0.03][i], 0.24 + i * 0.47, 0); b.rotation.y = [0.12, -0.06, 0.08][i]; put(b, box(1.75, 0.45, 1.3, [C.lilac, C.sky, C.cobalt][i], 0.07)); put(b, box(1.66, 0.31, 1.3, C.white, 0.03), 0.07, 0, 0.02); put(b, plate(y, 0.72, 0.29, C.butter, { size: 0.21, d: 0.05, r: 0.06 }), -0.1, 0, 0.7); });
+    for (const z of [-0.75, 0.75]) put(g, box(0.34, 2.3, 0.24, C.white, 0.1), -0.15, 1.15, z); put(g, box(0.46, 0.42, 1.8, C.white, 0.14), -0.15, 2.4, 0);
+    const lamp = new T.MeshStandardMaterial({ roughness: 0.35 }); put(g, ball(0.17, lamp), -0.15, 2.72, 0);
+    const beam = put(g, mesh(new T.BoxGeometry(0.05, 1.9, 1.3), glass({ color: 0x7fe8c4, opacity: 0.35 })), -0.15, 1.2, 0); beam.castShadow = false;
+    const bin = put(g, mesh(new T.CylinderGeometry(0.62, 0.46, 0.86, 40, 1, true), C.ink, { side: T.DoubleSide }), 0.95, 0.44, 0.95); put(g, cyl(0.46, 0.06, C.ink), 0.95, 0.04, 0.95); bin.receiveShadow = false;
+    const sheet = put(g, slab(1.95, 2.6, C.white, { d: 0.08, r: 0.12 }), 2.75, 1.4, -0.25); put(g, box(0.8, 0.12, 0.7, C.ink, 0.05), 2.75, 0.06, -0.3); put(sheet, box(0.95, 0.17, 0.06, C.ink, 0.03), -0.32, 1, 0.09);
+    const kind = [1, 0, 1, 1, 0, 1], slot = [0, 0, 1, 2, 0, 3], plain = new T.Color(C.grey), good = new T.Color(C.cobalt), bad = new T.Color(C.coral);
+    const strips = kind.map((_, i) => put(g, box([1.5, 1.3, 1.25, 1.45, 1.4, 1.1][i], 0.24, 0.14, new T.MeshStandardMaterial({ roughness: 0.4 }), 0.07)));
+    return (t) => {
+      const p = (t / 10) % 1; let light = 0;
+      strips.forEach((m, i) => {
+        const k = clamp((p - 0.02 - i * 0.115) / 0.27), a = s(k, 0, 0.46), b = s(k, 0.52, 1), ok = kind[i], y = 1.86 - slot[i] * 0.42;
+        const x0 = lerp(-2.7, -0.15, a), y0 = lerp(1.55, 1.35, a) + 0.75 * arc(a);
+        if (ok) { m.position.set(lerp(x0, 2.75 - 0.79 + m.geometry.parameters.width / 2, b), lerp(y0, y, b) + 0.5 * arc(b), lerp(0.1, -0.12, b)); m.rotation.set(0, 0.5 * arc(a), 0); }
+        else { m.position.set(lerp(x0, 0.95, s(b, 0, 0.6)), lerp(y0, 0.3, b * b) + 0.45 * arc(b), lerp(0.1, 0.95, b)); m.rotation.set(0, 0.5 * arc(a), -1.45 * b); }
+        m.material.color.lerpColors(plain, ok ? good : bad, s(k, 0.4, 0.5)); if (k > 0.4 && k < 0.8) light = ok ? 1 : -1;
+        size(m, pop(s(k, 0, 0.1)) * (ok ? 1 - s(p, 0.93, 0.98) : 1 - s(b, 0.9, 1)));
+      });
+      lamp.color.set(light < 0 ? C.coral : light > 0 ? C.mint : C.white); beam.material.color.set(light < 0 ? C.coral : 0x7fe8c4);
+    };
+  } },
+
   // Agent-Memory-RAG: talk goes in, dated cards come out; a newer card strikes the old one
   memory: { still: 6.6, build(g) {
     const talk = range(4).map((i) => put(g, bubble(['I moved', 'to Rome', 'my cat', 'on Friday'][i], 1.75, 0.62, i % 2 ? C.white : C.lilac, { size: 0.3 })));
