@@ -194,7 +194,7 @@ export const scenes = {
   // Live models, bank fraud: cards wait in a row, riskiest first; the glass checks as many as the day allows and the visitor's card moves to its place
   // a coin per answer drops on the pile of a loan; the pile must reach over the bar
   credit: { still: 3.1, yaw: -0.16, look: [0, 1.7, 0], build(g) {
-    const N = 7, H = 0.27, X = [-2.5, 0, 2.5], TOP = [6, 3, 5], INK = [C.butter, C.mint, C.lilac];
+    const N = 7, H = 0.27, X = [-2.5, 0, 2.5], TOP = [6, 3, 2], INK = [C.butter, C.mint, C.lilac];
     put(g, box(7.8, 0.3, 2.7, C.white, 0.14), 0, 0.15, 0);
     const bar = put(g, box(7.4, 0.09, 0.09, C.coral, 0.04), 0, 1.5, 0.75);
     for (const x of [-3.7, 3.7]) put(g, box(0.16, 1.5, 0.16, C.ink, 0.05), x, 0.95, 0.75);
