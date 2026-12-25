@@ -50,10 +50,10 @@ for (const [name, [min, mid, max]] of Object.entries({ wind: model.limits.wind, 
 }
 form.addEventListener('input', () => { stop(); draw(); });
 
-// "Start demo": the weather of a dark January day turns into a windy Sunday in May, and the price follows.
+// "Start the model": the weather of a dark January day turns into a windy Sunday in May, and the price follows.
 const from = { wind: 3, solar: 1, load: 63, price: 110 }, to = { wind: 35, solar: 14, load: 44, price: 70 }, button = $('.try__start');
 let run = 0;
-function stop() { cancelAnimationFrame(run); run = 0; button.textContent = 'Start demo'; }
+function stop() { cancelAnimationFrame(run); run = 0; button.textContent = 'Start the model'; }
 export function play(toggle) {
   if (run) return toggle && stop();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (const k in to) form.elements[k].value = to[k]; form.elements.day.value = 'sunday'; form.elements.month.value = 5; return draw(); }
