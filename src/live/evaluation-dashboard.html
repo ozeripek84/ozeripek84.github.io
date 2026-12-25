@@ -1,0 +1,20 @@
+      <div class="try__head">
+        <h2>Did the change make it worse?</h2>
+        <p>Two recorded runs of one assistant, one square per question. The gate stops a release only when the drop is more than chance. Click squares to break answers and see when it shuts.</p>
+        <div class="try__days" role="group" aria-label="Comparisons to try"></div>
+      </div>
+      <form aria-label="Two runs to compare">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Assistant <select name="system"></select></label>
+        <label class="try__ask">Before the change <select name="before"></select></label>
+        <label class="try__ask">After the change <select name="after"></select></label>
+        <label>At least this many right <output></output><input type="range" name="least" min="0" max="95" step="5" value="75"></label>
+        <div class="actions"><button class="chip" type="button" data-do="break">Break one more answer</button><button class="chip" type="button" data-do="undo">As recorded</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The runs are loading.</p>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="queue__on">Right in both</span> <span class="queue__off">Wrong in both</span> <span class="squares__won">Newly right</span> <span class="squares__gone">Newly wrong</span></p>
+        <ol class="gates"></ol>
+        <figcaption>Stored runs of my other projects. The test turns every difference round at random and asks how often chance alone would do as much. A question asked in several languages or several times counts once. Below 5% the drop counts as proven.</figcaption>
+      </figure>

@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -58,5 +58,13 @@ if (files.code) {
   for (const [q, s] of want.queries) if (queryWords(q).map((w) => `"${w}"`).join(' OR ') !== s) wrong.push({ q, s });
   for (const [q, kind, hits, unknown] of want.rows) { const r = index.ask(q), got = [r.kind, r.hits.map((h) => h.id), r.unknown.length ? [r.unknown.join(', ')] : []]; if (!same(got, [kind, hits, unknown])) wrong.push({ q, kind, hits, unknown, got }); }
   report('code', Object.keys(want.stems).length + want.queries.length + want.rows.length, wrong);
+}
+if (files.gate) {
+  const { accuracy, compare, turned } = await import(here('evaluation-dashboard/logic.js')), sets = read(here('evaluation-dashboard/data.json')), rows = read(files.gate), wrong = [], close = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1e-300, Math.abs(b));
+  for (const [project, set, a, b, flips, gained, lost, p, verdict, share] of rows) {
+    const s = sets.find((x) => x.project === project && x.set === set), after = [...s.runs[b].rows]; for (const i of flips) after[i] = turned(after[i]);
+    const c = compare(s.runs[a].rows, after, s.groups); if (c.gained.length !== gained || c.lost.length !== lost || c.verdict !== verdict || !close(c.p, p) || !close(accuracy(after), share)) wrong.push({ project, a, b, flips, want: [gained, lost, p, verdict, share], got: [c.gained.length, c.lost.length, c.p, c.verdict, accuracy(after)] });
+  }
+  report('gate', rows.length, wrong);
 }
 process.exit(bad ? 1 : 0);

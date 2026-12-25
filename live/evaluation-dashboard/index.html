@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation-Dashboard-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Tells a team whether a change made its RAG system worse, and fails the build if it did. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evaluation-Dashboard-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Tells a team whether a change made its RAG system worse, and fails the build if it did.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/evaluation-dashboard/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/evaluation-dashboard/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=9085a945">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--agents top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Evaluation-<wbr>Dashboard-<wbr>RAG</h1>
+      <p class="lead">Tells a team whether a change made its RAG system worse, and fails the build if it did.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Evaluation-Dashboard-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="evaluation" role="img" aria-label="Cards pass a barrier on a belt; the one with a cross is stopped and sent back"><img src="../../posters/evaluation.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--agents">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Did the change make it worse?</h2>
+        <p>Two recorded runs of one assistant, one square per question. The gate stops a release only when the drop is more than chance. Click squares to break answers and see when it shuts.</p>
+        <div class="try__days" role="group" aria-label="Comparisons to try"></div>
+      </div>
+      <form aria-label="Two runs to compare">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Assistant <select name="system"></select></label>
+        <label class="try__ask">Before the change <select name="before"></select></label>
+        <label class="try__ask">After the change <select name="after"></select></label>
+        <label>At least this many right <output></output><input type="range" name="least" min="0" max="95" step="5" value="75"></label>
+        <div class="actions"><button class="chip" type="button" data-do="break">Break one more answer</button><button class="chip" type="button" data-do="undo">As recorded</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The runs are loading.</p>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="queue__on">Right in both</span> <span class="queue__off">Wrong in both</span> <span class="squares__won">Newly right</span> <span class="squares__gone">Newly wrong</span></p>
+        <ol class="gates"></ol>
+        <figcaption>Stored runs of my other projects. The test turns every difference round at random and asks how often chance alone would do as much. A question asked in several languages or several times counts once. Below 5% the drop counts as proven.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the gate: the exact paired test, the shares and the limit, the same numbers as the Python version on 152 comparisons.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>every answer and its mark, in 27 stored runs of seven of my projects.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Can a model judge answers? Agreement with 160 labels</p>
+      <ul class="bars">
+        <li><span>0.5B model as judge</span><span class="value">58.1%</span><span class="bar" style="--v:0.5810"></span></li>
+        <li class="mine"><span>4B model as judge</span><span class="value">95.6%</span><span class="bar" style="--v:0.9560"></span></li>
+      </ul>
+      <p>Always saying “right” would score 56%, so the small judge is no better than chance. The labels came from an AI assistant, not from people.</p>
+      <p class="tech">Built with LLM-as-a-judge, kappa, DeepEval, SQLite, GitHub Actions gate.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Evaluation-Dashboard-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../calibrated-clinical-evidence/"><img src="../../posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"><b>Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../knowledge-freshness/"><img src="../../posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"><b>Knowledge-<wbr>Freshness-<wbr>RAG</b></a>
+    <a class="more__link group--search" href="../multilingual-support/"><img src="../../posters/multilingual.webp" alt="" width="1200" height="640" loading="lazy"><b>Multilingual-<wbr>Support-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

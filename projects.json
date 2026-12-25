@@ -68,6 +68,8 @@
     "problem": "Tells a team whether a change made its RAG system worse, and fails the build if it did.",
     "group": "agents",
     "headline": {"show": "95.6%", "text": "agreement with 160 labels for a 4B model as judge; a 0.5B model got 58.1%"},
+    "runs": "the gate: the exact paired test, the shares and the limit, the same numbers as the Python version on 152 comparisons",
+    "recorded": "every answer and its mark, in 27 stored runs of seven of my projects",
     "fields": ["genai", "ml", "automation"],
     "measure": "Can a model judge answers? Agreement with 160 labels",
     "bars": [
