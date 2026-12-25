@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -66,5 +66,15 @@ if (files.gate) {
     const c = compare(s.runs[a].rows, after, s.groups); if (c.gained.length !== gained || c.lost.length !== lost || c.verdict !== verdict || !close(c.p, p) || !close(accuracy(after), share)) wrong.push({ project, a, b, flips, want: [gained, lost, p, verdict, share], got: [c.gained.length, c.lost.length, c.p, c.verdict, accuracy(after)] });
   }
   report('gate', rows.length, wrong);
+}
+if (files.memory) {
+  const { amounts, day, iso, names, period, replaces } = await import(here('agent-memory/logic.js')), want = read(files.memory), wrong = [], sorted = (a) => a.map((x) => JSON.stringify(x)).sort();
+  for (const [old, now, yes] of want.pairs) if (replaces(now, old).replaced !== yes) wrong.push({ old, now, yes });
+  for (const [t, counted, named, days] of want.texts) {
+    if (!same(sorted(amounts(t)), sorted(counted))) wrong.push({ t, counted, got: amounts(t) });
+    if (!same(sorted([...names(t)]), sorted(named))) wrong.push({ t, named, got: [...names(t)] });
+    for (const [at, p] of days) { const got = period(t, day(at))?.map(iso) ?? null; if (!same(got, p)) wrong.push({ t, at, p, got }); }
+  }
+  report('memory', want.pairs.length + want.texts.length * 6, wrong);
 }
 process.exit(bad ? 1 : 0);

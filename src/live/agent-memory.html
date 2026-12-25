@@ -1,0 +1,19 @@
+      <div class="try__head">
+        <h2>Tell it that something changed</h2>
+        <p>A memory has to know that “600 followers” replaces “500 followers”, but that selling herbs does not undo selling plants. Write two notes and see what it does with the old one.</p>
+        <div class="try__days" role="group" aria-label="Notes to try"></div>
+      </div>
+      <form aria-label="Two things a user said">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Said first, on 1 September <textarea class="big" name="old" rows="2" maxlength="160" autocomplete="off" spellcheck="false"></textarea></label>
+        <label class="try__ask">Said later, on 25 December <textarea class="big" name="now" rows="2" maxlength="160" autocomplete="off" spellcheck="false"></textarea></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The rules are loading.</p>
+        <ul class="notes"></ul>
+        <p class="notes__why"></p>
+        <p class="measure__title">Did the memory help? Recorded answers of a small model</p>
+        <label class="try__ask">A test question <select name="asked"></select></label>
+        <ul class="hunt"></ul>
+        <figcaption>The rules look at numbers with their unit, and at names. In the project a search by meaning first makes sure that both notes are about the same thing; that part does not run here. Test questions: <a href="https://github.com/xiaowu0162/LongMemEval">LongMemEval</a>, invented conversations, MIT licence.</figcaption>
+      </figure>

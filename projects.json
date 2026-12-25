@@ -157,6 +157,8 @@
     "problem": "Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.",
     "group": "agents",
     "headline": {"show": "69%", "text": "right with my fact memory; plain search in old messages got 72%"},
+    "runs": "the rules that notice a change and the reader of dates, the same results as the Python version on 5,072 comparisons",
+    "recorded": "the answers of a small open model to six of the 190 test questions, three runs each",
     "fields": ["genai", "ml"],
     "lost": true,
     "measure": "Right answers, 148 questions",

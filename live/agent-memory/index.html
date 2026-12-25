@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-Memory-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent-Memory-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/agent-memory/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/agent-memory/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=87ab8a0e">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--agents top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Agent-<wbr>Memory-<wbr>RAG</h1>
+      <p class="lead">Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Agent-Memory-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="memory" role="img" aria-label="Chat bubbles become cards in a box; the card for Rome replaces the one for Paris"><img src="../../posters/memory.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--agents">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Tell it that something changed</h2>
+        <p>A memory has to know that “600 followers” replaces “500 followers”, but that selling herbs does not undo selling plants. Write two notes and see what it does with the old one.</p>
+        <div class="try__days" role="group" aria-label="Notes to try"></div>
+      </div>
+      <form aria-label="Two things a user said">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Said first, on 1 September <textarea class="big" name="old" rows="2" maxlength="160" autocomplete="off" spellcheck="false"></textarea></label>
+        <label class="try__ask">Said later, on 25 December <textarea class="big" name="now" rows="2" maxlength="160" autocomplete="off" spellcheck="false"></textarea></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The rules are loading.</p>
+        <ul class="notes"></ul>
+        <p class="notes__why"></p>
+        <p class="measure__title">Did the memory help? Recorded answers of a small model</p>
+        <label class="try__ask">A test question <select name="asked"></select></label>
+        <ul class="hunt"></ul>
+        <figcaption>The rules look at numbers with their unit, and at names. In the project a search by meaning first makes sure that both notes are about the same thing; that part does not run here. Test questions: <a href="https://github.com/xiaowu0162/LongMemEval">LongMemEval</a>, invented conversations, MIT licence.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the rules that notice a change and the reader of dates, the same results as the Python version on 5,072 comparisons.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the answers of a small open model to six of the 190 test questions, three runs each.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+      <p class="lost">I measured my own idea and it did not win</p>
+      <p class="measure__title">Right answers, 148 questions</p>
+      <ul class="bars bars--lost">
+        <li><span>Plain search in old messages</span><span class="value">72%</span><span class="bar" style="--v:0.7200"></span></li>
+        <li class="mine"><span>My dated fact memory</span><span class="value">69%</span><span class="bar" style="--v:0.6900"></span></li>
+      </ul>
+      <p>A tie within chance (p = 0.45). Why: the memory keeps only what the user said, so it fails on the assistant’s own words.</p>
+      <p class="tech">Built with Qdrant, fact extraction, per-user isolation, deletion on request, permutation test.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Agent-Memory-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--agents" href="../evaluation-dashboard/"><img src="../../posters/evaluation.webp" alt="" width="1200" height="640" loading="lazy"><b>Evaluation-<wbr>Dashboard-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../knowledge-freshness/"><img src="../../posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"><b>Knowledge-<wbr>Freshness-<wbr>RAG</b></a>
+    <a class="more__link group--search" href="../multilingual-support/"><img src="../../posters/multilingual.webp" alt="" width="1200" height="640" loading="lazy"><b>Multilingual-<wbr>Support-<wbr>RAG</b></a>
+    <a class="more__link group--search" href="../hybrid-retrieval-lab/"><img src="../../posters/hybrid.webp" alt="" width="1200" height="640" loading="lazy"><b>Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>
