@@ -114,7 +114,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .try__pair label { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 .try select { width: 100%; min-height: 48px; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); border-radius: var(--space-sm); background: var(--color-paper); color: var(--color-ink); font: inherit; }
 .try figure { display: grid; gap: var(--space-sm); align-content: start; min-width: 0; }
-.try__says { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; min-height: 2.4em; }
+.try__says { overflow-wrap: anywhere; font-size: var(--text-title); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; min-height: 2.4em; }
 .try__plot { position: relative; }
 .chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .chart text { fill: var(--color-ink-2); font: 500 15px var(--font-body); font-variant-numeric: tabular-nums; }
@@ -174,7 +174,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .told { display: grid; gap: var(--space-xs); }
 .try blockquote { margin: 0; padding: var(--space-md); border-radius: var(--space-sm); background: color-mix(in oklab, var(--color-ink) 8%, transparent); font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
 .given { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
-.given li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); }
+.given li { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); }
 .given small { font-size: var(--text-sm); }
 .given a { min-width: 0; overflow-wrap: anywhere; }
 .given p { flex-basis: 100%; font-size: var(--text-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: clip; overflow-wrap: anywhere; }
@@ -269,6 +269,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 /* amounts from a report and the sum made of them */
 .amounts { display: grid; gap: var(--space-xs); }
 .try .amounts label { grid-template-columns: minmax(0, 1fr) minmax(0, 9em); gap: var(--space-sm); align-items: center; font-weight: 500; line-height: 1.3; }
+.amounts label > span { min-width: 0; overflow-wrap: anywhere; }
 .amounts b, .sum b { color: var(--color-mine); font-weight: 800; }
 .amounts input { width: 100%; min-height: 44px; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); border-radius: var(--space-sm); background: var(--color-paper); color: var(--color-ink); font: inherit; font-variant-numeric: tabular-nums; text-align: right; }
 .sum { padding: var(--space-md); border-radius: var(--space-sm); background: color-mix(in oklab, var(--color-ink) 7%, transparent); overflow-wrap: anywhere; }
@@ -326,7 +327,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .foot { padding-bottom: var(--space-xl); }
 
 /* one measurement */
-.measure { display: grid; gap: var(--space-md); align-content: start; }
+.measure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); align-content: start; }
 .measure__title { font-weight: 700; }
 .lost { justify-self: start; align-self: start; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-tag); background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); font-weight: 700; }
 .bars { display: grid; gap: var(--space-sm); }
@@ -380,8 +381,13 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .gates li, .web, .notes, .board { grid-template-columns: minmax(0, 1fr); }
   .web__name { max-width: none; }
   .top .pause { bottom: auto; top: var(--space-md); background: var(--tint); }
+  .btn { padding: var(--space-xs) var(--space-lg); white-space: normal; text-align: center; justify-content: center; }
   .try { gap: var(--space-lg); }
   .try form { gap: var(--space-sm); }
+}
+@media (max-width: 23rem) {
+  .people { grid-template-columns: minmax(0, 1fr); }
+  .try .amounts label { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
