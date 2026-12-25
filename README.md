@@ -1,46 +1,62 @@
 # ozeripek84.github.io
 
 My profile page: a static site with no framework, no cookies and nothing loaded from other sites.
-Every project has a small 3D toy that acts out what it does.
+Every project also has a page where it can be tried in the browser, and a small 3D toy that acts out what it does.
 
-`index.html` is generated. To add or change a project, edit one record in `projects.json` and run:
+`index.html` and `live/*/index.html` are generated. To add or change a project, edit one record in `projects.json` and run:
 
 ```bash
-python3 build.py          # writes index.html (Python 3.12 or newer, no packages)
-python3 build.py --check  # fails if index.html is out of date
+python3 build.py          # writes the pages (Python 3.12 or newer, no packages)
+python3 build.py --check  # fails if a page is out of date
 ```
 
-A record holds the repository name, one sentence on the problem, the fields it proves (`genai`, `ml`, `automation`),
-what was measured, the bars (`mine` marks my own result, all bars start at zero), a note and the techniques.
-`"lost": true` marks a project in which my own idea did not win. Every number is copied from the README of its repository.
-
-`scene` names the toy and `scene_text` describes it for screen readers. A record without them gets jars of marbles filled from its own bars.
+A record holds the repository name, the group it stands in, one sentence on the problem, the number for its card, what was
+measured, the bars (`mine` marks my own result, all bars start at zero), a note and the techniques. `"lost": true` marks a
+project in which my own idea did not win. `runs` and `recorded` say on the live page what is computed there and what is not.
+Every number comes from the result files or the README of its repository.
 
 | Part | What it is |
 |---|---|
-| `src/template.html`, `src/style.css` | the text around the projects, and the design |
-| `js/kit.js` | the shapes every toy is built from |
-| `js/scenes.js` | one toy per project, plus the first screen, the shop and the wave |
-| `js/stage.js` | draws the toys that are on screen, with one renderer for all of them |
+| `src/template.html`, `src/live.html`, `style.css` | the first page, the frame of a live page, and the design |
+| `src/live/<name>.html` | the controls and the picture of one demo; without this file a project has no "Try it live" |
+| `live/<name>/` | `demo.js` moves the page, `logic.js` or `model.js` holds the rules or the model, `data.json` the data |
+| `js/demo.js` | what the demos share: the story behind "Start the demo", chips, small makers |
+| `js/kit.js`, `js/scenes.js`, `js/stage.js` | the 3D toys: their shapes, one scene per project, one renderer for all |
+| `js/shared.js` | lets a demo move the toy above it |
 | `posters/` | a still picture of each toy, shown without WebGL, without JavaScript or with reduced motion |
-| `tools/posters.mjs` | makes those pictures again after a toy changes: `node tools/posters.mjs posters` |
 
-## The demos
+A scene that changes needs new stills: `node tools/posters.mjs posters <scene>`.
 
-"Live ML models" and "Live RAG" run in the visitor's browser; nothing that is typed there leaves the device.
+## What is live and what is a recording
 
-| Demo | What runs live | What is recorded |
+No language model runs on these pages, and nothing that is typed leaves the device. Where a model wrote something, the page
+shows what it wrote in the measured run and says so.
+
+| Demo | Computed in the browser | Compared with the Python project |
 |---|---|---|
-| `demos/power` | the price model, copied from Power-Price-Forecast-ML with its equality test | nothing |
-| `demos/access` | the access rule, the search and the filters of Secure-Access-RAG | the answers of the language model |
-| `demos/law` | the date reader and the date filter of Knowledge-Freshness-RAG, with a simple word search | the law texts, Open Government Licence v3.0 |
-| `demos/sure` | the threshold | 201 test answers of Calibrated-Clinical-Evidence-RAG |
+| Fraud-Delayed-Labels-ML | a small version of the model, 100 trees | 300 inputs, in the project's own test |
+| Power-Price-Forecast-ML | a small version of the model | 200 days, in the project's own test |
+| Secure-Access-RAG | access rule, search, filters | 1,295 results |
+| Calibrated-Clinical-Evidence-RAG | the threshold on 201 recorded answers | counted from its result file |
+| Knowledge-Freshness-RAG | reader of dates, date filter, a simple word search | 492 |
+| Visa-Rules-Citation-RAG | source check, keyword search | 432 |
+| Graph-vs-Agentic-RAG | counting over 150 recorded questions | totals of its README |
+| Multilingual-Support-RAG | the checks of an answer | 956 |
+| Hybrid-Retrieval-Lab-RAG | the redrawing of the questions | 36 published values |
+| Codebase-QA-RAG | keyword search, list of callers | 5,800 |
+| Company-Risk-Brief-RAG | the check of every number | 2,210 |
+| Financial-Reports-Multimodal-RAG | the calculator | 1,070 |
+| Text2SQL-Analyst-RAG | the guard with its allowlist | 546 |
+| Production-API-RAG | queue, pause, limit and cache, around a pretended model | 3,600, and 43 measured values |
+| Defence-Research-Agentic-RAG | the planner | 1,008 |
+| Evaluation-Dashboard-RAG | the test behind the gate | 152 |
+| Agent-Memory-RAG | the rules that notice a change, reader of dates | 5,072 |
 
-`tools/demos/*.py` write the data from a clone of each project, together with the answers of its Python code.
-`node tools/demos/check.mjs access=<file> law=<file>` compares the browser versions with those answers and exits with 1 if one differs.
+`tools/demos/<name>.py` writes the data of a demo from a clone of its project, and the answers of its Python code to a second file.
+`node tools/demos/check.mjs access=<file> law=<file> …` compares the browser version with those answers and exits with 1 if one differs.
 
 A photo saved here as `photo.webp`, `photo.jpg` or `photo.png` replaces the initial on the first screen at the next build.
 
-The page uses JavaScript modules, so look at it through a server: `python3 -m http.server 4173`.
+The pages use JavaScript modules, so look at them through a server: `python3 -m http.server 4173`.
 
 Font: Host Grotesk, SIL Open Font License (text in `fonts/`). 3D: Three.js 0.188.0, MIT (text in `vendor/three-LICENSE.txt`).
