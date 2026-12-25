@@ -27,7 +27,7 @@ function draw() {
   const numbers = [...values(text)];
   $('.given').replaceChildren(...hits.map((p, i) => {
     const s = seen[i], state = !text || !s ? '' : p === best?.passage ? 'the source' : s.missing.length ? `without ${s.missing.join(', ')}` : numbers.length ? 'has the number' : '';
-    return el('li', p === best?.passage ? 'is-source' : '', el('b', '', p.heading.split(' > ').at(-1) || p.title), el('small', '', p.title), state ? el('span', 'tag', state) : null);
+    return el('li', p === best?.passage ? 'is-source' : '', el('b', '', p.heading.split(' > ').at(-1) || p.title), el('small', '', Object.assign(el('a', '', p.title), { href: data.docs[p.doc][1] })), state ? el('span', 'tag', state) : null);
   }), ...(hits.length ? [] : [el('li', '', 'Nothing. These pages use none of your words.')]));
 }
 form.addEventListener('input', (e) => { if (e.target === question) { const known = data.asked.find((a) => a.q === question.value.trim()); answer.value = known ? known.draft : ''; } draw(); });

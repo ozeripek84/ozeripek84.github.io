@@ -261,6 +261,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .notes small { font-size: var(--text-sm); }
 .notes .tag { justify-self: start; padding: 0 var(--space-xs); border-radius: var(--radius-tag); background: var(--color-mark); color: var(--color-hero-paper); font-size: var(--text-sm); font-weight: 700; }
 .notes--one { grid-template-columns: minmax(0, 1fr); }
+.notes .tag--bad { background: var(--color-lost); color: var(--color-on-mine); overflow-wrap: anywhere; }
 .notes .is-gone { background: color-mix(in oklab, var(--color-ink) 10%, transparent); color: var(--color-ink); }
 .notes .is-gone b { text-decoration: line-through 3px var(--color-lost); }
 .notes .is-gone .tag { background: var(--color-lost); color: var(--color-on-mine); }

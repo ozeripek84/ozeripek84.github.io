@@ -54,6 +54,7 @@ def card(p):
         "        </div>",
         f'        <p class="headline"><strong>{escape(head["show"])}</strong> {escape(head["text"])}</p>' if head else f'        <p class="headline">{escape(p["wip"])}</p>',
         '        <p class="lost">My own idea did not win</p>' if p.get("lost") else "",
+        '        <p class="lost">In progress</p>' if "wip" in p else "",
         f'        <div class="actions">{live}<a class="btn" href="{OWNER}{p["repo"]}">GitHub<span class="sr"> {escape(p["repo"])}</span></a></div>',
         "      </article>",
     ]))

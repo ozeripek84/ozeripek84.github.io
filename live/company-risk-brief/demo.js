@@ -8,8 +8,8 @@ const gates = ['Its numbers are in the passage', 'The passage says it', 'The lab
 const light = (i, state, say) => { gates[i].dataset.state = state; gates[i].lastChild.textContent = say; };
 const TRY = [['Backlog told as sales', at('nVent', 'Enclosures segment sales')], ['Got through', at('U.S. Steel', 'lower than in the fourth')], ['A good one thrown out', at('Linde', 'EBITDA increased to $12,585')], ['Change a number', at('Costco', '27 new'), (t) => t.replace('27', '29')]];
 chips(TRY.map(([label, i, change]) => [label, [i, change]]), ([i, change]) => { on.checked = true; pick(i, change); });
-for (const company of Object.keys(links)) { const g = el('optgroup'); g.label = company; rows.forEach((r, i) => r.company === company && g.append(new Option(r.text.length > 90 ? `${r.text.slice(0, 88)}…` : r.text, i))); which.append(g); }
-box.append(...rows.map((r, i) => { const e = el('i'); e.dataset.i = i; e.title = `${r.company}: ${r.text}`; return e; }));
+for (const company of Object.keys(links)) { const g = el('optgroup'); g.label = company; rows.forEach((r, i) => r.company === company && g.append(new Option(`${r.good ? '' : 'Unsupported: '}${r.text.length > 90 ? `${r.text.slice(0, 88)}…` : r.text}`, i))); which.append(g); }
+box.append(...rows.map((r, i) => { const e = el('i'); e.dataset.i = i; e.title = `${r.company}: ${r.text}${r.good ? '' : ` (unsupported: ${r.why})`}`; return e; }));
 
 const stopped = (r) => on.checked && r.problem;
 function count() {
@@ -23,7 +23,8 @@ function pick(i, change) { which.value = i; text.value = change ? change(rows[i]
 function sentence() {
   const r = rows[which.value], own = text.value.trim() !== r.text, lost = missing(text.value, r), byModel = r.problem && !r.problem.startsWith('number'), out = on.checked && (lost.length > 0 || (!own && !!r.problem)), all = lost.join(', '), are = lost.length === 1 ? 'is' : 'are';
   card.className = out ? 'is-gone' : '';
-  card.replaceChildren(el('b', '', text.value), el('small', '', `${r.company}, under “${PART[r.part]}”${r.kind ? `, told as ${r.kind}` : ''}`), el('small', '', 'Cites ', ...[...new Set(r.sources.map(String))].flatMap((s, i) => { const [y, section] = s.split(','), a = el('a', '', `${section}, report of ${y}`); a.href = links[r.company][y]; return i ? [' and ', a] : [a]; })), el('span', 'tag', out ? 'left out of the brief' : 'in the brief'));
+  card.replaceChildren(...[el('b', '', text.value), el('small', '', `${r.company}, under “${PART[r.part]}”${r.kind ? `, told as ${r.kind}` : ''}`), el('small', '', 'Cites ', ...[...new Set(r.sources.map(String))].flatMap((s, i) => { const [y, section] = s.split(','), a = el('a', '', `${section}, report of ${y}`); a.href = links[r.company][y]; return i ? [' and ', a] : [a]; })), el('span', 'tag', out ? 'left out of the brief' : 'in the brief'), r.good ? null : el('span', 'tag tag--bad', `${own ? 'unsupported as it was written' : 'unsupported'}: ${r.why}`)].filter(Boolean));
+  $('.kind').textContent = r.good ? 'Change a number in it' : 'An unsupported sentence. Change a number in it';
   light(0, lost.length ? 'no' : 'yes', lost.length ? `${all} ${are} not there` : /\d/.test(text.value) ? 'checked here, just now' : 'it has none');
   if (own) light(1, 'idle', 'the small model has not read your version'); else if (lost.length) light(1, 'idle', 'not asked, the numbers already failed'); else light(1, byModel ? 'no' : 'yes', byModel ? 'the small checker model says no' : 'the small checker model says yes');
   if (own) light(2, 'idle', 'only for the sentence as it was written'); else light(2, r.good ? 'yes' : 'no', r.good ? `supported${r.heading ? '' : `, but “${r.kind}” is the wrong heading for it`}` : `not supported: ${r.why}`);

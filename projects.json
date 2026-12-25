@@ -14,7 +14,7 @@
       {"label": "Logistic regression", "value": 49.7, "of": 100, "show": "49.7%"},
       {"label": "LightGBM", "value": 53.7, "of": 100, "show": "53.7%", "mine": true}
     ],
-    "note": "Late labels hardly mattered. Reviewing by expected loss instead of probability saved 320 thousand more in five months with the same team, and a new foundation model for tables did not beat LightGBM on all the data. The 602,961 applications are synthetic; a real fraudster changes tactics, a generated one does not.",
+    "note": "Late labels hardly mattered. Reviewing by expected loss instead of probability saved 320 thousand more in five months with the same team, but caught less of the fraud, 46.7% against 53.7%. A new foundation model for tables did not beat LightGBM on all the data. The 602,961 applications are synthetic; a real fraudster changes tactics, a generated one does not.",
     "tech": ["LightGBM", "TabICLv2", "time-respecting replay", "drift monitoring", "fairness checks", "FastAPI"]
   },
   {
@@ -25,9 +25,9 @@
     "group": "ml",
     "field": "Energy",
     "wip": "Still being measured. The test year stays closed until every choice is made.",
-    "runs": "the whole model, a small gradient boosting model trained in Python; it gives the same prices as the Python version on 200 test days",
+    "runs": "the whole model, a small gradient boosting model trained in Python; it gives the same prices as the Python version on 200 sample days, made up at random",
     "fields": [],
-    "tech": ["LightGBM", "quantile forecasts", "Chronos-3", "conformal ranges", "time-respecting tests"]
+    "tech": ["LightGBM", "quantile forecasts", "Chronos-3 mini and small", "conformal ranges", "time-respecting tests"]
   },
   {
     "repo": "Production-API-RAG",

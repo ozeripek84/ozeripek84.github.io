@@ -35,7 +35,7 @@ shows what it wrote in the measured run and says so.
 | Demo | Computed in the browser | Compared with the Python project |
 |---|---|---|
 | Fraud-Delayed-Labels-ML | a small version of the model, 100 trees | 300 inputs, in the project's own test |
-| Power-Price-Forecast-ML | a small version of the model | 200 days, in the project's own test |
+| Power-Price-Forecast-ML | a small version of the model | 200 sample days, in the project's own test |
 | Secure-Access-RAG | access rule, search, filters | 1,295 results |
 | Calibrated-Clinical-Evidence-RAG | the threshold on 201 recorded answers | counted from its result file |
 | Knowledge-Freshness-RAG | reader of dates, date filter, a simple word search | 492 |
