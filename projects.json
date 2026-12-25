@@ -18,6 +18,18 @@
     "tech": ["LightGBM", "TabICLv2", "time-respecting replay", "drift monitoring", "fairness checks", "FastAPI"]
   },
   {
+    "repo": "Credit-Risk-Scorecard-ML",
+    "scene": "credit",
+    "scene_text": "Three piles of coins grow, one coin for every answer; a pile that reaches over the bar gets a tick, the others a cross",
+    "problem": "Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it.",
+    "group": "ml",
+    "field": "Finance",
+    "wip": "DRAFT",
+    "runs": "DRAFT",
+    "fields": [],
+    "tech": ["scorecard", "LightGBM", "TabICLv2", "time-respecting tests", "EU AI Act papers", "FastAPI"]
+  },
+  {
     "repo": "Power-Price-Forecast-ML",
     "scene": "power",
     "scene_text": "A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind",

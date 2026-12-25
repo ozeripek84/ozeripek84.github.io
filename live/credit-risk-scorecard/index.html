@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit-Risk-Scorecard-ML, live demo by Özer İpek</title>
+<meta name="description" content="Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Credit-Risk-Scorecard-ML, live demo by Özer İpek">
+<meta property="og:description" content="Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/credit-risk-scorecard/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/credit-risk-scorecard/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=fc7253f1">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--ml top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Credit-<wbr>Risk-<wbr>Scorecard-<wbr>ML</h1>
+      <p class="lead">Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it.</p>
+      <p class="lost lost--top">In progress: the results are not final</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="credit" role="img" aria-label="Three piles of coins grow, one coin for every answer; a pile that reaches over the bar gets a tick, the others a cross"><img src="../../posters/credit.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--ml">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Add up a loan</h2>
+        <p>Make up a small business that wants a loan. A scorecard gives points for every answer, and you can follow the sum. Boosted trees judge the same loan next to it.</p>
+        <div class="try__days" role="group" aria-label="Invented businesses"></div>
+      </div>
+      <form aria-label="An invented loan application">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Loan <output></output><input type="range" name="amount" min="0" max="100" step="1"></label>
+        <label>Interest rate against the usual one <output></output><input type="range" name="rate_gap" step="0.25"></label>
+        <label>People who work there <output></output><input type="range" name="jobs" step="1"></label>
+        <div class="try__pair">
+          <label>Age of the business <select name="business_age"><option value="existing">Two years or more</option><option value="new">Under two years</option><option value="startup">Not open yet</option><option value="new owner">New owner</option></select></label>
+          <label>Sector <select name="sector"></select></label>
+        </div>
+        <div class="try__pair">
+          <label>State <select name="state"></select></label>
+          <label>Guaranteed part <select name="guaranteed"><option value="0.5">50%</option><option value="0.75">75%</option><option value="0.85">85%</option><option value="0.9">90%</option></select></label>
+        </div>
+        <div class="try__pair">
+          <label>Programme <select name="programme"><option value="express">Express</option><option value="preferred lender">Preferred lender</option><option value="general">General</option><option value="community">Community</option></select></label>
+          <label>Legal form <select name="owner"><option value="corporation">Company</option><option value="individual">One owner</option><option value="partnership">Partnership</option></select></label>
+        </div>
+        <div class="try__pair ticks">
+          <label><input type="checkbox" name="collateral"> Collateral</label>
+          <label><input type="checkbox" name="revolving"> Credit line</label>
+          <label><input type="checkbox" name="fixed_rate"> Fixed rate</label>
+          <label><input type="checkbox" name="franchise"> Franchise</label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="scale" role="img" aria-label="A line of scores from risky to safe; the riskiest fifth is marked, and the pointer shows this loan"><i class="scale__cut"></i><i class="scale__you"></i></div>
+        <p class="queue__key"><span class="scale__no">Riskiest fifth of the past loans</span> <span class="scale__yes">The rest</span> <span class="queue__you">This loan</span></p>
+        <ul class="bars both">
+          <li><span>Scorecard: goes bad within three years</span><span class="value"></span><span class="bar"></span></li>
+          <li><span>Boosted trees</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="measure__title">Which answers count most</p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn" role="status"></p>
+        <figcaption>Points against an average loan. Learned from loans to small businesses in the United States, public data. A demonstration, not a credit decision and not financial advice.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>DRAFT.</dd></div>
+      
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+      <p class="lead">DRAFT</p>
+      <p class="tech">Built with scorecard, LightGBM, TabICLv2, time-respecting tests, EU AI Act papers, FastAPI.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML">Read the code so far</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--ml" href="../fraud-delayed-labels/"><img src="../../posters/fraud.webp" alt="" width="1200" height="640" loading="lazy"><b>Fraud-<wbr>Delayed-<wbr>Labels-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+    <a class="more__link group--agents" href="../production-api/"><img src="../../posters/production.webp" alt="" width="1200" height="640" loading="lazy"><b>Production-<wbr>API-<wbr>RAG</b></a>
+    <a class="more__link group--agents" href="../defence-research-agentic/"><img src="../../posters/agent.webp" alt="" width="1200" height="640" loading="lazy"><b>Defence-<wbr>Research-<wbr>Agentic-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

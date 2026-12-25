@@ -2,3 +2,4 @@
 export const power = { wind: 12, solar: 10, prices: [90, 86, 108, 95, 58, 64, 112, 108] };
 export const law = { year: 2026 };
 export const fraud = { place: 0.4, budget: 200 };
+export const credit = { place: 0.62, cut: 0.35 };

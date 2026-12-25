@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { fraud, law, power } from './shared.js';
+import { credit, fraud, law, power } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -192,6 +192,31 @@ export const scenes = {
   } },
 
   // Live models, bank fraud: cards wait in a row, riskiest first; the glass checks as many as the day allows and the visitor's card moves to its place
+  // a coin per answer drops on the pile of a loan; the pile must reach over the bar
+  credit: { still: 3.1, yaw: -0.16, look: [0, 1.7, 0], build(g) {
+    const N = 7, H = 0.27, X = [-2.5, 0, 2.5], TOP = [6, 3, 5], INK = [C.butter, C.mint, C.lilac];
+    put(g, box(7.8, 0.3, 2.7, C.white, 0.14), 0, 0.15, 0);
+    const bar = put(g, box(7.4, 0.09, 0.09, C.coral, 0.04), 0, 1.5, 0.75);
+    for (const x of [-3.7, 3.7]) put(g, box(0.16, 1.5, 0.16, C.ink, 0.05), x, 0.95, 0.75);
+    const piles = X.map((x, j) => ({ x, coins: range(N).map((i) => put(g, cyl(0.72, H * 0.86, i % 2 ? C.white : INK[j]), x, 0, -0.25)), marks: [put(g, check(0.62), x, 0, 0), put(g, cross(0.62), x, 0, 0)] }));
+    const now = { place: credit.place, cut: credit.cut }; let last = 0;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 5); last = t;
+      now.place = lerp(now.place, credit.place, k); now.cut = lerp(now.cut, credit.cut, k);
+      const line = 0.3 + H * (1.2 + 5.2 * now.cut); bar.position.y = line;
+      const u = t % 7;
+      piles.forEach(({ x, coins, marks }, j) => {
+        const want = j === 1 ? 1 + now.place * 6 : TOP[j], down = s(u, 6.4, 6.9);
+        coins.forEach((c, i) => {
+          const full = clamp(want - i), fall = s(u, 0.15 + i * 0.3 + j * 0.12, 0.6 + i * 0.3 + j * 0.12), y = 0.3 + H * (i + 0.5);
+          c.position.set(x + 0.05 * Math.sin(i * 2.3 + j), lerp(y + 2.6, y, fall * fall), -0.25); size(c, full * Math.min(1, fall * 4) * (1 - down));
+        });
+        const top = 0.3 + H * want, ok = top > line, seen = pop(s(u, 2.9, 3.3)) * (1 - down);
+        marks.forEach((m, i) => { m.position.set(x, Math.max(top, line) + 0.75, 0.1); size(m, (i === 0) === ok ? seen : 0); });
+      });
+    };
+  } },
+
   fraud: { still: 0.62, yaw: -0.14, look: [0, 1.5, 0], build(g) {
     const N = 8, X = (u) => -3.3 + 6.6 * u, bad = new Set([0, 2, 5]), far = (share) => Math.min(1, share) ** 0.42;
     put(g, box(7.6, 0.3, 2.7, C.white, 0.14), 0, 0.15, 0);

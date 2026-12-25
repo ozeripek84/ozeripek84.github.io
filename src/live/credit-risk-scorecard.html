@@ -1,0 +1,42 @@
+      <div class="try__head">
+        <h2>Add up a loan</h2>
+        <p>Make up a small business that wants a loan. A scorecard gives points for every answer, and you can follow the sum. Boosted trees judge the same loan next to it.</p>
+        <div class="try__days" role="group" aria-label="Invented businesses"></div>
+      </div>
+      <form aria-label="An invented loan application">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Loan <output></output><input type="range" name="amount" min="0" max="100" step="1"></label>
+        <label>Interest rate against the usual one <output></output><input type="range" name="rate_gap" step="0.25"></label>
+        <label>People who work there <output></output><input type="range" name="jobs" step="1"></label>
+        <div class="try__pair">
+          <label>Age of the business <select name="business_age"><option value="existing">Two years or more</option><option value="new">Under two years</option><option value="startup">Not open yet</option><option value="new owner">New owner</option></select></label>
+          <label>Sector <select name="sector"></select></label>
+        </div>
+        <div class="try__pair">
+          <label>State <select name="state"></select></label>
+          <label>Guaranteed part <select name="guaranteed"><option value="0.5">50%</option><option value="0.75">75%</option><option value="0.85">85%</option><option value="0.9">90%</option></select></label>
+        </div>
+        <div class="try__pair">
+          <label>Programme <select name="programme"><option value="express">Express</option><option value="preferred lender">Preferred lender</option><option value="general">General</option><option value="community">Community</option></select></label>
+          <label>Legal form <select name="owner"><option value="corporation">Company</option><option value="individual">One owner</option><option value="partnership">Partnership</option></select></label>
+        </div>
+        <div class="try__pair ticks">
+          <label><input type="checkbox" name="collateral"> Collateral</label>
+          <label><input type="checkbox" name="revolving"> Credit line</label>
+          <label><input type="checkbox" name="fixed_rate"> Fixed rate</label>
+          <label><input type="checkbox" name="franchise"> Franchise</label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="scale" role="img" aria-label="A line of scores from risky to safe; the riskiest fifth is marked, and the pointer shows this loan"><i class="scale__cut"></i><i class="scale__you"></i></div>
+        <p class="queue__key"><span class="scale__no">Riskiest fifth of the past loans</span> <span class="scale__yes">The rest</span> <span class="queue__you">This loan</span></p>
+        <ul class="bars both">
+          <li><span>Scorecard: goes bad within three years</span><span class="value"></span><span class="bar"></span></li>
+          <li><span>Boosted trees</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="measure__title">Which answers count most</p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn" role="status"></p>
+        <figcaption>Points against an average loan. Learned from loans to small businesses in the United States, public data. A demonstration, not a credit decision and not financial advice.</figcaption>
+      </figure>
