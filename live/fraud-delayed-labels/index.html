@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud-Delayed-Labels-ML, live demo by Özer İpek</title>
+<meta name="description" content="Finds fraud in bank applications when the truth arrives one or two months late and the team can review only 200 a day. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fraud-Delayed-Labels-ML, live demo by Özer İpek">
+<meta property="og:description" content="Finds fraud in bank applications when the truth arrives one or two months late and the team can review only 200 a day.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/fraud-delayed-labels/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/fraud-delayed-labels/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=e87bb68d">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--ml top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Fraud-<wbr>Delayed-<wbr>Labels-<wbr>ML</h1>
+      <p class="lead">Finds fraud in bank applications when the truth arrives one or two months late and the team can review only 200 a day.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Fraud-Delayed-Labels-ML">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="fraud" role="img" aria-label="Application cards stand in a row, riskiest first; a magnifying glass checks as many as the team can manage in a day and the rest go unseen"><img src="../../posters/fraud.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--ml">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Would the team look at this one?</h2>
+        <p>Make up an application for a bank account. The model places it among a month of others, and the team reviews from the top until the day is over.</p>
+        <div class="try__days" role="group" aria-label="Invented applications"></div>
+      </div>
+      <form aria-label="An invented application">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Reviews the team can do in a day <output></output><input type="range" name="budget" min="50" max="400" step="10" value="200"></label>
+        <label>Age <output></output><input type="range" name="customer_age" min="20" max="90" step="10"></label>
+        <label>Income group, 9 is the highest <output></output><input type="range" name="income" min="0.1" max="0.9" step="0.1"></label>
+        <label>Credit limit asked for <output></output><input type="range" name="proposed_credit_limit" min="190" max="2100" step="10"></label>
+        <label>Risk score the bank gave <output></output><input type="range" name="credit_risk_score" min="-170" max="389" step="1"></label>
+        <label>Months at this address <output></output><input type="range" name="current_address_months_count" min="0" max="425" step="1"></label>
+        <label>Name matches the e-mail <output></output><input type="range" name="name_email_similarity" min="0" max="1" step="0.05"></label>
+        <div class="try__pair">
+          <label>Device <select name="device_os"><option value="windows">Windows</option><option value="macintosh">Mac</option><option value="linux">Linux</option><option value="x11">X11</option><option value="other">Other</option></select></label>
+          <label>Housing, coded <select name="housing_status"><option>BA</option><option>BB</option><option>BC</option><option>BD</option><option>BE</option><option>BF</option><option>BG</option></select></label>
+        </div>
+        <div class="try__pair ticks">
+          <label><input type="checkbox" name="has_other_cards"> Has other cards</label>
+          <label><input type="checkbox" name="phone_home_valid"> Home phone works</label>
+          <label><input type="checkbox" name="email_is_free"> Free e-mail address</label>
+          <label><input type="checkbox" name="keep_alive_session"> Stays logged in</label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="queue" role="img" aria-label="A month of applications as 200 squares, the riskiest first; the squares the team reviews are filled and this application is marked"></div>
+        <p class="queue__key"><span class="queue__on">Reviewed</span> <span class="queue__off">Not looked at</span> <span class="queue__you">This application</span></p>
+        <p class="measure__title">What moves it most</p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn" role="status"></p>
+        <figcaption>One square is about 540 applications of one month, riskiest first. A push is how much the risk changes against a middle answer to that one question. The model learned from synthetic applications, made by a generator that had learned from a real bank. Not financial advice.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the small model, 100 trees; it gives the same answers as the Python version on 300 test inputs. In the last month it caught 54.8% of the fraud, the full model 59.5%.</dd></div>
+      
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Fraud caught with 6,000 reviews a month, labels one month late</p>
+      <ul class="bars">
+        <li><span>One rule</span><span class="value">25.7%</span><span class="bar" style="--v:0.2570"></span></li>
+        <li><span>Logistic regression</span><span class="value">49.7%</span><span class="bar" style="--v:0.4970"></span></li>
+        <li class="mine"><span>LightGBM</span><span class="value">53.7%</span><span class="bar" style="--v:0.5370"></span></li>
+      </ul>
+      <p>Late labels hardly mattered. Reviewing by expected loss instead of probability saved 320 thousand more in five months with the same team, and a new foundation model for tables did not beat LightGBM on all the data. The 602,961 applications are synthetic; a real fraudster changes tactics, a generated one does not.</p>
+      <p class="tech">Built with LightGBM, TabICLv2, time-respecting replay, drift monitoring, fairness checks, FastAPI.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Fraud-Delayed-Labels-ML">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../calibrated-clinical-evidence/"><img src="../../posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"><b>Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../knowledge-freshness/"><img src="../../posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"><b>Knowledge-<wbr>Freshness-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

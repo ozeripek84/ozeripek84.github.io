@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { law, power } from './shared.js';
+import { fraud, law, power } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -188,6 +188,30 @@ export const scenes = {
       hubs.forEach((h, i) => { h.rotation.z = -turn * (1 + i * 0.25) - 0.35 - i; });
       size(sun, 0.45 + now.solar * 0.055); sun.position.y = 1.9 + now.solar * 0.1 + 0.05 * Math.sin(t * 1.3);
       bars.forEach((b, i) => { const p = (now.prices[i] = lerp(now.prices[i], power.prices[i], k)), h = Math.max(0.1, Math.min(2.3, Math.abs(p) / 95)); b.scale.y = h; b.position.y = p < 0 ? 0.42 - h * 0.12 : 0.4 + h / 2; b.position.z = p < 0 ? 0.8 + h * 0.62 : 0.8; b.rotation.x = p < 0 ? Math.PI / 2.2 : 0; b.material.color.copy(p < 0 ? minus : plus); });
+    };
+  } },
+
+  // Live models, bank fraud: cards wait in a row, riskiest first; the glass checks as many as the day allows and the visitor's card moves to its place
+  fraud: { still: 0.62, yaw: -0.14, look: [0, 1.5, 0], build(g) {
+    const N = 8, X = (u) => -3.3 + 6.6 * u, bad = new Set([0, 2, 5]), far = (share) => Math.min(1, share) ** 0.42;
+    put(g, box(7.6, 0.3, 2.7, C.white, 0.14), 0, 0.15, 0);
+    const lit = put(g, box(1, 0.1, 1.2, C.cobalt, 0.05), 0, 0.33, -0.4);
+    const person = (color) => { const c = group(slab(0.72, 1.2, color, { d: 0.08, r: 0.13 })); put(c, ball(0.155, C.ink), 0, 0.2, 0.08); put(c, box(0.46, 0.3, 0.1, C.ink, 0.13), 0, -0.2, 0.08); return c; };
+    const cards = range(N).map((i) => { const skin = new T.MeshStandardMaterial({ roughness: 0.42 }), c = put(g, person(skin), X((i + 0.5) / N), 1.05, -0.45); c.rotation.set(-0.12, 0.3, 0); return { c, skin, bad: bad.has(i) }; });
+    const mine = put(g, person(C.butter), 0, 1.05, 0.75), marks = [put(g, cross(0.6)), put(g, check(0.6))];
+    const lens = put(g, group(), 0, 1.5, 0.35), disc = mesh(new T.CircleGeometry(0.6, 40), glass({ color: 0x8cc4ff, opacity: 0.3 })); disc.castShadow = false;
+    put(lens, ring(0.64, 0.09, C.ink)); put(lens, disc); const grip = put(lens, cyl(0.1, 0.8, C.coral), 0.76, -0.74, 0); grip.rotation.z = 0.77;
+    const now = { place: far(fraud.place), budget: far((fraud.budget * 30) / 108168) }, white = new T.Color(C.white), red = new T.Color(C.coral), grey = new T.Color(C.grey); let last = 0, hop = 0;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 5), to = far(fraud.place); last = t;
+      hop = Math.abs(to - now.place); now.place = lerp(now.place, to, k); now.budget = lerp(now.budget, far((fraud.budget * 30) / 108168), k);
+      const n = Math.max(1, Math.round(now.budget * N)), w = (6.6 * n) / N, step = (t / 1.15) % n, i = Math.floor(step), u = step - i;
+      lit.scale.x = w; lit.position.x = -3.3 + w / 2;
+      const x = lerp(X((i + 0.5) / N), X(((i + 1) % n + 0.5) / N), n > 1 ? s(u, 0.72, 1) : 0);
+      lens.position.set(x, 1.3 + 0.35 * arc(s(u, 0.72, 1)), 0.4); lens.rotation.z = 0.08 * Math.sin(t * 2);
+      cards.forEach(({ c, skin, bad: b }, j) => { skin.color.copy(b && j < n && (j < i || (j === i && u > 0.25)) ? red : j < n ? white : grey); c.position.y = 1.05 + (j === i ? 0.12 * arc(u) : 0); });
+      const seen = pop(s(u, 0.25, 0.42)) * (1 - s(u, 0.66, 0.74)); marks.forEach((m, j) => { m.position.set(X((i + 0.5) / N), 2.35, 0.1); size(m, (j === 0) === cards[i].bad ? seen : 0); });
+      mine.position.set(X(now.place), 1.05 + Math.min(0.9, hop * 3) + 0.04 * Math.sin(t * 2.4), 0.95); mine.rotation.set(-0.12, 0.3, 0);
     };
   } },
 

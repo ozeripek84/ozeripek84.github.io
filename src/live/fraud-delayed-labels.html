@@ -1,0 +1,34 @@
+      <div class="try__head">
+        <h2>Would the team look at this one?</h2>
+        <p>Make up an application for a bank account. The model places it among a month of others, and the team reviews from the top until the day is over.</p>
+        <div class="try__days" role="group" aria-label="Invented applications"></div>
+      </div>
+      <form aria-label="An invented application">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Reviews the team can do in a day <output></output><input type="range" name="budget" min="50" max="400" step="10" value="200"></label>
+        <label>Age <output></output><input type="range" name="customer_age" min="20" max="90" step="10"></label>
+        <label>Income group, 9 is the highest <output></output><input type="range" name="income" min="0.1" max="0.9" step="0.1"></label>
+        <label>Credit limit asked for <output></output><input type="range" name="proposed_credit_limit" min="190" max="2100" step="10"></label>
+        <label>Risk score the bank gave <output></output><input type="range" name="credit_risk_score" min="-170" max="389" step="1"></label>
+        <label>Months at this address <output></output><input type="range" name="current_address_months_count" min="0" max="425" step="1"></label>
+        <label>Name matches the e-mail <output></output><input type="range" name="name_email_similarity" min="0" max="1" step="0.05"></label>
+        <div class="try__pair">
+          <label>Device <select name="device_os"><option value="windows">Windows</option><option value="macintosh">Mac</option><option value="linux">Linux</option><option value="x11">X11</option><option value="other">Other</option></select></label>
+          <label>Housing, coded <select name="housing_status"><option>BA</option><option>BB</option><option>BC</option><option>BD</option><option>BE</option><option>BF</option><option>BG</option></select></label>
+        </div>
+        <div class="try__pair ticks">
+          <label><input type="checkbox" name="has_other_cards"> Has other cards</label>
+          <label><input type="checkbox" name="phone_home_valid"> Home phone works</label>
+          <label><input type="checkbox" name="email_is_free"> Free e-mail address</label>
+          <label><input type="checkbox" name="keep_alive_session"> Stays logged in</label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="queue" role="img" aria-label="A month of applications as 200 squares, the riskiest first; the squares the team reviews are filled and this application is marked"></div>
+        <p class="queue__key"><span class="queue__on">Reviewed</span> <span class="queue__off">Not looked at</span> <span class="queue__you">This application</span></p>
+        <p class="measure__title">What moves it most</p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn" role="status"></p>
+        <figcaption>One square is about 540 applications of one month, riskiest first. A push is how much the risk changes against a middle answer to that one question. The model learned from synthetic applications, made by a generator that had learned from a real bank. Not financial advice.</figcaption>
+      </figure>
