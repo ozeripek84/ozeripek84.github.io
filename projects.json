@@ -203,6 +203,8 @@
     "problem": "Measures what each step of a search pipeline gains and costs, on three public benchmarks.",
     "group": "search",
     "headline": {"show": "6 ms", "text": "per question; the popular re-ranker took 860 ms for no proven gain"},
+    "runs": "the 2,000 redraws and the range they give; for all 18 comparisons the range lies within 0.003 of the one the project published, with the same verdict",
+    "recorded": "the score of every test question and the times, from the evaluation run",
     "fields": ["ml"],
     "measure": "Time per question on the FiQA benchmark",
     "bars": [
@@ -219,6 +221,8 @@
     "problem": "Answers work-visa questions from official pages only, with the quoted paragraph, its address and its date.",
     "group": "trust",
     "headline": {"show": "100.0%", "text": "right paragraph among the first five; search by meaning alone got 91.4%"},
+    "runs": "the check that ties an answer to its paragraph, and the word search for your own questions; both gave the same result as the Python project on all 432 cases compared",
+    "recorded": "the answers of the language model and the paragraphs found for the listed questions, from the evaluation run; nothing is written now",
     "fields": ["genai"],
     "measure": "Right paragraph among the first five",
     "bars": [

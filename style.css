@@ -130,7 +130,10 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .chart .cross { fill: none; stroke: var(--color-paper); stroke-width: 2; stroke-linecap: round; }
 .chart .ball--off { opacity: 0.22; }
 .chart .silent { fill: color-mix(in oklab, var(--color-ink) 8%, transparent); }
+.chart .win { fill: var(--color-mine); }
+.chart .loss { fill: var(--color-lost); }
 .chart .cursor { stroke: var(--color-ink); stroke-dasharray: 4 4; }
+.axis { display: flex; justify-content: space-between; font-weight: 700; }
 .try__tip { position: absolute; top: 0; left: var(--x); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-tag); background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; pointer-events: none; transform: translateX(var(--space-xs)); }
 .try__tip[data-side="left"] { transform: translateX(calc(-100% - var(--space-xs))); }
 .try__tip--wide { max-width: min(300px, 60%); white-space: normal; line-height: 1.35; }
@@ -175,6 +178,10 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .given small { font-size: var(--text-sm); }
 .given p { flex-basis: 100%; font-size: var(--text-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: clip; overflow-wrap: anywhere; }
 .given .leak { padding: 0 var(--space-xs); border-radius: var(--radius-tag); background: var(--color-lost); color: var(--color-on-mine); font-size: var(--text-sm); }
+.given .tag { padding: 0 var(--space-xs); border-radius: var(--radius-tag); background: color-mix(in oklab, var(--color-ink) 10%, transparent); font-size: var(--text-sm); }
+.given .is-source .tag { background: var(--color-mine); color: var(--color-on-mine); font-weight: 700; }
+.try .big { font-size: var(--text-title); font-weight: 800; line-height: 1.25; }
+.law[hidden] { display: none; }
 .law mark { padding: 0 var(--space-2xs); border-radius: var(--radius-tag); background: var(--color-hero-paper); color: var(--color-mark); }
 .law cite { display: block; margin-bottom: var(--space-xs); font-size: var(--text-sm); font-style: normal; font-weight: 500; }
 

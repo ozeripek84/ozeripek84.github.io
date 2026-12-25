@@ -1,0 +1,23 @@
+      <div class="try__head">
+        <h2>Is the better search really better?</h2>
+        <p>Pick two ways to search. The page draws the test questions again, 2,000 times, to see whether the gain holds or was luck.</p>
+        <div class="try__days" role="group" aria-label="Duels to try"></div>
+      </div>
+      <form aria-label="Two searches and a set of questions">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Search A <select name="a"></select></label>
+        <label class="try__ask">against search B <select name="b"></select></label>
+        <fieldset class="people"><legend>Questions about</legend></fieldset>
+        <label>Questions used <output></output><input type="range" name="n" min="10" step="1"></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The scores are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="How far the gain of search A moves when the questions are drawn again"></svg></div>
+        <p class="axis"><span>B is better</span><span>A is better</span></p>
+        <ul class="bars">
+          <li class="qa mine"><span></span><span class="value"></span><span class="bar"></span></li>
+          <li class="qb"><span></span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="time"></p>
+        <figcaption></figcaption>
+      </figure>

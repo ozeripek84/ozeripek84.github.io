@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -32,5 +32,19 @@ if (files.law) {
 if (files.sql) {
   const { check } = await import(here('text2sql-analyst/logic.js')), data = read(here('text2sql-analyst/data.json')), want = read(files.sql);
   report('sql', want.length, want.map(([sql, verdict]) => ({ sql, verdict, got: check(sql, data.tables, data.functions) })).filter((r) => r.got.verdict !== r.verdict));
+}
+if (files.visa) {
+  const { ground, index, passages } = await import(here('visa-rules-citation/logic.js')), all = passages(read(here('visa-rules-citation/data.json'))), want = read(files.visa), find = index(all), wrong = [];
+  for (const [q, text, hits, chunk, quotes, support] of want.ground) { const { best } = ground(text, q, hits.map((i) => all[i])); if ((best?.passage.n ?? null) !== chunk || !same(best?.quotes ?? null, quotes) || (best?.support ?? null) !== support) wrong.push({ q, text, chunk, quotes, support, got: best && [best.passage.n, best.quotes, best.support] }); }
+  for (const [q, top] of want.search) if (!same(find(q), top)) wrong.push({ q, top, got: find(q) });
+  report('visa', want.ground.length + want.search.length, wrong);
+}
+if (files.lab) { // the redraws of the browser against the intervals the project published
+  const { dice, mean, range, redraw } = await import(here('hybrid-retrieval-lab/logic.js')), { sets } = read(here('hybrid-retrieval-lab/data.json')), wrong = []; let n = 0;
+  for (const [name, s] of Object.entries(sets)) {
+    for (const [m, v] of Object.entries(s.means ?? {})) { n++; if (Math.abs(mean(s.scores[m]) - v) > 6e-5) wrong.push({ name, m, v, got: mean(s.scores[m]) }); }
+    for (const c of s.project ?? []) { n++; const gains = s.scores[c.a].map((v, i) => v - s.scores[c.b][i]), roll = dice(1), [low, high] = range(Array.from({ length: 2000 }, () => redraw(gains, roll))); if (Math.abs(low - c.low) > 0.003 || Math.abs(high - c.high) > 0.003 || low * high > 0 !== c.low * c.high > 0) wrong.push({ name, ...c, got: [low, high] }); }
+  }
+  report('lab', n, wrong);
 }
 process.exit(bad ? 1 : 0);

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid-Retrieval-Lab-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Measures what each step of a search pipeline gains and costs, on three public benchmarks. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hybrid-Retrieval-Lab-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Measures what each step of a search pipeline gains and costs, on three public benchmarks.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/hybrid-retrieval-lab/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/hybrid-retrieval-lab/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=241b9e0e">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--search top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</h1>
+      <p class="lead">Measures what each step of a search pipeline gains and costs, on three public benchmarks.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Hybrid-Retrieval-Lab-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="hybrid" role="img" aria-label="Two ranked stacks of results slide together into one"><img src="../../posters/hybrid.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--search">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Is the better search really better?</h2>
+        <p>Pick two ways to search. The page draws the test questions again, 2,000 times, to see whether the gain holds or was luck.</p>
+        <div class="try__days" role="group" aria-label="Duels to try"></div>
+      </div>
+      <form aria-label="Two searches and a set of questions">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Search A <select name="a"></select></label>
+        <label class="try__ask">against search B <select name="b"></select></label>
+        <fieldset class="people"><legend>Questions about</legend></fieldset>
+        <label>Questions used <output></output><input type="range" name="n" min="10" step="1"></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The scores are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="How far the gain of search A moves when the questions are drawn again"></svg></div>
+        <p class="axis"><span>B is better</span><span>A is better</span></p>
+        <ul class="bars">
+          <li class="qa mine"><span></span><span class="value"></span><span class="bar"></span></li>
+          <li class="qb"><span></span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="time"></p>
+        <figcaption></figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the 2,000 redraws and the range they give; for all 18 comparisons the range lies within 0.003 of the one the project published, with the same verdict.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the score of every test question and the times, from the evaluation run.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Time per question on the FiQA benchmark</p>
+      <ul class="bars">
+        <li class="mine"><span>Keyword search and embeddings, fused</span><span class="value">6 ms</span><span class="bar" style="--v:0.0070"></span></li>
+        <li><span>The same with a re-ranker on top</span><span class="value">860 ms</span><span class="bar" style="--v:1.0000"></span></li>
+      </ul>
+      <p>The popular re-ranker brought no proven gain on any set. Fusing the two searches beat keyword search on all three.</p>
+      <p class="tech">Built with BM25, embeddings, cross-encoder, nDCG, bootstrap intervals, Holm correction.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Hybrid-Retrieval-Lab-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--trust" href="../visa-rules-citation/"><img src="../../posters/visa.webp" alt="" width="1200" height="640" loading="lazy"><b>Visa-<wbr>Rules-<wbr>Citation-<wbr>RAG</b></a>
+    <a class="more__link group--data" href="../text2sql-analyst/"><img src="../../posters/sql.webp" alt="" width="1200" height="640" loading="lazy"><b>Text2SQL-<wbr>Analyst-<wbr>RAG</b></a>
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>
