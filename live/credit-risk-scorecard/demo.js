@@ -18,7 +18,7 @@ for (const n of ['rate_gap', 'jobs']) Object.assign(f[n], { min: Math.ceil(model
 const signed = (v) => `${v < 0 ? '−' : '+'}${Math.abs(v)}`, inPoints = (v) => `${signed(v)} ${Math.abs(v) === 1 ? 'point' : 'points'}`, dollars = (v) => `$${v.toLocaleString('en-US')}`, pick = (n) => f[n].selectedOptions[0].text;
 const SAY = {
   amount: (v) => `Loan of ${dollars(v)}`, rate_gap: (v) => (v ? `Rate ${inPoints(v)}` : 'The usual rate'), jobs: (v) => (v ? `${v} ${v === 1 ? 'person works' : 'people work'} there` : 'Nobody works there yet'), guaranteed: () => `${pick('guaranteed')} guaranteed`,
-  business_age: () => ({ existing: 'Open for two years or more', new: 'Open for under two years', startup: 'Not open yet', 'new owner': 'New owner' })[f.business_age.value], sector: () => pick('sector'), state: () => pick('state'), programme: () => `Programme: ${pick('programme').toLowerCase()}`, owner: () => pick('owner'),
+  business_age: () => ({ existing: 'Open for two years or more', new: 'Open for under two years', startup: 'Not open yet' })[f.business_age.value], sector: () => pick('sector'), state: () => pick('state'), programme: () => `Programme: ${pick('programme').toLowerCase()}`, owner: () => pick('owner'),
   collateral: (v) => (v === 'yes' ? 'Collateral' : 'No collateral'), revolving: (v) => (v === 'yes' ? 'Credit line' : 'Paid out at once'), fixed_rate: (v) => (v === 'yes' ? 'Fixed rate' : 'Rate can change'), franchise: (v) => (v === 'yes' ? 'Franchise' : 'No franchise'),
 };
 const shop = { amount: 350000, rate_gap: 0, jobs: 12, guaranteed: '0.75', business_age: 'existing', sector: 'manufacturing', state: 'WI', programme: 'preferred lender', owner: 'corporation', collateral: true, revolving: false, fixed_rate: false, franchise: false };
@@ -37,7 +37,7 @@ function draw() {
   f.amount.parentElement.querySelector('output').textContent = dollars(x.amount);
   f.rate_gap.parentElement.querySelector('output').textContent = x.rate_gap ? inPoints(x.rate_gap) : 'the same';
   f.jobs.parentElement.querySelector('output').textContent = x.jobs;
-  says.textContent = `${score} points. About 1 in ${Math.max(2, Math.round(1 / card))} such loans goes bad${score <= cut ? '. It lies among the riskiest fifth.' : '.'}`;
+  says.textContent = `${score} points. About 1 in ${+Math.max(2, 1 / card).toPrecision(2)} such loans goes bad${score <= cut ? '. It lies among the riskiest fifth.' : '.'}`;
   $('.scale').style.setProperty('--you', place(score));
   Object.assign(credit, { place: place(score), cut: place(cut) });
   const top = Math.max(0.08, card, trees);
