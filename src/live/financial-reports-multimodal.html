@@ -1,0 +1,19 @@
+      <div class="try__head">
+        <h2>The model reads, the code calculates</h2>
+        <p>A small model picked the rows out of an annual report and wrote the formula. The sum is done here, by code. Change an amount, empty a box or rewrite the formula.</p>
+        <div class="try__days" role="group" aria-label="Cases to try"></div>
+      </div>
+      <form aria-label="A calculation">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Case <select name="which"></select></label>
+        <label class="try__ask">Formula the model wrote <textarea class="code" name="formula" rows="2" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
+        <div class="amounts"></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The calculator is loading.</p>
+        <p class="try__warn" role="status"></p>
+        <p class="sum code"></p>
+        <p class="measure__title">Where each number stands</p>
+        <ol class="given"></ol>
+        <figcaption>Amounts from the public annual reports (Form 10-K) of the companies. Brackets mean minus only where a result can be negative. The test questions come from <a href="https://github.com/patronus-ai/financebench">FinanceBench</a> and are told here in my words. Not financial advice.</figcaption>
+      </figure>

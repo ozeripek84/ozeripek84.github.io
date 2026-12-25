@@ -212,6 +212,8 @@
     "problem": "Reads figures from the tables and charts of annual reports and shows the page behind every number.",
     "group": "data",
     "headline": {"show": "33 of 50", "text": "right with my safeguards; the simplest version got 37"},
+    "runs": "the calculator and its rules for printed amounts, the same results as the Python version on 1,070 comparisons",
+    "recorded": "which rows the small model found in the reports, and the formulas it wrote, for twelve of the 65 test questions",
     "fields": ["genai"],
     "lost": true,
     "measure": "Right answers, of 50",

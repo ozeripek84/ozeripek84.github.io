@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -76,5 +76,15 @@ if (files.memory) {
     for (const [at, p] of days) { const got = period(t, day(at))?.map(iso) ?? null; if (!same(got, p)) wrong.push({ t, at, p, got }); }
   }
   report('memory', want.pairs.length + want.texts.length * 6, wrong);
+}
+if (files.finance) {
+  const { amount, result, signed } = await import(here('financial-reports-multimodal/logic.js')), want = read(files.finance), wrong = [];
+  for (const [formula, values, unit, decimals, yes] of want.sums) {
+    let got = null; try { got = result({ formula, unit, decimals }, values); } catch { /* refused */ }
+    if (yes === null ? got !== null : !got || Math.abs(got.value - yes[0]) > 1e-9 * Math.abs(yes[0]) || got.text !== yes[1]) wrong.push({ formula, values, unit, yes, got });
+  }
+  for (const [p, v] of want.printed) if (amount(p) !== v && !(amount(p) === 0 && v === 0)) wrong.push({ p, v, got: amount(p) });
+  for (const [n, v] of want.signs) if (signed(n, -5) !== v) wrong.push({ n, v });
+  report('finance', want.sums.length + want.printed.length + want.signs.length, wrong);
 }
 process.exit(bad ? 1 : 0);
