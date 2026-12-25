@@ -331,6 +331,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .measure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); align-content: start; }
 .measure__title { font-weight: 700; }
 .lost { justify-self: start; align-self: start; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-tag); background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); font-weight: 700; }
+.lost--top { inline-size: fit-content; margin-block: var(--space-sm) var(--space-md); }
 .bars { display: grid; gap: var(--space-sm); }
 .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; }
 .bars .value { font-weight: 700; font-variant-numeric: tabular-nums; }

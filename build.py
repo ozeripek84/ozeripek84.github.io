@@ -124,6 +124,7 @@ def pages():
             version=version, slug=slug(p), repo=p["repo"], name=name(p), problem=escape(p["problem"]), group=p["group"], github=OWNER + p["repo"],
             kind="model" if p["group"] == "ml" else "RAG", scene=scene(p, "../../", lazy=False), demo=inside.rstrip(),
             runs=escape(p["runs"]), recorded=f'<div><dt>Recorded earlier</dt><dd>{escape(p["recorded"])}.</dd></div>' if p.get("recorded") else "",
+            state='<p class="lost lost--top">In progress: the results are not final</p>' if "wip" in p else "", read="Read the code so far" if "wip" in p else "Read the code and the full results",
             measured=measured(p), tech=escape(", ".join(p["tech"])), more=others(p, projects),
         )
 
