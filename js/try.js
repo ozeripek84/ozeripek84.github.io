@@ -48,9 +48,28 @@ function point(e) {
 for (const [name, [min, mid, max]] of Object.entries({ wind: model.limits.wind, solar: model.limits.solar, load: model.limits.load, price: model.limits.price_week })) {
   Object.assign(form.elements[name], { min: Math.floor(min), max: Math.ceil(max), value: Math.round(mid) });
 }
-form.addEventListener('input', draw);
+form.addEventListener('input', () => { stop(); draw(); });
+
+// "Start demo": the weather of a dark January day turns into a windy Sunday in May, and the price follows.
+const from = { wind: 3, solar: 1, load: 63, price: 110 }, to = { wind: 35, solar: 14, load: 44, price: 70 }, button = $('.try__start');
+let run = 0;
+function stop() { cancelAnimationFrame(run); run = 0; button.textContent = 'Start demo'; }
+export function play(toggle) {
+  if (run) return toggle && stop();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (const k in to) form.elements[k].value = to[k]; form.elements.day.value = 'sunday'; form.elements.month.value = 5; return draw(); }
+  const began = performance.now(), wait = 900, long = 5200;
+  form.elements.day.value = 'weekday'; form.elements.month.value = 1; button.textContent = 'Stop';
+  const step = (now) => {
+    const u = Math.max(0, Math.min(1, (now - began - wait) / long)), k = u * u * (3 - 2 * u);
+    for (const n in to) form.elements[n].value = from[n] + (to[n] - from[n]) * k;
+    if (u > 0.5) { form.elements.day.value = 'sunday'; form.elements.month.value = 5; }
+    draw();
+    if (u < 1) run = requestAnimationFrame(step); else stop();
+  };
+  run = requestAnimationFrame(step);
+}
 form.addEventListener('submit', (e) => e.preventDefault());
-for (const b of form.querySelectorAll('[data-set]')) b.addEventListener('click', () => { for (const [k, v] of Object.entries(JSON.parse(b.dataset.set))) form.elements[k].value = v; draw(); });
+for (const b of form.querySelectorAll('[data-set]')) b.addEventListener('click', () => { for (const [k, v] of Object.entries(JSON.parse(b.dataset.set))) form.elements[k].value = v; stop(); draw(); });
 svg.addEventListener('pointermove', point); svg.addEventListener('pointerdown', point);
 svg.addEventListener('pointerleave', () => { tip.hidden = true; svg.querySelector('.cursor').setAttribute('visibility', 'hidden'); });
 // one unit is one pixel, so the labels stay readable on a phone

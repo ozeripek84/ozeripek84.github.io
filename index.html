@@ -34,7 +34,7 @@
   --color-paper: #fbfaff; --color-ink: #25233d; --color-ink-2: #403d5c; --color-on-ink: #fbfaff; --color-focus: #1f3fd1;
   --color-hero: #ffd043; --color-close: #cfc0ff; --color-lab: #a9ecd0;
   --color-brand: #8c1238; --color-on-brand: #fff3f5; --color-on-brand-2: #ffd5de;
-  --color-mine: #2348e0; --color-lost: #c5301c;
+  --color-mine: #2348e0; --color-on-mine: #fbfaff; --color-lost: #c5301c;
   --tint-1: #e3daff; --tint-2: #c9f0df; --tint-3: #ffdac9; --tint-4: #cfe3ff; --tint-5: #ffe9a6; --tint-6: #ffd3df;
   --color-ring: #fbfaff; --color-portrait: #2f5cff;
 }
@@ -43,7 +43,7 @@
     --color-paper: #191730; --color-ink: #f4f2ff; --color-ink-2: #d5d1ec; --color-on-ink: #25233d; --color-focus: #ffd043;
     --color-hero: #44388f; --color-close: #44388f; --color-lab: #175246;
     --color-brand: #74102f;
-    --color-mine: #9db4ff; --color-lost: #ff9d8c;
+    --color-mine: #9db4ff; --color-on-mine: #191730; --color-lost: #ff9d8c;
     --tint-1: #40376f; --tint-2: #1d4f45; --tint-3: #653a2a; --tint-4: #264773; --tint-5: #5d4917; --tint-6: #642f45;
   }
 }
@@ -79,7 +79,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .scene.is-live img { visibility: hidden; }
 
 /* first screen */
-.hero { display: flex; flex-direction: column; min-height: min(100svh, 980px); background: var(--color-hero); }
+.hero { position: relative; display: flex; flex-direction: column; min-height: min(100svh, 980px); background: var(--color-hero); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-md); font-weight: 600; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; }
 .nav a:hover { text-decoration-color: currentColor; }
@@ -95,6 +95,9 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .portrait--empty { color: var(--color-ring); font-size: clamp(3.25rem, 7vw, 6.5rem); font-weight: 800; line-height: 1; }
 .scene--hero { flex: 1; aspect-ratio: auto; min-height: clamp(260px, 30vw, 460px); }
 .scene--hero img { object-fit: cover; }
+.pin { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-md); border: 3px solid var(--color-ring); border-radius: var(--radius-pill); background: var(--color-mine); color: var(--color-on-mine); font-weight: 800; white-space: nowrap; text-decoration: none; }
+.pin[hidden] { display: none; }
+.pin:hover { background: color-mix(in oklab, var(--color-mine) 82%, var(--color-ink)); }
 
 .record { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--space-lg) var(--space-2xl); padding-block: var(--space-2xl); }
 .record strong { display: block; font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
@@ -120,6 +123,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .try { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--space-2xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); }
 .try[hidden] { display: none; }
 .try__head { grid-column: 1 / -1; display: grid; gap: var(--space-xs); }
+.try__start { justify-content: center; cursor: pointer; font: inherit; font-weight: 700; }
 .try__days { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .chip { min-height: 44px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .chip:hover { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
@@ -219,7 +223,6 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 }
 @media (max-width: 48rem) {
   :root { --gutter: 20px; --space-3xl: 64px; --space-2xl: 48px; --gap: 16px; --radius-card: 26px; }
-  .hero { position: relative; }
   .nav { gap: 0 var(--space-md); padding-right: 116px; }
   .nav .nav__name { flex-basis: 100%; }
   .pause { position: absolute; z-index: 1; right: var(--gutter); bottom: 252px; background: var(--color-hero); font-size: var(--text-sm); }
@@ -266,7 +269,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <h1>I build AI that has to pass a test.</h1>
       <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#models">Try a live model</a>
+        <a class="btn btn--primary" href="#models" data-start="power">Start ML demo</a>
         <a class="btn" href="#projects">15 RAG projects</a>
         <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
@@ -275,6 +278,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
     <img class="portrait" src="photo.webp" alt="Özer İpek" width="480" height="480">
   </div>
   <div class="scene scene--hero" data-scene="hero" role="img" aria-label="A marble run: coloured marbles roll through three machines marked GenAI, ML and Automation and land in a jar"><img src="posters/hero.webp" alt="" width="2000" height="640"></div>
+  <a class="pin" href="#models" data-pin="ml" data-start="power" hidden>Start demo</a>
 </header>
 <main>
 <ul class="record container">
@@ -300,6 +304,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p>Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
       </div>
       <form aria-label="Tomorrow in Germany">
+        <button class="btn btn--primary try__start" type="button" data-start="power">Start demo</button>
         <div class="try__days">
           <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
           <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
@@ -632,7 +637,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }
 const tryIt = document.querySelector('.try');
-new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }); } }, { rootMargin: '600px' }).observe(tryIt);
+let model;
+const load = () => (model ??= import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }));
+new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(tryIt);
+for (const a of document.querySelectorAll('[data-start="power"]')) a.addEventListener('click', () => load().then((m) => m?.play(a.matches('button'))));
 </script>
 </body>
 </html>

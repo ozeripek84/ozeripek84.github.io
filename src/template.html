@@ -32,7 +32,7 @@ $css</style>
       <h1>I build AI that has to pass a test.</h1>
       <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#models">Try a live model</a>
+        <a class="btn btn--primary" href="#models" data-start="power">Start ML demo</a>
         <a class="btn" href="#projects">$count RAG projects</a>
         <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
@@ -41,6 +41,7 @@ $css</style>
     $portrait
   </div>
   <div class="scene scene--hero" data-scene="hero" role="img" aria-label="A marble run: coloured marbles roll through three machines marked GenAI, ML and Automation and land in a jar"><img src="posters/hero.webp" alt="" width="2000" height="640"></div>
+  <a class="pin" href="#models" data-pin="ml" data-start="power" hidden>Start demo</a>
 </header>
 <main>
 <ul class="record container">
@@ -66,6 +67,7 @@ $css</style>
         <p>Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
       </div>
       <form aria-label="Tomorrow in Germany">
+        <button class="btn btn--primary try__start" type="button" data-start="power">Start demo</button>
         <div class="try__days">
           <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
           <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
@@ -138,7 +140,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }
 const tryIt = document.querySelector('.try');
-new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }); } }, { rootMargin: '600px' }).observe(tryIt);
+let model;
+const load = () => (model ??= import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }));
+new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(tryIt);
+for (const a of document.querySelectorAll('[data-start="power"]')) a.addEventListener('click', () => load().then((m) => m?.play(a.matches('button'))));
 </script>
 </body>
 </html>

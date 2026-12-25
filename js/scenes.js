@@ -304,7 +304,7 @@ export const scenes = {
   } },
 
   // the first screen: questions run through three machines and come out sorted
-  hero: { still: 7.35, fov: 22, eye: [0, 3.6, 17.5], look: [0, 2.85, 0], span: 11, pan: 9.7, yaw: 0, build(g) {
+  hero: { still: 7.35, fov: 22, eye: [0, 3.6, 17.5], look: [0, 2.85, 0], span: 11, pan: 9.7, yaw: 0, pins: { ml: [-1.6, 0.72, 0.4] }, build(g) {
     const loop = range(13).map((i) => { const a = -Math.PI / 2 + (i / 12) * Math.PI * 2; return [1.9 + Math.cos(a) * 1.02 + i * 0.045, 2.3 + Math.sin(a) * 1.02, -0.32 + i * 0.053]; });
     const path = curve([[-9, 5.3, 0], [-8.6, 4.6, 0], [-7.6, 4.1, 0], [-6.2, 3.55, 0], [-4.6, 2.85, 0], [-3, 2.35, 0], [-1.4, 1.85, 0], [0.2, 1.42, -0.25], ...loop, [3.9, 1.5, 0.2], [5, 1.5, 0], [6.3, 1.25, 0], [7.2, 0.98, 0], [8, 0.75, 0]]);
     path.arcLengthDivisions = 600;

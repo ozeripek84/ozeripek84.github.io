@@ -33,6 +33,19 @@ export function draw(v, ctx, w, h, t, tilt = 0) {
   ctx.clearRect(0, 0, w, h); ctx.drawImage(gl.domElement, 0, H - h, w, h, 0, 0, w, h);
 }
 
+// Links that stand in the scene: each one is moved to the place on screen where its machine is drawn.
+const at = new T.Vector3();
+function pin(v) {
+  for (const [name, place] of Object.entries(v.s.def.pins ?? {})) {
+    const a = document.querySelector(`[data-pin="${name}"]`);
+    if (!a) continue;
+    at.set(...place); v.s.g.updateWorldMatrix(true, false); at.applyMatrix4(v.s.g.matrixWorld).project(v.s.cam);
+    const x = ((at.x + 1) / 2) * v.el.clientWidth, y = v.el.offsetTop + ((1 - at.y) / 2) * v.el.clientHeight;
+    a.hidden = x < 70 || x > v.el.clientWidth - 70;  // never cut in half at the edge of a phone
+    a.style.transform = `translate(-50%, -50%) translate(${(v.el.offsetLeft + x).toFixed(1)}px, ${y.toFixed(1)}px)`;
+  }
+}
+
 export async function start(boxes, button) {
   await document.fonts.load('700 40px "Host Grotesk"');
   const views = [...boxes].map((el) => ({ el, on: false, canvas: null }));
@@ -46,6 +59,7 @@ export async function start(boxes, button) {
     if (!w || !h) return;
     if (v.canvas.width !== w || v.canvas.height !== h) { v.canvas.width = w; v.canvas.height = h; }
     draw(v.s, v.ctx, w, h, clock + v.s.def.still, tilt * (v.s.def.span ? 0.12 : 0.5));
+    pin(v);
   };
   const tick = (now) => {
     requestAnimationFrame(tick);
