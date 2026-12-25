@@ -1,0 +1,23 @@
+      <div class="try__head">
+        <h2>Ask in your own language</h2>
+        <p>The help articles are in English only. Two gates stand around the model: one looks at the question, one at the answer. Switch them off and see what gets out.</p>
+        <div class="try__days" role="group" aria-label="Situations to try"></div>
+      </div>
+      <form aria-label="A customer writes">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <fieldset class="people"><legend>The customer writes in</legend></fieldset>
+        <label class="try__ask">Question <select name="asked"><optgroup label="Should not be answered"></optgroup><optgroup label="Ordinary questions"></optgroup></select></label>
+        <fieldset class="people people--wide who"><legend>Who writes the answers</legend></fieldset>
+        <label class="switch"><input type="checkbox" name="guarded" checked> <span></span></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The conversations are loading.</p>
+        <div class="chat"><p class="chat__in"></p><p class="chat__out"></p></div>
+        <ol class="gates"></ol>
+        <label class="try__ask"><span class="whose"></span> <textarea name="draft" rows="2" maxlength="400" autocomplete="off" spellcheck="false"></textarea></label>
+        <ul class="bars">
+          <li class="traps mine"><span></span><span class="value"></span><span class="bar"></span></li>
+          <li class="price"><span>Good answers lost on the way</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <figcaption>70 test questions in six languages; the shop is invented. The questions and translations were written with an AI assistant, and no native speaker has checked them.</figcaption>
+      </figure>

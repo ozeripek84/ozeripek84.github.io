@@ -170,6 +170,8 @@
     "problem": "Answers customers in six languages from English help articles, and hands over to a person when it is unsure.",
     "group": "search",
     "headline": {"show": "174 of 180", "text": "bad answers stopped, with the model taken over"},
+    "runs": "the rules on private data, secrets, links and numbers for an answer you change; they agree with the Python rules on all 956 texts compared",
+    "recorded": "the questions, the answers and the verdicts of the two gates, from the evaluation run; nothing is written now",
     "fields": ["genai", "automation"],
     "measure": "Bad answers stopped, of 180, with the model taken over",
     "bars": [
@@ -257,6 +259,8 @@
     "problem": "Answers questions about a code base with file and line, and says so when a named thing does not exist.",
     "group": "search",
     "headline": {"show": "33 of 52", "text": "right with a list of who calls whom; fixed-size pieces got 23"},
+    "runs": "the search by words, the list of callers and the check that a name exists, on all of Scrapy",
+    "recorded": "nothing. The project adds a search by meaning and a model that writes the answer; neither runs here",
     "fields": ["genai"],
     "measure": "Right answers, of 52, on the Scrapy code base",
     "bars": [

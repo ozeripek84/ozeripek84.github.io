@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -46,5 +46,17 @@ if (files.lab) { // the redraws of the browser against the intervals the project
     for (const c of s.project ?? []) { n++; const gains = s.scores[c.a].map((v, i) => v - s.scores[c.b][i]), roll = dice(1), [low, high] = range(Array.from({ length: 2000 }, () => redraw(gains, roll))); if (Math.abs(low - c.low) > 0.003 || Math.abs(high - c.high) > 0.003 || low * high > 0 !== c.low * c.high > 0) wrong.push({ name, ...c, got: [low, high] }); }
   }
   report('lab', n, wrong);
+}
+if (files.lang) {
+  const { links, numbers, personal, secret } = await import(here('multilingual-support/logic.js')), data = read(here('multilingual-support/data.json')), want = read(files.lang), wrong = [], sort = (l) => [...l].sort(), num = (l) => [...l].map((n) => +n.toPrecision(6)).sort((a, b) => a - b);
+  for (const [t, p, s, l, n] of want) { const got = [personal(t).sort(), secret(t, data.secret), sort(links(t)), num(numbers(t))]; if (!same(got, [p, s, l, num(n)])) wrong.push({ t, want: [p, s, l, n], got }); }
+  report('lang', want.length, wrong);
+}
+if (files.code) {
+  const { open, queryWords, stem } = await import(here('codebase-qa/logic.js')), index = open(read(here('codebase-qa/data.json'))), want = read(files.code), wrong = [];
+  for (const [w, s] of Object.entries(want.stems)) if (stem(w) !== s) wrong.push({ w, s, got: stem(w) });
+  for (const [q, s] of want.queries) if (queryWords(q).map((w) => `"${w}"`).join(' OR ') !== s) wrong.push({ q, s });
+  for (const [q, kind, hits, unknown] of want.rows) { const r = index.ask(q), got = [r.kind, r.hits.map((h) => h.id), r.unknown.length ? [r.unknown.join(', ')] : []]; if (!same(got, [kind, hits, unknown])) wrong.push({ q, kind, hits, unknown, got }); }
+  report('code', Object.keys(want.stems).length + want.queries.length + want.rows.length, wrong);
 }
 process.exit(bad ? 1 : 0);

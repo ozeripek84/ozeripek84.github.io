@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codebase-QA-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Answers questions about a code base with file and line, and says so when a named thing does not exist. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Codebase-QA-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Answers questions about a code base with file and line, and says so when a named thing does not exist.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/codebase-qa/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/codebase-qa/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=e6d14241">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--search top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Codebase-<wbr>QA-<wbr>RAG</h1>
+      <p class="lead">Answers questions about a code base with file and line, and says so when a named thing does not exist.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Codebase-QA-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="codebase" role="img" aria-label="One line of a code file lights up together with the two files that call it"><img src="../../posters/codebase.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--search">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Ask who calls a function</h2>
+        <p>This page has read Scrapy, an open-source web crawler with 192 Python files. Ask in plain English and open the exact lines on GitHub. Click any name to walk on.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="A question about the code">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Your question <textarea class="big" name="question" rows="4" maxlength="200" autocomplete="off" spellcheck="false"></textarea></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The code index is loading.</p>
+        <p class="try__warn" role="status"></p>
+        <div class="web">
+          <div><p class="measure__title">Called from</p><ul class="web__in"></ul></div>
+          <p class="web__name"></p>
+          <div><p class="measure__title">Calls</p><ul class="web__out"></ul></div>
+        </div>
+        <p class="measure__title found"></p>
+        <ol class="given"></ol>
+        <figcaption>Scrapy 2.20.0, in 2,599 pieces cut by function. Scrapy is open source under the <a href="https://github.com/scrapy/scrapy/blob/2.20.0/LICENSE">BSD licence</a>. Calls are matched by name, so two functions with the same name share their callers.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the search by words, the list of callers and the check that a name exists, on all of Scrapy.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>nothing. The project adds a search by meaning and a model that writes the answer; neither runs here.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Right answers, of 52, on the Scrapy code base</p>
+      <ul class="bars">
+        <li><span>Fixed-size pieces</span><span class="value">23</span><span class="bar" style="--v:0.4423"></span></li>
+        <li><span>Cut by function</span><span class="value">27</span><span class="bar" style="--v:0.5192"></span></li>
+        <li class="mine"><span>Plus a list of who calls whom</span><span class="value">33</span><span class="bar" style="--v:0.6346"></span></li>
+      </ul>
+      <p>Weak spot: when a question describes the code in other words, only 6 of 22 come out right.</p>
+      <p class="tech">Built with function-level chunking, call graph, hybrid search, incremental indexing.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Codebase-QA-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--search" href="../multilingual-support/"><img src="../../posters/multilingual.webp" alt="" width="1200" height="640" loading="lazy"><b>Multilingual-<wbr>Support-<wbr>RAG</b></a>
+    <a class="more__link group--search" href="../hybrid-retrieval-lab/"><img src="../../posters/hybrid.webp" alt="" width="1200" height="640" loading="lazy"><b>Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</b></a>
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>
