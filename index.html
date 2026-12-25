@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Özer İpek, AI and GenAI engineer</title>
-<meta name="description" content="AI and GenAI engineer, maker of Vitreno. 14 open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
+<meta name="description" content="AI and GenAI engineer, maker of Vitreno. 15 open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Özer İpek, AI and GenAI engineer">
-<meta property="og:description" content="14 open projects, each with its measured result, including the ideas that did not win.">
+<meta property="og:description" content="15 open projects, each with its measured result, including the ideas that did not win.">
 <meta property="og:url" content="https://ozeripek84.github.io/">
 <link rel="canonical" href="https://ozeripek84.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -217,7 +217,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <h1>I build AI that has to pass a test.</h1>
       <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#projects">See 14 projects</a>
+        <a class="btn btn--primary" href="#projects">See 15 projects</a>
         <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
@@ -247,13 +247,13 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 </section>
 <section class="projects container" id="projects">
   <div class="head">
-    <h2>14 projects, each with its test result</h2>
+    <h2>15 projects, each with its test result</h2>
     <p class="head__line">Each toy acts out its project. The name opens the code, and every number comes from there. In 2 of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
     <fieldset class="filter">
       <legend>Show</legend>
-      <input type="radio" name="field" id="f-all" checked><label for="f-all">All <span>14</span></label>
-      <input type="radio" name="field" id="f-genai"><label for="f-genai">GenAI / RAG <span>13</span></label>
-      <input type="radio" name="field" id="f-ml"><label for="f-ml">ML <span>6</span></label>
+      <input type="radio" name="field" id="f-all" checked><label for="f-all">All <span>15</span></label>
+      <input type="radio" name="field" id="f-genai"><label for="f-genai">GenAI / RAG <span>14</span></label>
+      <input type="radio" name="field" id="f-ml"><label for="f-ml">ML <span>7</span></label>
       <input type="radio" name="field" id="f-automation"><label for="f-automation">AI automation <span>5</span></label>
     </fieldset>
   </div>
@@ -345,6 +345,23 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       </figure>
     </article>
     <article class="card tint-6 genai ml">
+      <div class="scene" data-scene="clinical" role="img" aria-label="One question is asked six times: six equal answers count as an answer, mixed ones as not sure"><img src="posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG">Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</a></h3>
+        <p>Answers questions about US prevention guidelines with source and grade, and stays silent when it is not sure.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Right when at least 90% sure, 83 test questions in three runs</p>
+        <ul class="bars">
+        <li><span>The model’s own word for it</span><span class="value">77%</span><span class="bar" style="--v:0.7658"></span></li>
+        <li class="mine"><span>Same answer six times in a row</span><span class="value">98%</span><span class="bar" style="--v:0.9841"></span></li>
+        </ul>
+        <figcaption>Silence has a price: 2% of all questions get a wrong answer, but only 37% get an answer at all. AI wrote the questions and no medical expert checked them. Not medical advice.</figcaption>
+        <p class="tech">confidence calibration, conformal risk control, Qdrant, open 4B model</p>
+      </figure>
+    </article>
+    <article class="card tint-1 genai ml">
       <div class="scene" data-scene="brief" role="img" aria-label="Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin"><img src="posters/brief.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Company-Risk-Brief-RAG">Company-<wbr>Risk-<wbr>Brief-<wbr>RAG</a></h3>
@@ -361,7 +378,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">Qdrant hybrid search, LangChain, verifier model on ONNX, comparison of years in code, CI quality gate</p>
       </figure>
     </article>
-    <article class="card tint-1 genai ml card--lost">
+    <article class="card tint-2 genai ml card--lost">
       <div class="scene" data-scene="memory" role="img" aria-label="Chat bubbles become cards in a box; the card for Rome replaces the one for Paris"><img src="posters/memory.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Agent-Memory-RAG">Agent-<wbr>Memory-<wbr>RAG</a></h3>
@@ -379,7 +396,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">Qdrant, fact extraction, per-user isolation, deletion on request, permutation test</p>
       </figure>
     </article>
-    <article class="card tint-2 genai ml">
+    <article class="card tint-3 genai ml">
       <div class="scene" data-scene="freshness" role="img" aria-label="A slider moves along the years and the version of a page valid then steps forward"><img src="posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Knowledge-<wbr>Freshness-<wbr>RAG</a></h3>
@@ -396,7 +413,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">Qdrant, LangChain, hybrid search, re-ranking, paired tests</p>
       </figure>
     </article>
-    <article class="card tint-3 genai automation">
+    <article class="card tint-4 genai automation">
       <div class="scene" data-scene="multilingual" role="img" aria-label="Greetings in six languages circle one help article"><img src="posters/multilingual.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Multilingual-Support-RAG">Multilingual-<wbr>Support-<wbr>RAG</a></h3>
@@ -413,7 +430,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">multilingual embeddings, input and output guardrails, human hand-over, ONNX Runtime</p>
       </figure>
     </article>
-    <article class="card tint-4 genai card--lost">
+    <article class="card tint-5 genai card--lost">
       <div class="scene" data-scene="finance" role="img" aria-label="A bar chart rises from a printed page and a magnifying glass reads one bar after another"><img src="posters/finance.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Financial-Reports-Multimodal-RAG">Financial-<wbr>Reports-<wbr>Multimodal-<wbr>RAG</a></h3>
@@ -431,7 +448,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">PDF table parsing, vision model for charts, Qdrant, arithmetic in Python</p>
       </figure>
     </article>
-    <article class="card tint-5 ml end-ml">
+    <article class="card tint-6 ml">
       <div class="scene" data-scene="hybrid" role="img" aria-label="Two ranked stacks of results slide together into one"><img src="posters/hybrid.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Hybrid-Retrieval-Lab-RAG">Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</a></h3>
@@ -448,7 +465,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">BM25, embeddings, cross-encoder, nDCG, bootstrap intervals, Holm correction</p>
       </figure>
     </article>
-    <article class="card tint-6 genai">
+    <article class="card tint-1 genai">
       <div class="scene" data-scene="visa" role="img" aria-label="A paragraph is lifted from an official page and stamped"><img src="posters/visa.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Visa-Rules-Citation-RAG">Visa-<wbr>Rules-<wbr>Citation-<wbr>RAG</a></h3>
@@ -465,7 +482,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">FastAPI, hybrid search, re-ranking, verbatim citations, Docker</p>
       </figure>
     </article>
-    <article class="card tint-1 genai">
+    <article class="card tint-2 genai">
       <div class="scene" data-scene="sql" role="img" aria-label="A question drops into a database and comes out as a table; a DROP command bounces off a glass dome"><img src="posters/sql.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Text2SQL-Analyst-RAG">Text2SQL-<wbr>Analyst-<wbr>RAG</a></h3>
@@ -482,7 +499,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
         <p class="tech">PostgreSQL, SQL parsing with sqlglot, read-only role, schema retrieval</p>
       </figure>
     </article>
-    <article class="card tint-2 genai end-all">
+    <article class="card tint-3 genai end-genai">
       <div class="scene" data-scene="codebase" role="img" aria-label="One line of a code file lights up together with the two files that call it"><img src="posters/codebase.webp" alt="" width="1200" height="640" loading="lazy"></div>
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Codebase-QA-RAG">Codebase-<wbr>QA-<wbr>RAG</a></h3>

@@ -141,6 +141,23 @@ export const scenes = {
     };
   } },
 
+  // Calibrated-Clinical-Evidence-RAG: the same question six times; six equal answers count, mixed ones mean silence
+  clinical: { still: 4.35, build(g) {
+    const X = (i) => -2.15 + i * 0.86, rounds = [[C.mint, C.mint, C.mint, C.mint, C.mint, C.mint], [C.mint, C.coral, C.mint, C.butter, C.coral, C.mint]];
+    put(g, box(5.7, 0.46, 1.35, C.white, 0.18), 0, 0.23, 0.35); range(6).forEach((i) => { const r = put(g, ring(0.31, 0.06, C.ink), X(i), 0.47, 0.35); r.rotation.x = Math.PI / 2; });
+    for (const x of [-3, 3]) put(g, box(0.2, 3.5, 0.2, C.ink, 0.08), x, 1.75, -0.45); put(g, box(6.2, 0.16, 0.2, C.ink, 0.07), 0, 3.42, -0.45);
+    const head = put(g, group()); put(head, plate('?', 0.86, 0.8, C.cobalt, { size: 0.5, fg: '#fff', d: 0.6, r: 0.16 })); put(head, cyl(0.16, 0.26, C.ink, 0.27), 0, -0.5, 0);
+    const balls = range(6).map(() => put(g, ball(0.27, new T.MeshStandardMaterial({ roughness: 0.35 })))), tone = rounds.map((r) => r.map((c) => new T.Color(c)));
+    const yes = put(g, bubble('Answer', 2.5, 0.95, C.mint, { size: 0.5, fg: '#fff' })), no = put(g, bubble('Not sure', 2.5, 0.95, C.white, { size: 0.44 }));
+    return (t) => {
+      const p = ((t / 12) % 1) * 2, n = Math.floor(p), k = p - n, step = (k - 0.05) / 0.09, i = Math.min(5, Math.max(0, Math.floor(step)));
+      head.position.set(k > 0.6 ? lerp(X(5), X(0), s(k, 0.72, 0.98)) : lerp(X(Math.max(0, i - 1)), X(i), i ? s(step - i, 0, 0.45) : 1), 3, 0.35);
+      balls.forEach((b, j) => { const f = clamp((step - j - 0.45) / 0.75), out = s(k, 0.9 + j * 0.008, 0.95 + j * 0.008); b.material.color.copy(tone[n][j]); b.position.set(X(j), lerp(2.45, 0.62, f * f) + (f === 1 ? 0.22 * arc(clamp((step - j - 1.2) / 0.5)) : 0), 0.35); size(b, f > 0 ? 1 - out : 0); });
+      const say = pop(s(k, 0.68, 0.76)) * (1 - s(k, 0.9, 0.96));
+      yes.position.set(0, 1.75 + 0.06 * Math.sin(t * 2), 0.2); no.position.copy(yes.position); size(yes, n ? 0 : say); size(no, n ? say : 0);
+    };
+  } },
+
   // Agent-Memory-RAG: talk goes in, dated cards come out; a newer card strikes the old one
   memory: { still: 6.6, build(g) {
     const talk = range(4).map((i) => put(g, bubble(['I moved', 'to Rome', 'my cat', 'on Friday'][i], 1.75, 0.62, i % 2 ? C.white : C.lilac, { size: 0.3 })));

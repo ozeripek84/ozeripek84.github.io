@@ -71,6 +71,20 @@
     "tech": ["MCP server", "search agents", "GraphRAG", "networkx", "paired tests"]
   },
   {
+    "repo": "Calibrated-Clinical-Evidence-RAG",
+    "scene": "clinical",
+    "scene_text": "One question is asked six times: six equal answers count as an answer, mixed ones as not sure",
+    "problem": "Answers questions about US prevention guidelines with source and grade, and stays silent when it is not sure.",
+    "fields": ["genai", "ml"],
+    "measure": "Right when at least 90% sure, 83 test questions in three runs",
+    "bars": [
+      { "label": "The model’s own word for it", "value": 121, "of": 158, "show": "77%" },
+      { "label": "Same answer six times in a row", "value": 62, "of": 63, "show": "98%", "mine": true }
+    ],
+    "note": "Silence has a price: 2% of all questions get a wrong answer, but only 37% get an answer at all. AI wrote the questions and no medical expert checked them. Not medical advice.",
+    "tech": ["confidence calibration", "conformal risk control", "Qdrant", "open 4B model"]
+  },
+  {
     "repo": "Company-Risk-Brief-RAG",
     "scene": "brief",
     "scene_text": "Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin",
