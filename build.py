@@ -16,29 +16,48 @@ def bar(b):
             f'<span class="bar" style="--v:{b["value"] / b["of"]:.4f}"></span></li>')
 
 
-def project(p):
+def scene(name, text, bars=None):
+    data = f" data-bars='{escape(json.dumps(bars), quote=True)}'" if bars else ""
+    return (f'<div class="scene" data-scene="{name}"{data} role="img" aria-label="{escape(text)}">'
+            f'<img src="posters/{name}.webp" alt="" width="1200" height="640" loading="lazy"></div>')
+
+
+def project(p, i):
     unknown = set(p["fields"]) - set(FIELDS)
     if unknown:
         sys.exit(f'{p["repo"]}: unknown field {unknown}')
     lost = p.get("lost")
+    # a record without its own scene gets jars of marbles filled from its bars
+    own = p.get("scene")
+    toy = scene(own, p["scene_text"]) if own else scene(
+        "jars", p["measure"], [{"v": b["value"] / b["of"], "mine": b.get("mine", False)} for b in p["bars"]])
     return "\n".join([
-        f'  <article class="project {" ".join(p["fields"])}{" project--lost" if lost else ""}">',
-        '    <div class="project__text">',
-        f'      <h3><a href="{OWNER}{p["repo"]}">{escape(p["repo"])}</a></h3>',
-        f'      <p>{escape(p["problem"])}</p>',
-        '      <ul class="fields">' + "".join(f"<li>{FIELDS[f]}</li>" for f in p["fields"]) + "</ul>",
-        f'      <p class="tech">{escape(", ".join(p["tech"]))}</p>',
-        "    </div>",
-        '    <figure class="measure">',
-        *(['      <p class="lost">I measured my idea and it did not win</p>'] if lost else []),
-        f'      <p class="measure__title">{escape(p["measure"])}</p>',
-        '      <ul class="bars">',
+        f'    <article class="card tint-{i % 6 + 1} {" ".join(p["fields"])}{" card--lost" if lost else ""}">',
+        f"      {toy}",
+        '      <div class="card__text">',
+        f'        <h3><a href="{OWNER}{p["repo"]}">{escape(p["repo"]).replace("-", "-<wbr>")}</a></h3>',
+        f'        <p>{escape(p["problem"])}</p>',
+        '        <ul class="fields">' + "".join(f"<li>{FIELDS[f]}</li>" for f in p["fields"]) + "</ul>",
+        "      </div>",
+        '      <figure class="measure">',
+        *(['        <p class="lost">I measured my idea and it did not win</p>'] if lost else []),
+        f'        <p class="measure__title">{escape(p["measure"])}</p>',
+        '        <ul class="bars">',
         *(bar(b) for b in p["bars"]),
-        "      </ul>",
-        f'      <figcaption>{escape(p["note"])}</figcaption>',
-        "    </figure>",
-        "  </article>",
+        "        </ul>",
+        f'        <figcaption>{escape(p["note"])}</figcaption>',
+        f'        <p class="tech">{escape(", ".join(p["tech"]))}</p>',
+        "      </figure>",
+        "    </article>",
     ])
+
+
+def portrait():
+    """photo.webp, photo.jpg or photo.png next to this file; an initial until there is one"""
+    photo = next((n for n in ("photo.webp", "photo.jpg", "photo.png") if (ROOT / n).exists()), None)
+    if photo:
+        return f'<img class="portrait" src="{photo}" alt="Özer İpek" width="480" height="480">'
+    return '<span class="portrait portrait--empty" aria-hidden="true">Ö</span>'
 
 
 def filters(projects):
@@ -55,8 +74,9 @@ def build():
         css=(ROOT / "src/style.css").read_text(),
         count=len(projects),
         lost=sum(bool(p.get("lost")) for p in projects),
+        portrait=portrait(),
         filters=filters(projects),
-        projects="\n".join(project(p) for p in projects),
+        projects="\n".join(project(p, i) for i, p in enumerate(projects)),
     )
 
 

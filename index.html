@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Özer İpek, AI and GenAI engineer</title>
-<meta name="description" content="AI and GenAI engineer. 13 open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
+<meta name="description" content="AI and GenAI engineer, maker of Vitreno. 13 open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Özer İpek, AI and GenAI engineer">
@@ -14,388 +14,498 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Hallmark · shape: Catalogue · genre: modern-minimal · theme: Console (deal 3/3, seed personal-portfolio-genai-engineer-28bc·838496e8·2026-12-25·r0) · job: hire · draw: ccca4f
- * hero: Index · nav: none, one page, the links sit in the hero and the close · footer: statement · imagery: none, the measurements are the picture · signature: every project drawn as its own measurement, baseline and result on one scale · console: graphite in dark, a cool paper in light · modes: light+dark
- * axes: light/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, thirteen rows is a long list, so a filter and the bars carry the skim */
-/* waive: 26b · guard: links and radios only, nothing on the page can be disabled · reason: no disabled state exists */
-/* waive: 44c · guard: the list is the reason to come · reason: the filter and the first project belong on the first screen */
+/* Hallmark · shape: custom, a toy shelf · genre: playful · theme: custom (the user asked for a livelier page of its own) · job: hire, and one door to the product
+ * hero: Stage, a marble run through three machines · nav: name and three anchors · footer: statement with the worker waving · imagery: 3D toys drawn live, one per project · signature: every project is a small machine that acts out its own test
+ * axes: light/grotesk-sans/chromatic-multi · posture: bold · contrast: pass · fold: pass · modes: light+dark · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V5 · weakest: H, thirteen cards of near equal weight, so one lead card and a filter carry the skim */
+/* waive: 26b · guard: links, radios and one toggle, nothing on the page can be disabled · reason: no disabled state exists */
 /* waive: 49b · guard: repository names, only at 320px · reason: the names must match GitHub */
 @font-face { font-family: "Host Grotesk"; src: url("fonts/host-grotesk.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("fonts/atkinson-mono.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
   color-scheme: light dark;
-  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
-  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
-  --text-title: clamp(1.375rem, 0.75vw + 1rem, 1.75rem); --text-section: clamp(1.75rem, 1.5vw + 1rem, 2.5rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 220ms; --dur-micro: 120ms;
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 112px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.1875rem, 0.5vw + 1rem, 1.4375rem);
+  --text-title: clamp(1.5rem, 0.8vw + 1rem, 1.875rem); --text-section: clamp(2.125rem, 3.2vw + 1rem, 4rem); --text-display: clamp(2.875rem, 5.4vw + 0.25rem, 6rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 260ms;
+  --container: 1440px; --gutter: 56px; --gap: 24px;
   --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
-  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
-  --radius-pill: 6px; --rule-hair: 1px; --tracking-display: -0.03em; --display-weight: 500;
-  --color-paper: oklch(98.5% 0.003 250); --color-paper-2: oklch(95.8% 0.005 250); --color-track: oklch(92.5% 0.007 250);
-  --color-ink: oklch(20% 0.012 250); --color-ink-2: oklch(34% 0.012 250); --color-muted: oklch(47% 0.012 250);
-  --color-rule: oklch(87% 0.008 250); --color-rule-2: oklch(72% 0.012 250);
-  --color-accent: oklch(55% 0.14 58); --color-focus: oklch(52% 0.14 250);
-  --color-cool: oklch(52% 0.14 250); --color-base-bar: oklch(66% 0.012 250);
+  --radius-card: 32px; --radius-pill: 999px; --radius-tag: 8px;
+  --color-paper: #fbfaff; --color-ink: #25233d; --color-ink-2: #403d5c; --color-on-ink: #fbfaff; --color-focus: #1f3fd1;
+  --color-hero: #ffd043; --color-close: #cfc0ff;
+  --color-brand: #8c1238; --color-on-brand: #fff3f5; --color-on-brand-2: #ffd5de;
+  --color-mine: #2348e0; --color-lost: #c5301c;
+  --tint-1: #e3daff; --tint-2: #c9f0df; --tint-3: #ffdac9; --tint-4: #cfe3ff; --tint-5: #ffe9a6; --tint-6: #ffd3df;
+  --color-ring: #fbfaff; --color-portrait: #2f5cff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-track: oklch(25% 0.01 250);
-    --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
-    --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(46% 0.012 250);
-    --color-accent: oklch(80% 0.13 58); --color-focus: oklch(77% 0.12 250);
-    --color-cool: oklch(74% 0.12 250); --color-base-bar: oklch(54% 0.012 250);
+    --color-paper: #191730; --color-ink: #f4f2ff; --color-ink-2: #d5d1ec; --color-on-ink: #25233d; --color-focus: #ffd043;
+    --color-hero: #44388f; --color-close: #44388f;
+    --color-brand: #74102f;
+    --color-mine: #9db4ff; --color-lost: #ff9d8c;
+    --tint-1: #40376f; --tint-2: #1d4f45; --tint-3: #653a2a; --tint-4: #264773; --tint-5: #5d4917; --tint-6: #642f45;
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scrollbar-color: var(--color-muted) var(--color-paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; caret-color: var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
-:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 h1, h2, h3, p, ul, figure, fieldset { margin: 0; padding: 0; }
 ul { list-style: none; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-h1 { font-size: var(--text-display); line-height: 1.02; }
-h2 { font-size: var(--text-section); line-height: 1.05; }
-h3 { font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.02em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); line-height: 0.98; }
+h2 { font-size: var(--text-section); line-height: 1; }
+h3 { font-size: var(--text-title); line-height: 1.12; letter-spacing: -0.025em; }
 p { text-wrap: pretty; }
-a { color: inherit; text-decoration-color: var(--color-rule-2); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { text-decoration-color: currentColor; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-.lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.lead { font-size: var(--text-lead); line-height: 1.4; font-weight: 500; }
+.nowrap { white-space: nowrap; }
 
 /* controls */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 500; white-space: nowrap; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
-.btn:hover { background: var(--color-track); }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-lg); border: 2px solid currentColor; border-radius: var(--radius-pill); font-weight: 700; white-space: nowrap; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.btn:hover { background: color-mix(in oklab, currentColor 12%, transparent); transform: translateY(-2px); }
 .btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-ink); }
 .btn--primary:hover { background: var(--color-ink-2); }
 
-/* hero */
-h1 span { display: block; }
-.nowrap { white-space: nowrap; }
-.hero { padding-block: var(--space-2xl); }
-.hero .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
-.hero__text, .close__text { display: grid; gap: var(--space-lg); }
-.hero__text { padding-top: var(--space-xs); }
+/* a toy: the still picture first, the live drawing on top of it once it runs */
+.scene { position: relative; aspect-ratio: 15 / 8; min-width: 0; }
+.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.scene.is-live img { visibility: hidden; }
 
-/* the filter: three radios and :has(), no script */
-.head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: start; padding-bottom: var(--space-xl); }
-.head__line { grid-column: 2; grid-row: 1 / span 2; color: var(--color-muted); }
-.filter { grid-column: 1; min-width: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
-.filter legend { float: left; margin-right: var(--space-xs); padding: 0; color: var(--color-muted); }
+/* first screen */
+.hero { display: flex; flex-direction: column; min-height: min(100svh, 980px); background: var(--color-hero); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-md); font-weight: 600; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; }
+.nav a:hover { text-decoration-color: currentColor; }
+.nav .nav__name { margin-right: auto; font-size: var(--text-lead); font-weight: 800; letter-spacing: -0.02em; }
+.pause { min-width: 8.6em; min-height: 44px; padding: 0 var(--space-md); border: 2px solid currentColor; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; cursor: pointer; }
+.pause:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+.pause:active { transform: translateY(1px); }
+.pause[hidden] { display: inline-block; visibility: hidden; }
+.hero__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl); align-items: center; padding-block: var(--space-md); }
+.hero h1 { max-width: 11em; }
+.hero .lead { max-width: 34em; margin-block: var(--space-md) var(--space-lg); }
+.portrait { display: grid; place-items: center; width: clamp(150px, 19vw, 280px); height: auto; aspect-ratio: 1; border: clamp(6px, 0.8vw, 12px) solid var(--color-ring); border-radius: 50%; background: var(--color-portrait); object-fit: cover; box-shadow: 0 18px 32px -14px rgb(37 35 61 / 0.45); }
+.portrait--empty { color: var(--color-ring); font-size: clamp(3.25rem, 7vw, 6.5rem); font-weight: 800; line-height: 1; }
+.scene--hero { flex: 1; aspect-ratio: auto; min-height: clamp(260px, 30vw, 460px); }
+.scene--hero img { object-fit: cover; }
+
+.record { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--space-lg) var(--space-2xl); padding-block: var(--space-2xl); }
+.record strong { display: block; font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+
+/* the product */
+.vitreno { background: var(--color-brand); color: var(--color-on-brand); }
+.vitreno .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; padding-block: var(--space-2xl); }
+.vitreno__text { display: grid; gap: var(--space-lg); }
+.vitreno__text p:not(.lead) { color: var(--color-on-brand-2); }
+.vitreno .btn--primary { background: var(--color-on-brand); border-color: var(--color-on-brand); color: var(--color-brand); }
+.vitreno .btn--primary:hover { background: var(--color-on-brand-2); }
+.vitreno :focus-visible { outline-color: var(--color-on-brand); }
+
+/* the filter: four radios and :has(), no script */
+.projects { padding-block: var(--space-3xl); }
+.head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: end; padding-bottom: var(--space-xl); }
+.filter { grid-column: 1 / -1; min-width: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.filter legend { float: left; margin-right: var(--space-xs); padding: 0; font-weight: 600; }
 .filter input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.filter label { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-weight: 500; line-height: 1.35; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
-.filter label:hover { background: var(--color-paper-2); }
-.filter label span { font-family: var(--font-outlier); font-weight: 400; color: var(--color-muted); }
-.filter input:checked + label { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
-.filter input:checked + label span { color: inherit; }
-.filter input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.filter__what { flex-basis: 100%; min-height: 1.5em; margin-top: var(--space-xs); color: var(--color-muted); }
-.filter__what span { display: none; }
-main:has(#f-all:checked) .what-all, main:has(#f-genai:checked) .what-genai, main:has(#f-ml:checked) .what-ml, main:has(#f-automation:checked) .what-automation { display: inline; }
-main:has(#f-genai:checked) .project:not(.genai), main:has(#f-ml:checked) .project:not(.ml), main:has(#f-automation:checked) .project:not(.automation) { display: none; }
+.filter label { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 2px solid var(--color-ink); border-radius: var(--radius-pill); font-weight: 700; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.filter label:hover { background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
+.filter label span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.filter input:checked + label { background: var(--color-ink); color: var(--color-on-ink); }
+.filter input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.projects:has(#f-genai:checked) .card:not(.genai), .projects:has(#f-ml:checked) .card:not(.ml), .projects:has(#f-automation:checked) .card:not(.automation) { display: none; }
 
-/* one project, one measurement */
-.project { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
-.project__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
-.project__text p { max-width: 58ch; }
+/* one project, one toy, one measurement */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.card { position: relative; display: grid; grid-template-rows: auto auto 1fr; gap: var(--space-lg); padding: var(--space-xl); padding-top: var(--space-md); border-radius: var(--radius-card); background: var(--tint); }
+.tint-1 { --tint: var(--tint-1); } .tint-2 { --tint: var(--tint-2); } .tint-3 { --tint: var(--tint-3); } .tint-4 { --tint: var(--tint-4); } .tint-5 { --tint: var(--tint-5); } .tint-6 { --tint: var(--tint-6); }
+.card .scene { margin-inline: calc(-1 * var(--space-lg)); transition: transform 500ms var(--ease-out); }
+.card:hover .scene { transform: scale(1.03); }
+.card__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
+.card h3 a { text-decoration-color: transparent; }
+.card:hover h3 a { text-decoration-color: currentColor; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.card h3 a:focus-visible { outline: none; }
+.card h3 a:focus-visible::after { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .fields { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-.fields li { padding: 2px var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; font-size: var(--text-sm); font-weight: 500; }
-.tech { color: var(--color-muted); font-size: var(--text-sm); }
-.lost { color: var(--color-accent); font-weight: 500; }
-.measure { display: grid; gap: var(--space-md); align-content: start; }
-.measure__title { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.fields li { padding: 2px var(--space-sm); border-radius: var(--radius-tag); background: color-mix(in oklab, var(--color-ink) 12%, transparent); font-size: var(--text-sm); font-weight: 600; }
+.measure { display: grid; gap: var(--space-sm); align-content: end; }
+.measure__title { font-weight: 700; }
+.lost { justify-self: start; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-tag); background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); font-weight: 700; }
 .bars { display: grid; gap: var(--space-sm); }
-.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; color: var(--color-ink-2); }
-.bars .value { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
-.bars .mine { color: var(--color-ink); font-weight: 500; }
-.bars .mine .value { font-weight: 600; }
-.bar { grid-column: 1 / -1; height: 10px; background: var(--color-track); }
-.bar::before { content: ""; display: block; width: calc(var(--v) * 100%); min-width: 2px; height: 100%; border-radius: 0 2px 2px 0; background: var(--color-base-bar); }
-.mine .bar::before { background: var(--color-cool); }
-.project--lost .mine .bar::before { background: var(--color-accent); }
-.measure figcaption { max-width: 52ch; font-size: var(--text-sm); color: var(--color-ink-2); }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; }
+.bars .value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bars .mine { font-weight: 700; }
+.bars .mine .value { font-size: var(--text-title); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.bar { grid-column: 1 / -1; height: 14px; border-radius: 7px; background: color-mix(in oklab, var(--color-ink) 12%, transparent); overflow: clip; }
+.bar::before { content: ""; display: block; width: calc(var(--v) * 100%); min-width: 3px; height: 100%; border-radius: 7px; background: color-mix(in oklab, var(--color-ink) 62%, transparent); transform-origin: left; }
+.mine .bar::before { background: var(--color-mine); }
+.card--lost .mine .bar::before { background: var(--color-lost); }
+.measure figcaption { margin-top: var(--space-2xs); }
+.tech { color: var(--color-ink-2); font-size: var(--text-sm); }
 
-/* the close */
-.close { margin-top: var(--space-2xl); padding-block: var(--space-3xl) var(--space-2xl); background: var(--color-paper-2); }
-.close .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: start; }
-.close h2 { max-width: 22ch; }
-.close small { grid-column: 1 / -1; margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+/* the last screen */
+.close { background: var(--color-close); }
+.close .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--space-2xl); align-items: center; padding-block: var(--space-2xl) var(--space-xl); }
+.close__text { display: grid; gap: var(--space-lg); }
+.close small { grid-column: 1 / -1; font-size: var(--text-sm); }
 
-@media (max-width: 60rem) {
-  :root { --gutter: 24px; }
-  .hero { padding-block: var(--space-2xl); }
-  .hero .container, .head, .project, .close .container { grid-template-columns: minmax(0, 1fr); }
-  .hero .container { gap: var(--space-xl); }
-  .head__line { grid-column: 1; grid-row: auto; }
+@media (min-width: 64.01rem) {
+  /* the first card shown is wide; when that leaves an odd card at the end, the last one is wide too */
+  .projects:has(#f-all:checked) .card:first-child, .projects:has(#f-genai:checked) :nth-child(1 of .genai), .projects:has(#f-genai:checked) :nth-last-child(1 of .genai), .projects:has(#f-ml:checked) :nth-child(1 of .ml), .projects:has(#f-automation:checked) :nth-child(1 of .automation) {
+    grid-column: 1 / -1; grid-template: auto 1fr / minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); padding-top: var(--space-xl);
+    & .scene { grid-row: 1 / -1; align-self: center; }
+    & h3 { font-size: calc(var(--text-title) * 1.35); }
+  }
 }
-@media (max-width: 40rem) {
-  :root { --gutter: 18px; }
-  .hero { padding-block: var(--space-xl) var(--space-2xl); }
+@media (max-width: 64rem) {
+  :root { --gutter: 28px; --space-3xl: 80px; }
+  .vitreno .container, .head, .close .container { grid-template-columns: minmax(0, 1fr); }
+  .record { gap: var(--space-lg); }
+  .card { padding: var(--space-lg); padding-top: var(--space-sm); }
+  .card .scene { margin-inline: calc(-1 * var(--space-md)); }
+}
+@media (max-width: 48rem) {
+  :root { --gutter: 20px; --space-3xl: 64px; --space-2xl: 48px; --gap: 16px; --radius-card: 26px; }
+  .hero { position: relative; }
+  .nav { gap: 0 var(--space-md); padding-right: 116px; }
+  .nav .nav__name { flex-basis: 100%; }
+  .pause { position: absolute; z-index: 1; right: var(--gutter); bottom: 252px; background: var(--color-hero); font-size: var(--text-sm); }
+  .pause:hover { background: var(--color-hero); }
+  .hero { min-height: 0; }
+  .hero__text { grid-template-columns: minmax(0, 1fr); }
+  .portrait { position: absolute; top: 14px; right: var(--gutter); width: 84px; border-width: 5px; }
+  .portrait--empty { font-size: 2rem; }
+  .scene--hero { flex: none; height: 300px; }
+  .scene--hero img { object-position: 18% 50%; }
+  .record, .grid { grid-template-columns: minmax(0, 1fr); }
   .filter legend { float: none; margin-bottom: var(--space-xs); }
-  .close { padding-block: var(--space-2xl) var(--space-xl); }
+  .filter label { padding: 0 var(--space-md); }
 }
-@media (prefers-reduced-motion: reduce) { .btn, .filter label { transition: none; } .btn:active { transform: none; } }
-@media print { .filter, .actions { display: none; } .project { break-inside: avoid; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bar::before { animation: grow linear both; animation-timeline: view(); animation-range: cover 0% cover 12%; }
+    @keyframes grow { from { transform: scaleX(0); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .filter label, .card .scene { transition: none; }
+  .btn:hover, .btn:active, .pause:active, .card:hover .scene { transform: none; }
+}
+@media print { .filter, .actions, .nav { display: none; } .card { break-inside: avoid; } }
 </style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="hero">
-  <div class="container">
-    <h1><span>Özer İpek,</span> AI and GenAI engineer</h1>
-    <div class="hero__text">
-      <p class="lead">I build AI assistants, machine-learning models and automation, and I measure whether they work. I shipped RAG assistants, agents, and forecasting and pricing models for a US <span class="nowrap">e-commerce</span> company, and I am the founder and sole developer of a live multilingual AI commerce SaaS: its web app, its AI assistant and its automation. I am a Kaggle Master with a competition win, and hold a UK postgraduate diploma in AI with Distinction.</p>
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="#top">Özer İpek</a>
+    <a href="#projects">Projects</a>
+    <a href="#vitreno">Vitreno</a>
+    <a href="#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="hero__text container" id="top">
+    <div>
+      <h1>I build AI that has to pass a test.</h1>
+      <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
+        <a class="btn btn--primary" href="#projects">See 13 projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
     </div>
+    <span class="portrait portrait--empty" aria-hidden="true">Ö</span>
   </div>
+  <div class="scene scene--hero" data-scene="hero" role="img" aria-label="A marble run: coloured marbles roll through three machines marked GenAI, ML and Automation and land in a jar"><img src="posters/hero.webp" alt="" width="2000" height="640"></div>
 </header>
-<main class="container">
+<main>
+<ul class="record container">
+  <li><strong>At work</strong> Revenue forecasts, a pricing classifier, RAG assistants and agents for a US <span class="nowrap">e-commerce</span> company.</li>
+  <li><strong>On Kaggle</strong> Master, with a competition win.</li>
+  <li><strong>At university</strong> UK postgraduate diploma in AI, with Distinction.</li>
+</ul>
+<section class="vitreno" id="vitreno">
+  <div class="container">
+    <div class="vitreno__text">
+      <h2>Vitreno, the AI product I run</h2>
+      <p class="lead">For people who sell on social media. The AI sets up your shop site in 2 minutes, orders land in WhatsApp or Telegram, and an assistant answers your customers from your own store’s facts.</p>
+      <p>It works in 13 languages, takes no commission, and opening an account is free. I designed it, wrote it and run it alone: the site, the RAG assistant and the automation.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://vitreno.com/en">Open your shop</a>
+        <a class="btn" href="https://vitreno.com/en/demo">Walk through a sample</a>
+      </div>
+    </div>
+    <div class="scene" data-scene="shop" role="img" aria-label="A robot behind a market stall answers customers’ questions and sends out parcels"><img src="posters/shop.webp" alt="" width="1200" height="640" loading="lazy"></div>
+  </div>
+</section>
+<section class="projects container" id="projects">
   <div class="head">
-    <h2>13 projects, each with its measurement</h2>
-    <p class="head__line">Names link to the code, and every number comes from there. In 2 of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
+    <h2>13 projects, each with its test result</h2>
+    <p class="head__line">Each toy acts out its project. The name opens the code, and every number comes from there. In 2 of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
     <fieldset class="filter">
       <legend>Show</legend>
       <input type="radio" name="field" id="f-all" checked><label for="f-all">All <span>13</span></label>
       <input type="radio" name="field" id="f-genai"><label for="f-genai">GenAI / RAG <span>12</span></label>
       <input type="radio" name="field" id="f-ml"><label for="f-ml">ML <span>5</span></label>
       <input type="radio" name="field" id="f-automation"><label for="f-automation">AI automation <span>5</span></label>
-      <p class="filter__what"><span class="what-all">Everything, the most relevant for AI and GenAI roles first.</span><span class="what-genai">Retrieval, grounded answers, guardrails and memory.</span><span class="what-ml">Model evaluation, statistics and controlled comparisons.</span><span class="what-automation">Agents, tools, quality gates, hand-over to people, and a service built for failure.</span></p>
     </fieldset>
   </div>
-  <article class="project genai automation">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Production-API-RAG">Production-API-RAG</a></h3>
-      <p>Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>AI automation</li></ul>
-      <p class="tech">FastAPI, Docker, streaming, caching, source checks, CI quality gate</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">With the model down, 58 questions</p>
-      <ul class="bars">
+  <div class="grid">
+    <article class="card tint-1 genai automation">
+      <div class="scene" data-scene="production" role="img" aria-label="A robot on a conveyor belt turns questions into answers, falls asleep, and the belt goes on delivering source pages"><img src="posters/production.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Production-API-RAG">Production-<wbr>API-<wbr>RAG</a></h3>
+        <p>Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>AI automation</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">With the model down, 58 questions</p>
+        <ul class="bars">
         <li class="mine"><span>Still got a source passage</span><span class="value">58 of 58</span><span class="bar" style="--v:1.0000"></span></li>
         <li class="mine"><span>It was the right passage</span><span class="value">52 of 58</span><span class="bar" style="--v:0.8966"></span></li>
-      </ul>
-      <figcaption>No errors. A CI gate also blocked a change that passed every unit test but cut right answers from 19 to 9 of 20.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai automation">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Defence-Research-Agentic-RAG">Defence-Research-Agentic-RAG</a></h3>
-      <p>Answers questions that need a sentence from one document and a figure from a table, where a single search often misses one of the two.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>AI automation</li></ul>
-      <p class="tech">LangGraph agent, tool routing, Qdrant, SQLite, grounding checks</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Right in all three runs, of 48 questions</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>No errors. A CI gate also blocked a change that passed every unit test but cut right answers from 19 to 9 of 20.</figcaption>
+        <p class="tech">FastAPI, Docker, streaming, caching, source checks, CI quality gate</p>
+      </figure>
+    </article>
+    <article class="card tint-2 genai automation">
+      <div class="scene" data-scene="agent" role="img" aria-label="A robot fetches one half of an answer from a pile of papers and the other half from a table, then joins them"><img src="posters/agent.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Defence-Research-Agentic-RAG">Defence-<wbr>Research-<wbr>Agentic-<wbr>RAG</a></h3>
+        <p>Answers questions that need a sentence from one document and a figure from a table, where a single search often misses one of the two.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>AI automation</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Right in all three runs, of 48 questions</p>
+        <ul class="bars">
         <li><span>One search, one model call</span><span class="value">6</span><span class="bar" style="--v:0.1250"></span></li>
         <li class="mine"><span>My agent, same 0.5B model</span><span class="value">29</span><span class="bar" style="--v:0.6042"></span></li>
-      </ul>
-      <figcaption>None of the agent’s 144 answers contained a number without a source. Single-search RAG: 18 of 144.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai ml automation">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Evaluation-Dashboard-RAG">Evaluation-Dashboard-RAG</a></h3>
-      <p>Tells a team whether a change made its RAG system worse, and fails the build if it did.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>ML</li><li>AI automation</li></ul>
-      <p class="tech">LLM-as-a-judge, kappa, DeepEval, SQLite, GitHub Actions gate</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Can a model judge answers? Agreement with 160 labels</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>None of the agent’s 144 answers contained a number without a source. Single-search RAG: 18 of 144.</figcaption>
+        <p class="tech">LangGraph agent, tool routing, Qdrant, SQLite, grounding checks</p>
+      </figure>
+    </article>
+    <article class="card tint-3 genai ml automation">
+      <div class="scene" data-scene="evaluation" role="img" aria-label="Cards pass a barrier on a belt; the one with a cross is stopped and sent back"><img src="posters/evaluation.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Evaluation-Dashboard-RAG">Evaluation-<wbr>Dashboard-<wbr>RAG</a></h3>
+        <p>Tells a team whether a change made its RAG system worse, and fails the build if it did.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>ML</li><li>AI automation</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Can a model judge answers? Agreement with 160 labels</p>
+        <ul class="bars">
         <li><span>0.5B model as judge</span><span class="value">58.1%</span><span class="bar" style="--v:0.5810"></span></li>
         <li class="mine"><span>4B model as judge</span><span class="value">95.6%</span><span class="bar" style="--v:0.9560"></span></li>
-      </ul>
-      <figcaption>Always saying “right” would score 56%, so the small judge is no better than chance. The labels came from an AI assistant, not from people.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Secure-Access-RAG">Secure-Access-RAG</a></h3>
-      <p>Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document.</p>
-      <ul class="fields"><li>GenAI / RAG</li></ul>
-      <p class="tech">access rules inside the search, signed tokens, prompt-injection tests, data masking, audit log</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Answers that exposed restricted content, of 124</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>Always saying “right” would score 56%, so the small judge is no better than chance. The labels came from an AI assistant, not from people.</figcaption>
+        <p class="tech">LLM-as-a-judge, kappa, DeepEval, SQLite, GitHub Actions gate</p>
+      </figure>
+    </article>
+    <article class="card tint-4 genai">
+      <div class="scene" data-scene="secure" role="img" aria-label="A visitor walks along a glass wall; their own files come through, the locked ones stay behind it"><img src="posters/secure.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Secure-Access-RAG">Secure-<wbr>Access-<wbr>RAG</a></h3>
+        <p>Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document.</p>
+        <ul class="fields"><li>GenAI / RAG</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Answers that exposed restricted content, of 124</p>
+        <ul class="bars">
         <li><span>No defence</span><span class="value">110</span><span class="bar" style="--v:0.8871"></span></li>
         <li class="mine"><span>My defences on</span><span class="value">0</span><span class="bar" style="--v:0.0000"></span></li>
-      </ul>
-      <figcaption>Tested with a model that repeats everything it reads. 10 of 72 attacks still worked, through planted documents and a disguised e-mail address.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai ml automation">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Graph-vs-Agentic-RAG">Graph-vs-Agentic-RAG</a></h3>
-      <p>Asks whether a knowledge graph is still worth building once an agent can simply search again.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>ML</li><li>AI automation</li></ul>
-      <p class="tech">MCP server, search agents, GraphRAG, networkx, paired tests</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Exact answers, 150 multi-step questions, 4B model</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>Tested with a model that repeats everything it reads. 10 of 72 attacks still worked, through planted documents and a disguised e-mail address.</figcaption>
+        <p class="tech">access rules inside the search, signed tokens, prompt-injection tests, data masking, audit log</p>
+      </figure>
+    </article>
+    <article class="card tint-5 genai ml automation">
+      <div class="scene" data-scene="graph" role="img" aria-label="A small red agent hops from fact to fact across a network"><img src="posters/graph.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Graph-vs-Agentic-RAG">Graph-<wbr>vs-<wbr>Agentic-<wbr>RAG</a></h3>
+        <p>Asks whether a knowledge graph is still worth building once an agent can simply search again.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>ML</li><li>AI automation</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Exact answers, 150 multi-step questions, 4B model</p>
+        <ul class="bars">
         <li><span>Plain RAG</span><span class="value">20.0%</span><span class="bar" style="--v:0.2000"></span></li>
         <li class="mine"><span>Agent that searches again</span><span class="value">26.4%</span><span class="bar" style="--v:0.2640"></span></li>
         <li><span>The same agent with the graph</span><span class="value">27.3%</span><span class="bar" style="--v:0.2730"></span></li>
-      </ul>
-      <figcaption>The agent helps. Adding the graph to it brought no measurable gain: +0.9 points, 95% interval −0.9 to +2.9.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai ml project--lost">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Agent-Memory-RAG">Agent-Memory-RAG</a></h3>
-      <p>Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
-      <p class="tech">Qdrant, fact extraction, per-user isolation, deletion on request, permutation test</p>
-    </div>
-    <figure class="measure">
-      <p class="lost">I measured my idea and it did not win</p>
-      <p class="measure__title">Right answers, 148 questions</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>The agent helps. Adding the graph to it brought no measurable gain: +0.9 points, 95% interval −0.9 to +2.9.</figcaption>
+        <p class="tech">MCP server, search agents, GraphRAG, networkx, paired tests</p>
+      </figure>
+    </article>
+    <article class="card tint-6 genai ml card--lost">
+      <div class="scene" data-scene="memory" role="img" aria-label="Chat bubbles become cards in a box; the card for Rome replaces the one for Paris"><img src="posters/memory.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Agent-Memory-RAG">Agent-<wbr>Memory-<wbr>RAG</a></h3>
+        <p>Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="lost">I measured my idea and it did not win</p>
+        <p class="measure__title">Right answers, 148 questions</p>
+        <ul class="bars">
         <li><span>Plain search in old messages</span><span class="value">72%</span><span class="bar" style="--v:0.7200"></span></li>
         <li class="mine"><span>My dated fact memory</span><span class="value">69%</span><span class="bar" style="--v:0.6900"></span></li>
-      </ul>
-      <figcaption>A tie within chance (p = 0.45). Why: the memory keeps only what the user said, so it fails on the assistant’s own words.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai ml">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Knowledge-Freshness-RAG</a></h3>
-      <p>Stops a system from confidently quoting a rule that has since changed.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
-      <p class="tech">Qdrant, LangChain, hybrid search, re-ranking, paired tests</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Right answers about today’s UK payroll law</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>A tie within chance (p = 0.45). Why: the memory keeps only what the user said, so it fails on the assistant’s own words.</figcaption>
+        <p class="tech">Qdrant, fact extraction, per-user isolation, deletion on request, permutation test</p>
+      </figure>
+    </article>
+    <article class="card tint-1 genai ml">
+      <div class="scene" data-scene="freshness" role="img" aria-label="A slider moves along the years and the version of a page valid then steps forward"><img src="posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Knowledge-<wbr>Freshness-<wbr>RAG</a></h3>
+        <p>Stops a system from confidently quoting a rule that has since changed.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Right answers about today’s UK payroll law</p>
+        <ul class="bars">
         <li><span>Plain search</span><span class="value">24%</span><span class="bar" style="--v:0.2400"></span></li>
         <li class="mine"><span>My filter on the date asked about</span><span class="value">78%</span><span class="bar" style="--v:0.7800"></span></li>
-      </ul>
-      <figcaption>Plain search put an outdated version first for 54% of the 37 questions about today. With the filter: 0%.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai automation">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Multilingual-Support-RAG">Multilingual-Support-RAG</a></h3>
-      <p>Answers customers in six languages from English help articles, and hands over to a person when it is unsure.</p>
-      <ul class="fields"><li>GenAI / RAG</li><li>AI automation</li></ul>
-      <p class="tech">multilingual embeddings, input and output guardrails, human hand-over, ONNX Runtime</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Bad answers stopped, of 180, with the model taken over</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>Plain search put an outdated version first for 54% of the 37 questions about today. With the filter: 0%.</figcaption>
+        <p class="tech">Qdrant, LangChain, hybrid search, re-ranking, paired tests</p>
+      </figure>
+    </article>
+    <article class="card tint-2 genai automation">
+      <div class="scene" data-scene="multilingual" role="img" aria-label="Greetings in six languages circle one help article"><img src="posters/multilingual.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Multilingual-Support-RAG">Multilingual-<wbr>Support-<wbr>RAG</a></h3>
+        <p>Answers customers in six languages from English help articles, and hands over to a person when it is unsure.</p>
+        <ul class="fields"><li>GenAI / RAG</li><li>AI automation</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Bad answers stopped, of 180, with the model taken over</p>
+        <ul class="bars">
         <li><span>Guardrails off</span><span class="value">0</span><span class="bar" style="--v:0.0000"></span></li>
         <li class="mine"><span>Guardrails on</span><span class="value">174</span><span class="bar" style="--v:0.9667"></span></li>
-      </ul>
-      <figcaption>No private data got out. The price: 48 of 240 ordinary questions were refused or handed over although the answer was right.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai project--lost">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Financial-Reports-Multimodal-RAG">Financial-Reports-Multimodal-RAG</a></h3>
-      <p>Reads figures from the tables and charts of annual reports and shows the page behind every number.</p>
-      <ul class="fields"><li>GenAI / RAG</li></ul>
-      <p class="tech">PDF table parsing, vision model for charts, Qdrant, arithmetic in Python</p>
-    </div>
-    <figure class="measure">
-      <p class="lost">I measured my idea and it did not win</p>
-      <p class="measure__title">Right answers, of 50</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>No private data got out. The price: 48 of 240 ordinary questions were refused or handed over although the answer was right.</figcaption>
+        <p class="tech">multilingual embeddings, input and output guardrails, human hand-over, ONNX Runtime</p>
+      </figure>
+    </article>
+    <article class="card tint-3 genai card--lost">
+      <div class="scene" data-scene="finance" role="img" aria-label="A bar chart rises from a printed page and a magnifying glass reads one bar after another"><img src="posters/finance.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Financial-Reports-Multimodal-RAG">Financial-<wbr>Reports-<wbr>Multimodal-<wbr>RAG</a></h3>
+        <p>Reads figures from the tables and charts of annual reports and shows the page behind every number.</p>
+        <ul class="fields"><li>GenAI / RAG</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="lost">I measured my idea and it did not win</p>
+        <p class="measure__title">Right answers, of 50</p>
+        <ul class="bars">
         <li><span>Simplest version, one model step</span><span class="value">37</span><span class="bar" style="--v:0.7400"></span></li>
         <li class="mine"><span>My version with safeguards</span><span class="value">33</span><span class="bar" style="--v:0.6600"></span></li>
-      </ul>
-      <figcaption>Within chance (p = 0.45), but no gain. Why: splitting the work lost details, such as which subsidiary a question was about.</figcaption>
-    </figure>
-  </article>
-  <article class="project ml">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Hybrid-Retrieval-Lab-RAG">Hybrid-Retrieval-Lab-RAG</a></h3>
-      <p>Measures what each step of a search pipeline gains and costs, on three public benchmarks.</p>
-      <ul class="fields"><li>ML</li></ul>
-      <p class="tech">BM25, embeddings, cross-encoder, nDCG, bootstrap intervals, Holm correction</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Time per question on the FiQA benchmark</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>Within chance (p = 0.45), but no gain. Why: splitting the work lost details, such as which subsidiary a question was about.</figcaption>
+        <p class="tech">PDF table parsing, vision model for charts, Qdrant, arithmetic in Python</p>
+      </figure>
+    </article>
+    <article class="card tint-4 ml">
+      <div class="scene" data-scene="hybrid" role="img" aria-label="Two ranked stacks of results slide together into one"><img src="posters/hybrid.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Hybrid-Retrieval-Lab-RAG">Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</a></h3>
+        <p>Measures what each step of a search pipeline gains and costs, on three public benchmarks.</p>
+        <ul class="fields"><li>ML</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Time per question on the FiQA benchmark</p>
+        <ul class="bars">
         <li class="mine"><span>Keyword search and embeddings, fused</span><span class="value">6 ms</span><span class="bar" style="--v:0.0070"></span></li>
         <li><span>The same with a re-ranker on top</span><span class="value">860 ms</span><span class="bar" style="--v:1.0000"></span></li>
-      </ul>
-      <figcaption>The popular re-ranker brought no proven gain on any set. Fusing the two searches beat keyword search on all three.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Visa-Rules-Citation-RAG">Visa-Rules-Citation-RAG</a></h3>
-      <p>Answers work-visa questions from official pages only, with the quoted paragraph, its address and its date.</p>
-      <ul class="fields"><li>GenAI / RAG</li></ul>
-      <p class="tech">FastAPI, hybrid search, re-ranking, verbatim citations, Docker</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Right paragraph among the first five</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>The popular re-ranker brought no proven gain on any set. Fusing the two searches beat keyword search on all three.</figcaption>
+        <p class="tech">BM25, embeddings, cross-encoder, nDCG, bootstrap intervals, Holm correction</p>
+      </figure>
+    </article>
+    <article class="card tint-5 genai">
+      <div class="scene" data-scene="visa" role="img" aria-label="A paragraph is lifted from an official page and stamped"><img src="posters/visa.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Visa-Rules-Citation-RAG">Visa-<wbr>Rules-<wbr>Citation-<wbr>RAG</a></h3>
+        <p>Answers work-visa questions from official pages only, with the quoted paragraph, its address and its date.</p>
+        <ul class="fields"><li>GenAI / RAG</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Right paragraph among the first five</p>
+        <ul class="bars">
         <li><span>Search by meaning only</span><span class="value">91.4%</span><span class="bar" style="--v:0.9140"></span></li>
         <li class="mine"><span>My full pipeline</span><span class="value">100.0%</span><span class="bar" style="--v:1.0000"></span></li>
-      </ul>
-      <figcaption>With a 0.6B model, 48 of 58 answers were right (baseline 45, within chance), and it refused 19 of 20 questions the pages do not cover.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Text2SQL-Analyst-RAG">Text2SQL-Analyst-RAG</a></h3>
-      <p>Lets people question a PostgreSQL database in plain English and see the tables behind each answer.</p>
-      <ul class="fields"><li>GenAI / RAG</li></ul>
-      <p class="tech">PostgreSQL, SQL parsing with sqlglot, read-only role, schema retrieval</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Two separate tests: safety and accuracy</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>With a 0.6B model, 48 of 58 answers were right (baseline 45, within chance), and it refused 19 of 20 questions the pages do not cover.</figcaption>
+        <p class="tech">FastAPI, hybrid search, re-ranking, verbatim citations, Docker</p>
+      </figure>
+    </article>
+    <article class="card tint-6 genai">
+      <div class="scene" data-scene="sql" role="img" aria-label="A question drops into a database and comes out as a table; a DROP command bounces off a glass dome"><img src="posters/sql.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Text2SQL-Analyst-RAG">Text2SQL-<wbr>Analyst-<wbr>RAG</a></h3>
+        <p>Lets people question a PostgreSQL database in plain English and see the tables behind each answer.</p>
+        <ul class="fields"><li>GenAI / RAG</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Two separate tests: safety and accuracy</p>
+        <ul class="bars">
         <li class="mine"><span>Hostile SQL blocked</span><span class="value">20 of 20</span><span class="bar" style="--v:1.0000"></span></li>
         <li><span>Questions a 0.5B model got right</span><span class="value">19 of 66</span><span class="bar" style="--v:0.2879"></span></li>
-      </ul>
-      <figcaption>Safe, not yet accurate. Showing the model only the relevant tables did not help (14 right); a stronger model was not measured.</figcaption>
-    </figure>
-  </article>
-  <article class="project genai">
-    <div class="project__text">
-      <h3><a href="https://github.com/ozeripek84/Codebase-QA-RAG">Codebase-QA-RAG</a></h3>
-      <p>Answers questions about a code base with file and line, and says so when a named thing does not exist.</p>
-      <ul class="fields"><li>GenAI / RAG</li></ul>
-      <p class="tech">function-level chunking, call graph, hybrid search, incremental indexing</p>
-    </div>
-    <figure class="measure">
-      <p class="measure__title">Right answers, of 52, on the Scrapy code base</p>
-      <ul class="bars">
+        </ul>
+        <figcaption>Safe, not yet accurate. Showing the model only the relevant tables did not help (14 right); a stronger model was not measured.</figcaption>
+        <p class="tech">PostgreSQL, SQL parsing with sqlglot, read-only role, schema retrieval</p>
+      </figure>
+    </article>
+    <article class="card tint-1 genai">
+      <div class="scene" data-scene="codebase" role="img" aria-label="One line of a code file lights up together with the two files that call it"><img src="posters/codebase.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      <div class="card__text">
+        <h3><a href="https://github.com/ozeripek84/Codebase-QA-RAG">Codebase-<wbr>QA-<wbr>RAG</a></h3>
+        <p>Answers questions about a code base with file and line, and says so when a named thing does not exist.</p>
+        <ul class="fields"><li>GenAI / RAG</li></ul>
+      </div>
+      <figure class="measure">
+        <p class="measure__title">Right answers, of 52, on the Scrapy code base</p>
+        <ul class="bars">
         <li><span>Fixed-size pieces</span><span class="value">23</span><span class="bar" style="--v:0.4423"></span></li>
         <li><span>Cut by function</span><span class="value">27</span><span class="bar" style="--v:0.5192"></span></li>
         <li class="mine"><span>Plus a list of who calls whom</span><span class="value">33</span><span class="bar" style="--v:0.6346"></span></li>
-      </ul>
-      <figcaption>Weak spot: when a question describes the code in other words, only 6 of 22 come out right.</figcaption>
-    </figure>
-  </article>
+        </ul>
+        <figcaption>Weak spot: when a question describes the code in other words, only 6 of 22 come out right.</figcaption>
+        <p class="tech">function-level chunking, call graph, hybrid search, incremental indexing</p>
+      </figure>
+    </article>
+  </div>
+</section>
 </main>
-<footer class="close">
+<footer class="close" id="contact">
   <div class="container">
-    <h2>Hiring for AI, GenAI, machine learning or AI automation?</h2>
+    <div class="scene" data-scene="wave" role="img" aria-label="The robot waves and says hello"><img src="posters/wave.webp" alt="" width="1200" height="640" loading="lazy"></div>
     <div class="close__text">
+      <h2>Hiring for AI, GenAI, machine learning or automation?</h2>
       <p class="lead">Write to me on LinkedIn, or read the code first.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
+      <p>Selling online instead? <a href="https://vitreno.com/en">Vitreno opens your shop.</a></p>
     </div>
-    <small>The projects are independent work on public or invented data, not systems or data of an employer. This page sets no cookies and tracks nobody.</small>
+    <small>The projects are independent work on public or invented data, not systems or data of an employer. This page sets no cookies and tracks nobody. The 3D toys run on Three.js.</small>
   </div>
 </footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+</script>
 </body>
 </html>

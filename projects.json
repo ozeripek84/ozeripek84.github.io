@@ -1,6 +1,8 @@
 [
   {
     "repo": "Production-API-RAG",
+    "scene": "production",
+    "scene_text": "A robot on a conveyor belt turns questions into answers, falls asleep, and the belt goes on delivering source pages",
     "problem": "Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.",
     "fields": ["genai", "automation"],
     "measure": "With the model down, 58 questions",
@@ -13,6 +15,8 @@
   },
   {
     "repo": "Defence-Research-Agentic-RAG",
+    "scene": "agent",
+    "scene_text": "A robot fetches one half of an answer from a pile of papers and the other half from a table, then joins them",
     "problem": "Answers questions that need a sentence from one document and a figure from a table, where a single search often misses one of the two.",
     "fields": ["genai", "automation"],
     "measure": "Right in all three runs, of 48 questions",
@@ -25,6 +29,8 @@
   },
   {
     "repo": "Evaluation-Dashboard-RAG",
+    "scene": "evaluation",
+    "scene_text": "Cards pass a barrier on a belt; the one with a cross is stopped and sent back",
     "problem": "Tells a team whether a change made its RAG system worse, and fails the build if it did.",
     "fields": ["genai", "ml", "automation"],
     "measure": "Can a model judge answers? Agreement with 160 labels",
@@ -37,6 +43,8 @@
   },
   {
     "repo": "Secure-Access-RAG",
+    "scene": "secure",
+    "scene_text": "A visitor walks along a glass wall; their own files come through, the locked ones stay behind it",
     "problem": "Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document.",
     "fields": ["genai"],
     "measure": "Answers that exposed restricted content, of 124",
@@ -49,6 +57,8 @@
   },
   {
     "repo": "Graph-vs-Agentic-RAG",
+    "scene": "graph",
+    "scene_text": "A small red agent hops from fact to fact across a network",
     "problem": "Asks whether a knowledge graph is still worth building once an agent can simply search again.",
     "fields": ["genai", "ml", "automation"],
     "measure": "Exact answers, 150 multi-step questions, 4B model",
@@ -62,6 +72,8 @@
   },
   {
     "repo": "Agent-Memory-RAG",
+    "scene": "memory",
+    "scene_text": "Chat bubbles become cards in a box; the card for Rome replaces the one for Paris",
     "problem": "Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.",
     "fields": ["genai", "ml"],
     "lost": true,
@@ -75,6 +87,8 @@
   },
   {
     "repo": "Knowledge-Freshness-RAG",
+    "scene": "freshness",
+    "scene_text": "A slider moves along the years and the version of a page valid then steps forward",
     "problem": "Stops a system from confidently quoting a rule that has since changed.",
     "fields": ["genai", "ml"],
     "measure": "Right answers about today’s UK payroll law",
@@ -87,6 +101,8 @@
   },
   {
     "repo": "Multilingual-Support-RAG",
+    "scene": "multilingual",
+    "scene_text": "Greetings in six languages circle one help article",
     "problem": "Answers customers in six languages from English help articles, and hands over to a person when it is unsure.",
     "fields": ["genai", "automation"],
     "measure": "Bad answers stopped, of 180, with the model taken over",
@@ -99,6 +115,8 @@
   },
   {
     "repo": "Financial-Reports-Multimodal-RAG",
+    "scene": "finance",
+    "scene_text": "A bar chart rises from a printed page and a magnifying glass reads one bar after another",
     "problem": "Reads figures from the tables and charts of annual reports and shows the page behind every number.",
     "fields": ["genai"],
     "lost": true,
@@ -112,6 +130,8 @@
   },
   {
     "repo": "Hybrid-Retrieval-Lab-RAG",
+    "scene": "hybrid",
+    "scene_text": "Two ranked stacks of results slide together into one",
     "problem": "Measures what each step of a search pipeline gains and costs, on three public benchmarks.",
     "fields": ["ml"],
     "measure": "Time per question on the FiQA benchmark",
@@ -124,6 +144,8 @@
   },
   {
     "repo": "Visa-Rules-Citation-RAG",
+    "scene": "visa",
+    "scene_text": "A paragraph is lifted from an official page and stamped",
     "problem": "Answers work-visa questions from official pages only, with the quoted paragraph, its address and its date.",
     "fields": ["genai"],
     "measure": "Right paragraph among the first five",
@@ -136,6 +158,8 @@
   },
   {
     "repo": "Text2SQL-Analyst-RAG",
+    "scene": "sql",
+    "scene_text": "A question drops into a database and comes out as a table; a DROP command bounces off a glass dome",
     "problem": "Lets people question a PostgreSQL database in plain English and see the tables behind each answer.",
     "fields": ["genai"],
     "measure": "Two separate tests: safety and accuracy",
@@ -148,6 +172,8 @@
   },
   {
     "repo": "Codebase-QA-RAG",
+    "scene": "codebase",
+    "scene_text": "One line of a code file lights up together with the two files that call it",
     "problem": "Answers questions about a code base with file and line, and says so when a named thing does not exist.",
     "fields": ["genai"],
     "measure": "Right answers, of 52, on the Scrapy code base",

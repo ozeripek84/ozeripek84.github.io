@@ -1,0 +1,302 @@
+// One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
+import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
+
+const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
+  put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
+  for (const x of [-w * 0.36, 0, w * 0.36]) put(g, box(0.2, y, d * 0.7, C.white, 0.06), x, y / 2 - 0.06, 0);
+};
+
+export const scenes = {
+  // Production-API-RAG: the model goes to sleep, the belt keeps delivering passages
+  production: { still: 5.6, build(g) {
+    belt(g, 8.2);
+    put(g, box(2.2, 1.6, 1.75, C.white, 0.26), 0, 1.55, 0);
+    for (const x of [-1.08, 1.08]) put(g, box(0.1, 1.02, 1.2, C.ink, 0.05), x, 1.32, 0);
+    const lamp = put(g, ball(0.1, new T.MeshStandardMaterial({ color: C.mint, roughness: 0.4 })), 0.78, 2.02, 0.88);
+    const m = put(g, group(), -0.1, 2.36, 0), skin = new T.MeshStandardMaterial({ roughness: 0.4 });
+    put(m, box(1.3, 1, 1.05, skin, 0.3), 0, 0.5, 0);
+    put(m, box(0.98, 0.56, 0.1, C.ink, 0.18), 0, 0.52, 0.5);
+    const eyes = [-0.22, 0.22].map((x) => put(m, ball(0.1, C.white, { emissive: 0xffffff, emissiveIntensity: 0.5 }), x, 0.53, 0.56));
+    const items = range(7).map(() => { const q = put(g, bubble('?', 0.66, 0.6, C.coral, { fg: '#fff', size: 0.42 })), a = put(g, bubble('Aa', 0.72, 0.56, C.cobalt, { fg: '#fff', size: 0.32 })), p = put(g, page(0.66, 0.84, { lines: 5, mark: 2 })); return { q, a, p }; });
+    const D = 10, off = (ph) => on(((ph % 1) + 1) % 1, 0.34, 0.9, 0.05), A = new T.Color(C.cobalt), B = new T.Color(C.grey);
+    return (t) => {
+      const ph = (t / D) % 1, k = off(ph);
+      m.rotation.z = -0.3 * k; m.position.y = 2.36 - 0.05 * k; skin.color.lerpColors(A, B, k);
+      eyes.forEach((e) => (e.scale.y = lerp((t % 2.9) > 2.75 ? 0.15 : 1, 0.12, k)));
+      lamp.material.color.set(k > 0.5 ? C.coral : C.mint);
+      items.forEach(({ q, a, p }, i) => {
+        const u = (i / 7 + t / D) % 1, x = -4.3 + 8.6 * u, z = s(u, 0, 0.05) * (1 - s(u, 0.95, 1)), down = off(ph - (u - 0.5)) > 0.5;
+        for (const [o, show, y] of [[q, x < 0, 1.2], [a, x >= 0 && !down, 1.2], [p, x >= 0 && down, 1.22]]) { o.position.set(x, y, 0); o.rotation.y = 0.35; size(o, show ? z : 0); }
+      });
+    };
+  } },
+
+  // Defence-Research-Agentic-RAG: one half from the documents, one half from the table, then the answer
+  agent: { still: 5.9, fov: 20, look: [0, 1.2, 0], build(g) {
+    const L = -2.7, R = 2.7;
+    range(5).forEach((i) => { const p = put(g, page(1.15, 1.45, { lines: 7, mark: i === 4 ? 3 : -1 }), L, 0.1 + i * 0.1, -0.3); p.rotation.set(-Math.PI / 2, 0, [0.1, -0.12, 0.06, -0.05, 0.04][i]); });
+    put(g, box(1.9, 0.2, 1.7, C.ink, 0.1), R, 0.1, -0.3);
+    const cells = range(12).map((i) => put(g, box(0.38, 0.22, 0.38, i === 6 ? C.butter : C.white, 0.07), R - 0.66 + (i % 4) * 0.44, 0.31, -0.74 + Math.floor(i / 4) * 0.44));
+    put(g, cyl(0.95, 0.36, C.white, 0.85), 0, 0.18, 0.75);
+    const half = (color, flip) => { const h = mesh(new T.CylinderGeometry(0.5, 0.5, 0.24, 32, 1, false, flip, Math.PI), color, { side: T.DoubleSide }); h.rotation.x = Math.PI / 2; return group(h); };
+    const a = put(g, half(C.cobalt, Math.PI)), b = put(g, half(C.butter, 0)), ok = put(g, check(0.5, C.white), 0, 1.12, 0.94);
+    const bot = robot(C.coral); g.add(bot.g);
+    return (t) => {
+      const p = (t / 9) % 1, back = s(p, 0.93, 1);
+      const x = lerp(0, L + 1.25, s(p, 0.02, 0.14)) + lerp(0, R - 1.35 - (L + 1.25), s(p, 0.24, 0.42)) + lerp(0, -(R - 1.35), s(p, 0.52, 0.64));
+      const walking = on(p, 0.02, 0.14, 0.03) + on(p, 0.24, 0.42, 0.03) + on(p, 0.52, 0.64, 0.03);
+      bot.g.position.set(x, 0.12 * Math.abs(Math.sin(t * 9)) * walking, -0.35);
+      bot.g.rotation.y = 0.9 * (on(p, 0.24, 0.52, 0.05) - on(p, 0.02, 0.24, 0.05) - 0.8 * on(p, 0.53, 0.64, 0.03)); bot.blink(t);
+      const lift = on(p, 0.12, 0.7, 0.05); bot.arms.forEach((m) => (m.rotation.x = -1.7 * lift));
+      cells[6].position.y = 0.31 + 0.1 * arc(s(p, 0.42, 0.52));
+      const join = s(p, 0.66, 0.74);
+      a.position.set(lerp(x, 0, join), lerp(1.0, 0.98, join), lerp(0.55, 0.75, join)); b.position.copy(a.position);
+      a.position.x -= 0.5 * (1 - join) * 0.55; b.position.x += 0.5 * (1 - join) * 0.55;
+      size(a, pop(s(p, 0.15, 0.21)) * (1 - back)); size(b, pop(s(p, 0.44, 0.5)) * (1 - back)); size(ok, pop(s(p, 0.75, 0.8)) * (1 - back));
+      ok.position.y = 0.98 ;
+    };
+  } },
+
+  // Evaluation-Dashboard-RAG: good changes pass, the worse one meets the barrier
+  evaluation: { still: 5.7, build(g) {
+    belt(g, 8.2);
+    put(g, box(0.5, 1.9, 0.5, C.white, 0.14), 0.75, 1.3, -0.95);
+    const arm = put(g, group(), 0.75, 1.72, -0.62);
+    range(6).forEach((i) => put(arm, box(0.24, 0.24, 0.36, i % 2 ? C.white : C.coral, 0.04), 0, 0, 0.1 + i * 0.35));
+    const lamp = new T.MeshStandardMaterial({ roughness: 0.35 }); put(g, ball(0.27, lamp), 0.75, 2.45, -0.95);
+    const cards = [1, 1, 1, 0].map((good) => { const c = put(g, slab(0.82, 1, C.white, { d: 0.14, r: 0.16 })); put(c, good ? check(0.42, C.cobalt) : cross(0.46), 0, 0.02, 0.14); return c; });
+    return (t) => {
+      const p = (t / 9) % 1, stop = on(p, 0.42, 0.92, 0.05);
+      arm.rotation.x = -1.25 * (1 - stop); lamp.color.set(stop > 0.5 ? C.coral : C.mint);
+      cards.forEach((c, i) => {
+        let x = -4.6 + (p - i * 0.11) * 19;
+        if (i === 3) { x = Math.min(x, -0.05); const hit = s(p, 0.57, 0.6); x -= 0.35 * hit * Math.abs(Math.cos((p - 0.57) * 60)) * (1 - s(p, 0.6, 0.72)); x -= 4.6 * s(p, 0.78, 0.95); }
+        c.position.set(x, 1.32, 0); c.rotation.set(0, 0.35, i === 3 ? -0.12 * arc((p - 0.57) / 0.08) : 0);
+        size(c, s(x, -4.5, -3.9) * (1 - s(x, 3.7, 4.2)));
+      });
+    };
+  } },
+
+  // Secure-Access-RAG: the reader's own files come through, the others stay behind the glass
+  secure: { still: 4.3, fov: 21, look: [0, 1.2, 0], build(g) {
+    put(g, box(5.4, 0.3, 1.2, C.ink, 0.12), 0, 0.15, -1.25);
+    const kind = [1, 0, 1, 0, 1];
+    const files = kind.map((ok, i) => { const f = put(g, group(), -2 + i, 1.02, -1.25); put(f, slab(0.78, 1.15, ok ? C.cobalt : C.coral, { d: 0.18, r: 0.1 })); put(f, slab(0.5, 0.16, C.white, { d: 0.05, r: 0.05 }), 0, 0.28, 0.13);
+      if (!ok) { put(f, box(0.32, 0.26, 0.12, C.white, 0.06), 0, -0.2, 0.17); const h = put(f, ring(0.1, 0.03, C.white), 0, -0.06, 0.17); h.castShadow = false; } return f; });
+    const pane = put(g, mesh(new T.BoxGeometry(5.4, 1.9, 0.08), glass({ color: 0xbfd8ff, opacity: 0.32 })), 0, 1.2, -0.2); pane.castShadow = false;
+    put(g, box(5.7, 0.14, 0.26, C.white, 0.06), 0, 2.2, -0.2); for (const x of [-2.78, 2.78]) put(g, box(0.16, 2.2, 0.26, C.white, 0.06), x, 1.1, -0.2);
+    const who = put(g, group(), 0, 0, 1.75); put(who, cyl(0.42, 0.72, C.butter, 0.24), 0, 0.36, 0); put(who, ball(0.32, C.butter), 0, 0.94, 0);
+    put(who, slab(0.24, 0.3, C.cobalt, { d: 0.04, r: 0.05 }), 0.05, 0.42, 0.4);
+    return (t) => {
+      const p = (t / 10) % 1;
+      files.forEach((f, i) => {
+        const a = 0.04 + i * 0.17, k = clamp((p - a) / 0.19), ok = kind[i];
+        const go = ok ? on(k, 0, 1, 0.4) : on(k, 0.1, 0.75, 0.25);
+        f.position.z = -1.25 + (ok ? 2.25 : 0.78) * go; f.position.y = 1.02 + (ok ? 0.12 : 0) * arc(k); f.rotation.x = ok ? -0.1 * go : 0;
+        f.rotation.z = ok ? 0 : 0.09 * Math.sin(k * 40) * on(k, 0.35, 0.65, 0.05);
+      });
+      who.position.x = lerp(-2, 2, clamp((p - 0.06) / 0.76)) * (1 - s(p, 0.92, 1)) - 2 * s(p, 0.92, 1); who.position.y = 0.05 * Math.abs(Math.sin(t * 5));
+    };
+  } },
+
+  // Graph-vs-Agentic-RAG: an agent walks a graph from fact to fact
+  graph: { still: 6.2, yaw: 0, build(g) {
+    const N = [[-2.7, 0.9, 0.4], [-1.8, 2.4, -0.6], [-1.2, 0.8, 0.9], [-0.5, 1.9, 0.3], [0.1, 3.05, -0.4], [0.5, 0.7, -0.7], [0.9, 1.75, 0.9], [1.6, 2.7, 0.1], [2, 1.1, 0.3], [2.8, 2.1, -0.4], [-0.6, 0.55, -1.2], [-2.6, 1.9, -1.2], [1.4, 0.5, 1.4]];
+    const E = [[0, 1], [0, 2], [1, 3], [2, 3], [1, 11], [3, 4], [3, 6], [4, 7], [5, 6], [5, 10], [6, 7], [6, 8], [7, 9], [8, 9], [2, 10], [8, 12], [2, 12]], way = [0, 2, 3, 6, 7, 9, 8, 6, 3, 1];
+    const all = put(g, group(), 0, 0.1, 0);
+    E.forEach(([a, b]) => tubeTo(all, N[a], N[b]));
+    const plain = new T.Color(C.white), lit = new T.Color(C.cobalt);
+    const balls = N.map((n, i) => put(all, ball([0.34, 0.26, 0.3][i % 3], new T.MeshStandardMaterial({ roughness: 0.35 })), ...n));
+    const bot = put(all, group()); put(bot, ball(0.27, C.coral)); put(bot, ball(0.06, C.ink), -0.09, 0.05, 0.24); put(bot, ball(0.06, C.ink), 0.09, 0.05, 0.24);
+    const V = way.map((i) => new T.Vector3(...N[i]).add(new T.Vector3(0, 0.52, 0)));
+    return (t) => {
+      const q = ((t / 12) % 1) * way.length, i = Math.floor(q), k = s(q - i, 0.25, 1), n = (i + 1) % way.length;
+      bot.position.lerpVectors(V[i], V[n], k); bot.position.y += 0.55 * arc(k); size(bot, 1 - 0.12 * arc(k));
+      balls.forEach((b, j) => { const seen = way.slice(0, i + 1).lastIndexOf(j), f = seen < 0 ? 0 : (seen === i ? 1 - 0 : 1) * (1 - s(q, way.length - 0.6, way.length)); b.material.color.lerpColors(plain, lit, f); size(b, 1 + 0.18 * (seen === i ? 1 - k : 0)); });
+      all.rotation.y = 0.34 * Math.sin(t * 0.35);
+    };
+  } },
+
+  // Agent-Memory-RAG: talk goes in, dated cards come out; a newer card strikes the old one
+  memory: { still: 6.6, build(g) {
+    const talk = range(4).map((i) => put(g, bubble(['I moved', 'to Rome', 'my cat', 'on Friday'][i], 1.75, 0.62, i % 2 ? C.white : C.lilac, { size: 0.3 })));
+    put(g, box(2.7, 0.85, 1.7, C.butter, 0.16), 1.75, 0.43, 0); put(g, box(2.34, 0.1, 1.34, C.ink, 0.04), 1.75, 0.85, 0);
+    range(4).forEach((i) => { const c = put(g, slab(1.7, 1, [C.sky, C.white, C.mint, C.white][i], { d: 0.06, r: 0.1 }), 1.75, 1, -0.5 + i * 0.22); c.rotation.x = -0.12; });
+    const card = (label, color) => plate(label, 1.7, 1, color, { size: 0.34, d: 0.07, r: 0.1 });
+    const old = put(g, card('Paris', C.white)), now = put(g, card('Rome', C.white)), strike = put(old, box(1.5, 0.1, 0.06, C.coral, 0.03), 0, 0, 0.1); strike.rotation.z = 0.2;
+    return (t) => {
+      const p = (t / 9) % 1;
+      talk.forEach((b, i) => { const u = (i / 4 + t / 9) % 1; b.position.set(-2.05 + (i % 2 ? 0.45 : -0.15), 0.55 + u * 3.1, 0.2); b.rotation.y = 0.25; size(b, s(u, 0, 0.1) * (1 - s(u, 0.86, 1))); });
+      const fly = s(p, 0.08, 0.3), out = s(p, 0.36, 0.46), drop = s(p, 0.72, 0.88);
+      now.position.set(lerp(-1.2, 1.75, fly), lerp(1.9, 1.25, fly) + 1.3 * arc(fly) + 0.5 * out * (1 - drop), lerp(0.6, 0.62, fly) ); now.rotation.set(-0.12, 0.5 * (1 - fly), 0.2 * arc(fly));
+      size(now, pop(s(p, 0.04, 0.12)) * (1 - s(p, 0.95, 1)));
+      old.position.set(1.75 + 0.35 * out, 1.1 + 1.75 * out - 0.9 * drop, 0.25 + 1.2 * drop); old.rotation.set(-0.12 - 0.4 * drop, 0, -0.14 * out - 0.5 * drop);
+      size(old, s(p, 0.3, 0.36) * (1 - s(p, 0.84, 0.9))); strike.scale.x = Math.max(0.001, s(p, 0.5, 0.6));
+    };
+  } },
+
+  // Knowledge-Freshness-RAG: slide to a date and the version that was valid then steps forward
+  freshness: { still: 3.1, build(g) {
+    const years = ['2016', '2018', '2021', '2024', '2026'], X = (i) => -2.9 + i * 1.45;
+    const pages = years.map((y, i) => { const f = put(g, group(), X(i), 1.45, -0.5); put(f, page(1.2, 1.6, { lines: 7, title: false })); put(f, plate(y, 0.92, 0.4, [C.lilac, C.sky, C.mint, C.butter, C.coral][i], { size: 0.27, d: 0.06, r: 0.1 }), 0, 0.72, 0.1); return f; });
+    put(g, box(7, 0.16, 0.34, C.ink, 0.08), 0, 0.16, 1.15); years.forEach((_, i) => put(g, cyl(0.07, 0.1, C.white), X(i), 0.27, 1.15));
+    const knob = put(g, group(), 0, 0.42, 1.15); put(knob, ball(0.3, C.cobalt));
+    const stops = [4, 1, 3, 0, 2, 4];
+    return (t) => {
+      const q = ((t / 12.5) % 1) * 5, i = Math.floor(q), x = lerp(stops[i], stops[i + 1], s(q - i, 0.55, 1));
+      knob.position.x = X(x);
+      pages.forEach((f, j) => { const k = clamp(1 - Math.abs(x - j) * 1.6), e = k * k * (3 - 2 * k); f.position.set(X(j), 1.12 + 0.42 * e, -0.7 + 0.95 * e); f.rotation.set(-0.16 + 0.12 * e, 0, 0); size(f, 0.82 + 0.3 * e); });
+    };
+  } },
+
+  // Multilingual-Support-RAG: six languages, one help article
+  multilingual: { still: 1.4, fov: 22, look: [0, 1.6, 0], yaw: 0, build(g) {
+    const art = put(g, group(), 0, 1.55, 0); put(art, page(1.55, 2.1, { lines: 9, mark: 4 })); put(g, cyl(0.95, 0.24, C.ink, 0.85), 0, 0.12, 0);
+    const words = ['Hello', 'Merhaba', 'Привет', 'Привіт', 'Hallo', 'Hoi'], tone = [C.coral, C.butter, C.sky, C.mint, C.lilac, C.white];
+    const b = words.map((w, i) => put(g, bubble(w, 1.42, 0.66, tone[i], { size: 0.32, fg: i === 0 ? '#fff' : '#25233d' }))), dot = put(g, ball(0.13, C.cobalt));
+    return (t) => {
+      const q = ((t / 9) % 1) * 6, now = Math.floor(q), k = q - now;
+      b.forEach((m, i) => { const a = (i / 6) * Math.PI * 2 + t * 0.22; m.position.set(Math.cos(a) * 2.75, 1.85 + 0.85 * Math.sin(a * 1 + i * 1.7 + t * 0.4), Math.sin(a) * 1.55); size(m, 1 + 0.16 * (i === now ? arc(k) : 0)); });
+      dot.position.lerpVectors(b[now].position, art.position, s(k, 0.25, 0.8)); dot.position.y += 0.4 * arc(s(k, 0.25, 0.8)); dot.position.z += 0.3; size(dot, on(k, 0.2, 0.88, 0.08)); art.rotation.y = 0.12 * Math.sin(t * 0.8);
+    };
+  } },
+
+  // Financial-Reports-Multimodal-RAG: the chart stands up from the page, the lens finds one bar
+  finance: { still: 4.4, fov: 20, look: [0, 1.15, 0], build(g) {
+    const sheet = put(g, page(5, 3.5, { lines: 9 }), 0, 0.08, 0.2); sheet.rotation.x = -Math.PI / 2;
+    const top = put(g, slab(3.9, 1.9, C.white, { d: 0.03, r: 0.1 }), 0.15, 0.17, 0.1); top.rotation.x = -Math.PI / 2;
+    const H = [0.9, 1.35, 1.1, 1.95, 1.6], tint = [C.sky, C.sky, C.sky, C.sky, C.sky];
+    const bars = H.map((h, i) => put(g, box(0.5, h, 0.5, new T.MeshStandardMaterial({ color: tint[i], roughness: 0.4 }), 0.1), -1.35 + i * 0.75, 0.2 + h / 2, 0));
+    const lens = put(g, group()); put(lens, ring(0.62, 0.09, C.ink)); const gl = put(lens, mesh(new T.CircleGeometry(0.6, 40), glass({ opacity: 0.25, side: T.DoubleSide }))); gl.castShadow = false;
+    const grip = put(lens, cyl(0.1, 1.1, C.coral), 0.8, -0.8, 0); grip.rotation.z = Math.PI / 4;
+    const a = new T.Color(C.sky), c = new T.Color(C.cobalt), stops = [0, 2, 1, 4, 3, 3, 0];
+    return (t) => {
+      const q = ((t / 10) % 1) * 6, i = Math.floor(q), x = lerp(stops[i], stops[i + 1], s(q - i, 0.45, 1)), up = Math.min(1, 0.35 + s(q, 0, 0.8)) - 0.65 * s(q, 5.6, 6);
+      bars.forEach((b, j) => { const k = clamp(1 - Math.abs(x - j)); b.scale.y = up; b.position.y = 0.2 + (H[j] * up) / 2; b.material.color.lerpColors(a, c, k); });
+      const j = Math.round(x); lens.position.set(-1.35 + x * 0.75, 0.55 + lerp(H[Math.floor(x)], H[Math.ceil(x)], x % 1) * up * 0.72, 0.85); lens.rotation.z = 0.06 * Math.sin(t * 2);
+    };
+  } },
+
+  // Hybrid-Retrieval-Lab-RAG: two ranked lists slide into one
+  hybrid: { still: 4.6, build(g) {
+    const make = (color) => range(4).map(() => { const r = put(g, group()); put(r, slab(1.75, 0.42, color, { d: 0.42, r: 0.12 })); put(r, slab(0.95, 0.1, C.white, { d: 0.02, r: 0.05 }), 0.12, 0, 0.24); put(r, ball(0.09, C.white), -0.62, 0, 0.24); return r; });
+    const A = make(C.coral), B = make(C.cobalt); put(g, box(2.4, 0.2, 1, C.ink, 0.1), 0, 0.1, 0); for (const x of [-2.75, 2.75]) put(g, box(2.1, 0.2, 1, C.white, 0.1), x, 0.1, 0);
+    return (t) => {
+      const p = (t / 8) % 1;
+      [A, B].forEach((list, side) => list.forEach((r, i) => {
+        const n = i * 2 + side, a = 0.1 + (7 - n) * 0.045, k = s(p, a, a + 0.13) * (1 - s(p, 0.8 + n * 0.012, 0.9 + n * 0.012)), home = side ? 2.75 : -2.75;
+        r.position.set(lerp(home, 0, k), lerp(0.48 + (3 - i) * 0.56, 0.46 + (7 - n) * 0.42, k) + 0.35 * arc(k), 0.5 * arc(k)); r.scale.set(1, lerp(1, 0.74, k), 1); r.rotation.y = (side ? -1 : 1) * 0.25 * (1 - k);
+      }));
+    };
+  } },
+
+  // Visa-Rules-Citation-RAG: the paragraph is lifted out and stamped with its source
+  visa: { still: 5, build(g) {
+    const doc = put(g, page(2.5, 3.2, { lines: 9, mark: 4 }), -1.55, 1.75, -0.4); doc.rotation.set(-0.08, 0.3, 0);
+    const card = put(g, group()); put(card, box(2.5, 0.12, 1.5, C.butter, 0.06)); range(3).forEach((i) => put(card, box([1.1, 1.3, 0.8][i], 0.03, 0.1, C.ink, 0.01), -0.4 - [0.1, 0, 0.25][i], 0.07, -0.35 + i * 0.3));
+    const mark = put(card, group(), 0.75, 0.075, 0.15); const o = put(mark, ring(0.34, 0.035, C.red)); o.rotation.x = Math.PI / 2; const v = put(mark, check(0.3, C.red)); v.rotation.x = -Math.PI / 2;
+    const st = put(g, group()); put(st, cyl(0.5, 0.24, C.ink), 0, 0.12, 0); put(st, cyl(0.2, 0.7, C.coral, 0.13), 0, 0.56, 0); put(st, ball(0.27, C.coral), 0, 1.02, 0);
+    return (t) => {
+      const p = (t / 8) % 1, k = s(p, 0.08, 0.32), gone = s(p, 0.92, 0.99), hit = s(p, 0.44, 0.52), up = s(p, 0.57, 0.7);
+      card.position.set(lerp(-1.4, 1.55, k), lerp(1.7, 0.1, k) + 0.7 * arc(k), lerp(0, 0.75, k)); card.rotation.set(lerp(Math.PI / 2, 0, k), lerp(0.3, -0.12, k), 0); size(card, s(p, 0.05, 0.12) * (1 - gone));
+      st.position.set(2.27, lerp(2.5, 0.18, hit) + 2.3 * up, 0.98); st.position.y = Math.min(st.position.y, 2.5); st.rotation.z = 0.12 * (1 - hit) + 0.12 * up; size(mark, p > 0.515 ? 1 - gone : 0);
+    };
+  } },
+
+  // Text2SQL-Analyst-RAG: a question becomes a table, a hostile command bounces off
+  sql: { still: 6.95, fov: 22, build(g) {
+    const db = put(g, group(), 0, 0, -0.1); range(3).forEach((i) => { put(db, cyl(0.95, 0.56, [C.cobalt, C.sky, C.cobalt][i]), 0, 0.34 + i * 0.64, 0); put(db, ball(0.07, C.white), 0.35, 0.34 + i * 0.64, 0.9); });
+    const dome = put(g, mesh(new T.SphereGeometry(1.75, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2), glass({ color: 0xbfe6ff, opacity: 0.2 })), 0, 0.02, -0.1); dome.castShadow = false;
+    const q = put(g, bubble('How many?', 1.75, 0.68, C.white, { size: 0.3 })), bad = put(g, plate('DROP', 1.3, 0.62, C.coral, { fg: '#fff', size: 0.36, d: 0.26 }));
+    const tab = put(g, group(), 2.85, 0, 0.35); const cells = range(12).map((i) => put(tab, box(0.46, 0.34, 0.16, i < 3 ? C.ink : i === 7 ? C.butter : C.white, 0.06), -0.54 + (i % 3) * 0.54, 2.05 - Math.floor(i / 3) * 0.44, 0));
+    return (t) => {
+      const p = (t / 10) % 1, k = s(p, 0.06, 0.24), h = clamp((p - 0.56) / 0.12), b = clamp((p - 0.68) / 0.16);
+      q.position.set(lerp(-3.1, -0.1, k), lerp(2.6, 2.5, k) + 0.4 * arc(k), 0.3 * (1 - k)); size(q, pop(s(p, 0.01, 0.07)) * (1 - s(p, 0.2, 0.27)));
+      db.scale.set(1 + 0.07 * arc((p - 0.24) / 0.08), 1 - 0.09 * arc((p - 0.24) / 0.08), 1 + 0.07 * arc((p - 0.24) / 0.08));
+      cells.forEach((c, i) => size(c, pop(s(p, 0.3 + i * 0.012, 0.36 + i * 0.012)) * (1 - s(p, 0.92, 0.97))));
+      bad.position.set(b > 0 ? -1.95 - 1.7 * b : lerp(-4.4, -1.95, h * h), b > 0 ? 1.25 + 1.1 * arc(b * 0.9) - 0.95 * b * b : lerp(1.7, 1.25, h), 0.55); bad.rotation.z = b * 2.4; size(bad, s(p, 0.54, 0.58) * (1 - s(p, 0.86, 0.91)));
+      dome.material.opacity = 0.2 + 0.4 * arc((p - 0.67) / 0.08); dome.scale.setScalar(1 + 0.04 * arc((p - 0.67) / 0.08));
+    };
+  } },
+
+  // Codebase-QA-RAG: a function lights up, and so does everyone who calls it
+  codebase: { still: 4.7, build(g) {
+    const W = [[0, 1.5, C.lilac], [0.35, 1.9, C.sky], [0.35, 1.2, C.white], [0.7, 1.6, C.mint], [0.7, 0.9, C.white], [0.35, 1.4, C.butter], [0, 0.8, C.lilac]];
+    const main = put(g, slab(3.3, 3.3, C.ink, { d: 0.2, r: 0.2 }), -1.45, 1.75, -0.1); main.rotation.y = 0.22;
+    const rows = W.map(([x, w, c], i) => put(main, box(w, 0.2, 0.12, c, 0.06), -1.3 + x + w / 2, 1.2 - i * 0.4, 0.16));
+    const glow = put(main, box(2.9, 0.36, 0.05, C.cobalt, 0.02), 0, 0, 0.125);
+    const side = [[2.1, 2.75, 0.1], [2.5, 1, 0.5]].map((p, k) => { const f = put(g, slab(1.7, 1.35, C.white, { d: 0.16, r: 0.16 }), ...p); f.rotation.y = -0.25; range(3).forEach((i) => put(f, box([1, 0.7, 0.9][i], 0.14, 0.08, i === 1 ? C.coral : C.grey, 0.04), -0.55 + [1, 0.7, 0.9][i] / 2, 0.34 - i * 0.32, 0.12)); return f; });
+    const wires = side.map((f, k) => curve([[0.15, 1.75, 0.35], [0.8, k ? 1.2 : 2.3, 0.7], [f.position.x - 0.85, f.position.y, f.position.z + 0.2]])); wires.forEach((w) => g.add(tube(w, 0.045, C.butter)));
+    const dots = wires.flatMap((w) => [0, 0.5].map((o) => ({ m: put(g, ball(0.11, C.coral)), w, o })));
+    const stops = [0, 5, 2, 3, 3];
+    return (t) => {
+      const p = (t / 9) % 1, q = Math.min(p / 0.55, 0.999) * 4, i = Math.floor(q), y = lerp(stops[i], stops[i + 1], s(q - i, 0.5, 1)), hit = on(p, 0.5, 0.97, 0.05);
+      glow.position.y = 1.2 - y * 0.4; rows.forEach((r, j) => (r.position.z = 0.16 + 0.14 * clamp(1 - Math.abs(y - j)) ));
+      side.forEach((f, k) => size(f, 0.94 + 0.12 * hit)); dots.forEach(({ m, w, o }) => { const u = (t * 0.6 + o) % 1; m.position.copy(w.getPoint(1 - u)); size(m, hit * arc(u) ** 0.4); });
+    };
+  } },
+
+  // for a record without a scene of its own: its two results as jars of marbles
+  jars: { still: 3, build(g, bars) {
+    const list = (bars?.length ? bars : [{ v: 0.3 }, { v: 0.8, mine: true }]).slice(0, 3), all = [];
+    list.forEach((b, k) => { const x = (k - (list.length - 1) / 2) * 2.4, n = Math.round(b.v * 40); put(g, cyl(0.95, 0.2, C.ink), x, 0.1, 0); const j = put(g, mesh(new T.CylinderGeometry(0.88, 0.88, 3, 40, 1, true), glass({ side: T.DoubleSide })), x, 1.7, 0); j.castShadow = false;
+      range(n).forEach((i) => { const l = Math.floor(i / 5), a = (i % 5) * 1.2566 + l * 0.63; all.push({ m: put(g, ball(0.27, b.mine ? C.cobalt : C.grey)), x: x + Math.cos(a) * 0.55, z: Math.sin(a) * 0.55, y: 0.48 + l * 0.33, d: i / 40 }); }); });
+    return (t) => { const p = (t / 9) % 1; all.forEach((b) => { const k = clamp((p - b.d * 0.5) / 0.1); b.m.position.set(b.x, lerp(5, b.y, k * k), b.z); b.m.visible = k > 0 && p < 0.97; }); };
+  } },
+
+  // the first screen: questions run through three machines and come out sorted
+  hero: { still: 7.35, fov: 22, eye: [0, 3.6, 17.5], look: [0, 2.85, 0], span: 11, pan: 9.7, yaw: 0, build(g) {
+    const loop = range(13).map((i) => { const a = -Math.PI / 2 + (i / 12) * Math.PI * 2; return [1.9 + Math.cos(a) * 1.02 + i * 0.045, 2.3 + Math.sin(a) * 1.02, -0.32 + i * 0.053]; });
+    const path = curve([[-9, 5.3, 0], [-8.6, 4.6, 0], [-7.6, 4.1, 0], [-6.2, 3.55, 0], [-4.6, 2.85, 0], [-3, 2.35, 0], [-1.4, 1.85, 0], [0.2, 1.42, -0.25], ...loop, [3.9, 1.5, 0.2], [5, 1.5, 0], [6.3, 1.25, 0], [7.2, 0.98, 0], [8, 0.75, 0]]);
+    path.arcLengthDivisions = 600;
+    const rail = (side) => { const pts = range(241).map((i) => { const u = 0.022 + 0.968 * (i / 240), p = path.getPointAt(u), d = path.getTangentAt(u); return new T.Vector3(p.x + d.y * 0.16, p.y - d.x * 0.16, p.z + side * 0.16); }); g.add(tube(new T.CatmullRomCurve3(pts), 0.055, C.white, 420)); };
+    rail(1); rail(-1);
+    for (const u of [0.1, 0.2, 0.31, 0.42, 0.66, 0.8]) { const p = path.getPointAt(u); if (p.y > 0.6) { put(g, cyl(0.07, p.y - 0.25, C.ink), p.x, (p.y - 0.25) / 2, p.z - 0.02); put(g, cyl(0.26, 0.1, C.ink), p.x, 0.05, p.z); } }
+    const hop = put(g, mesh(new T.CylinderGeometry(0.92, 0.36, 0.95, 40, 1, true), C.coral, { side: T.DoubleSide }), -8.68, 5.1, 0); hop.receiveShadow = false;
+    const station = (x, y, color, label, w) => { const m = put(g, group(), x, y, 0); put(m, box(1.9, 1.5, 1.7, color, 0.3), 0, 0.12, 0); for (const k of [-0.93, 0.93]) put(m, box(0.12, 0.74, 0.86, C.ink, 0.05), k, k > 0 ? -0.3 : 0.28, 0).rotation.z = 0; put(m, plate(label, w, 0.5, C.white, { size: 0.29, d: 0.08 }), 0, 0.12, 0.92); put(g, box(0.5, y - 0.6, 0.7, C.white, 0.1), x, (y - 0.6) / 2, 0); return m; };
+    const A = station(-5.2, 3.1, C.cobalt, 'GenAI', 1.3), B = station(-1.6, 1.95, C.mint, 'ML', 0.95), D = station(5.1, 1.52, C.lilac, 'Automation', 1.72);
+    const say = range(3).map((i) => put(A, bubble(['Hi', '?', 'Ok'][i], 0.86, 0.6, [C.white, C.butter, C.white][i], { size: 0.32 })));
+    const cols = range(4).map((i) => put(B, box(0.3, 1, 0.42, [C.coral, C.white, C.butter, C.cobalt][i], 0.07), -0.57 + i * 0.38, 0, 0));
+    const gear = (r, n, color) => { const w = group(); const d = put(w, cyl(r, 0.3, color)); d.rotation.x = Math.PI / 2; range(n).forEach((i) => { const a = (i / n) * Math.PI * 2, k = put(w, box(0.2, 0.26, 0.28, color, 0.05), Math.cos(a) * (r + 0.05), Math.sin(a) * (r + 0.05), 0); k.rotation.z = a - Math.PI / 2; }); const h = put(w, cyl(r * 0.36, 0.34, C.white)); h.rotation.x = Math.PI / 2; return w; };
+    const g1 = put(D, gear(0.56, 10, C.coral), -0.35, 1.42, 0), g2 = put(D, gear(0.38, 7, C.butter), 0.68, 1.32, 0);
+    put(g, box(2.3, 0.24, 1.9, C.ink, 0.1), 8.6, 0.12, 0); const jar = put(g, mesh(new T.CylinderGeometry(0.86, 0.86, 1.5, 40, 1, true), glass({ side: T.DoubleSide, opacity: 0.3 })), 8.7, 0.98, 0); jar.castShadow = false;
+    const tone = [C.coral, C.butter, C.cobalt, C.white, C.lilac]; range(14).forEach((i) => { const l = Math.floor(i / 5), a = (i % 5) * 1.2566 + l * 0.63; put(g, ball(0.25, tone[(i * 2) % 5]), 8.7 + Math.cos(a) * 0.53, 0.46 + l * 0.34, Math.sin(a) * 0.53); });
+    const run = range(20).map((i) => put(g, ball(0.25, tone[i % 5], { roughness: 0.18 })));
+    return (t) => {
+      run.forEach((m, i) => { const u = (i / 20 + t / 26) % 1; m.position.copy(path.getPointAt(u)); });
+      say.forEach((b, i) => { const u = (i / 3 + t / 5.5) % 1; b.position.set([-0.45, 0.4, 0][i], 1.1 + u * 1.5, 0.1); size(b, s(u, 0, 0.22) * (1 - s(u, 0.72, 1))); });
+      cols.forEach((c, i) => { const h = 0.75 + 0.5 * Math.sin(t * 1.7 + i * 1.3); c.scale.y = h; c.position.y = 0.85 + h / 2; });
+      g1.rotation.z = -t * 0.7; g2.rotation.z = (t * 0.7 * 10) / 7 + 0.2;
+    };
+  } },
+
+  // Vitreno: messages arrive, a small seller packs them, orders leave
+  shop: { still: 3.4, fov: 22, eye: [0, 3.9, 11.6], look: [0, 1.75, 0], build(g) {
+    put(g, box(3.4, 1.05, 1.3, C.white, 0.16), 0, 0.53, 0.2); put(g, box(3.66, 0.16, 1.55, C.butter, 0.08), 0, 1.1, 0.2);
+    for (const x of [-1.62, 1.62]) put(g, cyl(0.07, 3.3, C.white), x, 1.65, -0.62);
+    range(9).forEach((i) => { const p = put(g, group(), -1.78 + i * 0.445, 3.36, 0.1), c = i % 2 ? C.white : C.red; const a = put(p, box(0.43, 0.1, 1.9, c, 0.03)); a.rotation.x = 0.24; const e = put(p, cyl(0.215, 0.1, c), 0, -0.3, 0.92); e.rotation.x = Math.PI / 2; put(p, box(0.43, 0.2, 0.1, c, 0.02), 0, -0.2, 0.92); });
+    put(g, plate('Open', 0.9, 0.42, C.mint, { size: 0.26, fg: '#fff', d: 0.07 }), 0.95, 0.58, 0.92);
+    const bot = robot(C.red); put(g, bot.g, 0, 0.62, -0.62);
+    const ask = ['How much?', 'In blue?', 'Ship it?'].map((w, i) => put(g, bubble(w, 1.65, 0.64, [C.white, C.butter, C.sky][i], { size: 0.29 })));
+    const parcel = () => { const p = group(); put(p, box(0.78, 0.6, 0.66, 0xf0b36a, 0.07)); put(p, box(0.8, 0.62, 0.14, C.red, 0.04)); put(p, check(0.26, C.white), 0, 0.02, 0.36); return p; };
+    const out = range(3).map(() => put(g, parcel()));
+    return (t) => {
+      ask.forEach((b, i) => { const u = (i / 3 + t / 7) % 1, k = s(u, 0.1, 0.62); b.position.set(lerp(-2.75, -0.75, k), lerp(1.3 + i * 0.35, 2.1, k) + 0.9 * arc(k), 1.05); b.rotation.y = 0.25; size(b, pop(s(u, 0.02, 0.14)) * (1 - s(u, 0.55, 0.66))); });
+      out.forEach((p, i) => { const u = (i / 3 + t / 7 + 0.33) % 1, k = s(u, 0.12, 0.7); p.position.set(lerp(0.7, 3, k), lerp(1.5, 0.32, s(k, 0.22, 0.5)) + 0.35 * arc(k * 2), lerp(0.4, 0.9, k)); p.rotation.y = 0.5 * k; size(p, pop(s(u, 0.02, 0.12)) * (1 - s(u, 0.84, 0.96))); });
+      bot.blink(t); bot.head.rotation.y = 0.45 * Math.sin(t * 0.9); bot.arms.forEach((a) => (a.rotation.x = -1.1 - 0.35 * Math.sin(t * 5.4 + a.side))); bot.g.position.y = 0.62 + 0.03 * Math.sin(t * 5.4);
+    };
+  } },
+
+  // the last screen: the worker waves
+  wave: { still: 0.55, eye: [0, 2.6, 8.6], look: [0, 1.3, 0], build(g) {
+    const bot = robot(C.coral); put(g, bot.g, 0, 0.28, 0); put(g, cyl(1.25, 0.28, C.white, 1.1), 0, 0.14, 0);
+    const hi = put(g, bubble('Hello!', 1.5, 0.72, C.butter, { size: 0.36 }), 1.55, 2.6, 0.1);
+    range(6).forEach((i) => put(g, ball([0.3, 0.22, 0.26][i % 3], [C.cobalt, C.butter, C.white, C.mint, C.lilac, C.cobalt][i]), [-2.4, -1.75, -2.05, 2.3, 1.75, 2.8][i], [0.3, 0.22, 0.26][i % 3], [0.4, 1, -0.5, 0.7, 1.2, -0.2][i]));
+    return (t) => { bot.blink(t); bot.arms[1].rotation.z = 2.5 + 0.35 * Math.sin(t * 7); bot.arms[0].rotation.z = -0.12; bot.head.rotation.z = 0.08 * Math.sin(t * 1.8); hi.position.y = 2.6 + 0.07 * Math.sin(t * 1.6); size(hi, 1 + 0.03 * Math.sin(t * 3)); };
+  } },
+};
+
+function tubeTo(g, a, b) {
+  const p = new T.Vector3(...a), q = new T.Vector3(...b), m = cyl(0.045, p.distanceTo(q), C.ink);
+  m.position.copy(p).lerp(q, 0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), q.sub(p).normalize()); g.add(m);
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Özer İpek, AI and GenAI engineer</title>
-<meta name="description" content="AI and GenAI engineer. $count open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
+<meta name="description" content="AI and GenAI engineer, maker of Vitreno. $count open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Özer İpek, AI and GenAI engineer">
@@ -15,44 +15,84 @@
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 $css</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="hero">
-  <div class="container">
-    <h1><span>Özer İpek,</span> AI and GenAI engineer</h1>
-    <div class="hero__text">
-      <p class="lead">I build AI assistants, machine-learning models and automation, and I measure whether they work. I shipped RAG assistants, agents, and forecasting and pricing models for a US <span class="nowrap">e-commerce</span> company, and I am the founder and sole developer of a live multilingual AI commerce SaaS: its web app, its AI assistant and its automation. I am a Kaggle Master with a competition win, and hold a UK postgraduate diploma in AI with Distinction.</p>
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="#top">Özer İpek</a>
+    <a href="#projects">Projects</a>
+    <a href="#vitreno">Vitreno</a>
+    <a href="#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="hero__text container" id="top">
+    <div>
+      <h1>I build AI that has to pass a test.</h1>
+      <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
+        <a class="btn btn--primary" href="#projects">See $count projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
     </div>
+    $portrait
   </div>
+  <div class="scene scene--hero" data-scene="hero" role="img" aria-label="A marble run: coloured marbles roll through three machines marked GenAI, ML and Automation and land in a jar"><img src="posters/hero.webp" alt="" width="2000" height="640"></div>
 </header>
-<main class="container">
+<main>
+<ul class="record container">
+  <li><strong>At work</strong> Revenue forecasts, a pricing classifier, RAG assistants and agents for a US <span class="nowrap">e-commerce</span> company.</li>
+  <li><strong>On Kaggle</strong> Master, with a competition win.</li>
+  <li><strong>At university</strong> UK postgraduate diploma in AI, with Distinction.</li>
+</ul>
+<section class="vitreno" id="vitreno">
+  <div class="container">
+    <div class="vitreno__text">
+      <h2>Vitreno, the AI product I run</h2>
+      <p class="lead">For people who sell on social media. The AI sets up your shop site in 2 minutes, orders land in WhatsApp or Telegram, and an assistant answers your customers from your own store’s facts.</p>
+      <p>It works in 13 languages, takes no commission, and opening an account is free. I designed it, wrote it and run it alone: the site, the RAG assistant and the automation.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://vitreno.com/en">Open your shop</a>
+        <a class="btn" href="https://vitreno.com/en/demo">Walk through a sample</a>
+      </div>
+    </div>
+    <div class="scene" data-scene="shop" role="img" aria-label="A robot behind a market stall answers customers’ questions and sends out parcels"><img src="posters/shop.webp" alt="" width="1200" height="640" loading="lazy"></div>
+  </div>
+</section>
+<section class="projects container" id="projects">
   <div class="head">
-    <h2>$count projects, each with its measurement</h2>
-    <p class="head__line">Names link to the code, and every number comes from there. In $lost of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
+    <h2>$count projects, each with its test result</h2>
+    <p class="head__line">Each toy acts out its project. The name opens the code, and every number comes from there. In $lost of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
     <fieldset class="filter">
       <legend>Show</legend>
 $filters
-      <p class="filter__what"><span class="what-all">Everything, the most relevant for AI and GenAI roles first.</span><span class="what-genai">Retrieval, grounded answers, guardrails and memory.</span><span class="what-ml">Model evaluation, statistics and controlled comparisons.</span><span class="what-automation">Agents, tools, quality gates, hand-over to people, and a service built for failure.</span></p>
     </fieldset>
   </div>
+  <div class="grid">
 $projects
+  </div>
+</section>
 </main>
-<footer class="close">
+<footer class="close" id="contact">
   <div class="container">
-    <h2>Hiring for AI, GenAI, machine learning or AI automation?</h2>
+    <div class="scene" data-scene="wave" role="img" aria-label="The robot waves and says hello"><img src="posters/wave.webp" alt="" width="1200" height="640" loading="lazy"></div>
     <div class="close__text">
+      <h2>Hiring for AI, GenAI, machine learning or automation?</h2>
       <p class="lead">Write to me on LinkedIn, or read the code first.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
+      <p>Selling online instead? <a href="https://vitreno.com/en">Vitreno opens your shop.</a></p>
     </div>
-    <small>The projects are independent work on public or invented data, not systems or data of an employer. This page sets no cookies and tracks nobody.</small>
+    <small>The projects are independent work on public or invented data, not systems or data of an employer. This page sets no cookies and tracks nobody. The 3D toys run on Three.js.</small>
   </div>
 </footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+</script>
 </body>
 </html>
