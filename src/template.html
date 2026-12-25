@@ -22,7 +22,8 @@ $css</style>
   <nav class="nav container" aria-label="Page">
     <a class="nav__name" href="#top">Özer İpek</a>
     <a href="#models">Live ML models</a>
-    <a href="#projects">RAG projects</a>
+    <a href="#live-rag">Live RAG</a>
+    <a href="#projects">$count RAG projects</a>
     <a href="https://vitreno.com/en">Vitreno</a>
     <a href="#contact">Contact</a>
     <button class="pause" type="button" hidden>Pause motion</button>
@@ -33,7 +34,7 @@ $css</style>
       <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
         <a class="btn btn--primary" href="#models" data-start="power">Live ML models</a>
-        <a class="btn" href="#projects">$count RAG projects</a>
+        <a class="btn" href="#live-rag" data-start="access">Live RAG</a>
         <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
@@ -42,6 +43,7 @@ $css</style>
   </div>
   <div class="scene scene--hero" data-scene="hero" role="img" aria-label="A marble run: coloured marbles roll through three machines marked GenAI, ML and Automation and land in a jar"><img src="posters/hero.webp" alt="" width="2000" height="640"></div>
   <a class="pin" href="#models" data-pin="ml" data-start="power" hidden>Live ML models</a>
+  <a class="pin" href="#live-rag" data-pin="genai" data-start="access" hidden>Live RAG</a>
 </header>
 <main>
 <ul class="record container">
@@ -93,6 +95,91 @@ $css</style>
     </article>
   </div>
 </section>
+
+<section class="lab lab--rag" id="live-rag">
+  <div class="container">
+    <div class="lab__head">
+      <div>
+        <h2>Live RAG</h2>
+        <p class="lead">Assistants that answer from documents. The rules and the search run right here on your device. Where a language model wrote the answer, you see a recording, and it says so.</p>
+      </div>
+      <div class="lab__toys">
+        <div class="scene" data-scene="secure" data-for="rag-access" role="img" aria-label="A visitor walks along a glass wall; their own files come through, the locked ones stay behind it"><img src="posters/secure.webp" alt="" width="1200" height="640" loading="lazy"></div>
+        <div class="scene" data-scene="law" data-for="rag-law" role="img" aria-label="A knob slides along the years with the day you choose, and the version of the page valid then steps forward" hidden><img src="posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"></div>
+        <div class="scene" data-scene="clinical" data-for="rag-sure" role="img" aria-label="One question is asked six times: six equal answers count as an answer, mixed ones as not sure" hidden><img src="posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="RAG demos">
+      <button class="tab" type="button" role="tab" id="tab-access" aria-controls="rag-access" aria-selected="true">Secret papers</button>
+      <button class="tab" type="button" role="tab" id="tab-law" aria-controls="rag-law" aria-selected="false" tabindex="-1">The law on any day</button>
+      <button class="tab" type="button" role="tab" id="tab-sure" aria-controls="rag-sure" aria-selected="false" tabindex="-1">Knowing when to be silent</button>
+    </div>
+    <article class="try" id="rag-access" role="tabpanel" aria-labelledby="tab-access">
+      <div class="try__head">
+        <h3><a href="https://github.com/ozeripek84/Secure-Access-RAG">Secure-Access-<wbr>RAG</a></h3>
+        <p>Two invented companies, 45 papers, one assistant. Change who is asking and watch the papers lock and open.</p>
+        <div class="try__days" role="group" aria-label="Situations to try"></div>
+      </div>
+      <form aria-label="Who asks what">
+        <button class="btn btn--primary try__start" type="button" data-start="access">Start the demo</button>
+        <fieldset class="people"><legend>Who is asking</legend></fieldset>
+        <label class="try__ask">Question <textarea name="question" rows="3" maxlength="200" autocomplete="off" spellcheck="false"></textarea></label>
+        <label class="switch"><input type="checkbox" name="guarded" checked> <span>Protection on</span></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The papers are loading.</p>
+        <div class="shelf" aria-hidden="true"></div>
+        <div class="told"></div>
+        <p class="measure__title">What the model gets to read</p>
+        <ol class="given"></ol>
+        <figcaption>Lock rule, search and filters are the ones of the project, checked against it on 1,295 cases. The search goes by words. Everything about these companies is invented.</figcaption>
+      </figure>
+    </article>
+    <article class="try" id="rag-law" role="tabpanel" aria-labelledby="tab-law" hidden>
+      <div class="try__head">
+        <h3><a href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Knowledge-<wbr>Freshness-<wbr>RAG</a></h3>
+        <p>UK pay and tax rules change every year, and old versions stay in the search. Ask about any day since 2015.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Question and day">
+        <button class="btn btn--primary try__start" type="button" data-start="law">Start the demo</button>
+        <label class="try__ask">Question <textarea name="question" rows="3" maxlength="200" autocomplete="off" spellcheck="false"></textarea></label>
+        <label>Day <output></output><input type="range" name="day" step="1"></label>
+        <label class="switch"><input type="checkbox" name="dated" checked> Search only what was valid that day</label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The rules are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="The value of the rule since 2015"></svg></div>
+        <p class="try__warn" role="status"></p>
+        <blockquote class="law"></blockquote>
+        <figcaption>Eight of the project’s rules. The day is read by the project’s own rule set; the search here goes by words only. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not legal advice.</figcaption>
+      </figure>
+    </article>
+    <article class="try" id="rag-sure" role="tabpanel" aria-labelledby="tab-sure" hidden>
+      <div class="try__head">
+        <h3><a href="https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG">Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</a></h3>
+        <p>An assistant for prevention guidelines should say nothing when it is not sure. You decide how sure it has to be.</p>
+      </div>
+      <form aria-label="When may it answer">
+        <button class="btn btn--primary try__start" type="button" data-start="sure">Start the demo</button>
+        <fieldset class="people people--wide"><legend>Who judges how sure it is</legend>
+          <label><input type="radio" name="signal" value="said" checked><b>The model itself</b><span>it writes a number next to its answer</span></label>
+          <label><input type="radio" name="signal" value="repeated"><b>Asking five more times</b><span>how often the same answer comes back</span></label>
+        </fieldset>
+        <label>Answer only from <output></output><input type="range" name="limit" min="0" max="100" step="5" value="0"></label>
+        <ul class="bars">
+          <li><span>Questions that get an answer</span><span class="value answered"></span><span class="bar meter--answered"></span></li>
+          <li class="mine"><span>Answers that are wrong</span><span class="value wrong"></span><span class="bar meter--wrong"></span></li>
+        </ul>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The answers are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="Every recorded answer as a marble, placed by how sure the system was; wrong answers carry a cross"></svg><p class="try__tip try__tip--wide" hidden></p></div>
+        <figcaption>Each marble is a recorded answer of a small open model (qwen3.5:4b): 83 test questions asked in three runs. A cross marks a wrong one; answers left of the line are held back. Point at a marble to read its question. Not medical advice.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 <section class="vitreno">
   <div class="container">
     <div class="vitreno__text">
@@ -139,11 +226,19 @@ $projects
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }
-const tryIt = document.querySelector('.try');
-let model;
-const load = () => (model ??= import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }));
-new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(tryIt);
-for (const a of document.querySelectorAll('[data-start="power"]')) a.addEventListener('click', () => load().then((m) => m?.play(a.matches('button'))));
+// each demo loads when it comes near the screen, or at once when a button starts it
+const demos = { power: ['#model-power', './js/try.js'], access: ['#rag-access', './js/access.js'], law: ['#rag-law', './js/law.js'], sure: ['#rag-sure', './js/sure.js'] }, loaded = {};
+const load = (name) => (loaded[name] ??= import(demos[name][1]).catch(() => { document.querySelector(demos[name][0] + ' .try__says').textContent = 'This demo could not be loaded.'; }));
+for (const name in demos) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); load(name); } }, { rootMargin: '600px' }).observe(document.querySelector(demos[name][0]));
+for (const a of document.querySelectorAll('[data-start]')) a.addEventListener('click', () => { const name = a.dataset.start; document.querySelector('[aria-controls="' + demos[name][0].slice(1) + '"][aria-selected="false"]')?.click(); load(name).then((m) => m?.play(a.matches('button'))); });
+for (const list of document.querySelectorAll('[role=tablist]')) {
+  const tabs = [...list.children], pick = (tab) => tabs.forEach((t) => {
+    const on = t === tab, id = t.getAttribute('aria-controls');
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(id).hidden = !on;
+    const toy = document.querySelector('[data-for="' + id + '"]'); if (toy) toy.hidden = !on;
+  });
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n); } }); });
+}
 </script>
 </body>
 </html>

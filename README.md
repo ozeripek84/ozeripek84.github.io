@@ -25,6 +25,20 @@ what was measured, the bars (`mine` marks my own result, all bars start at zero)
 | `posters/` | a still picture of each toy, shown without WebGL, without JavaScript or with reduced motion |
 | `tools/posters.mjs` | makes those pictures again after a toy changes: `node tools/posters.mjs posters` |
 
+## The demos
+
+"Live ML models" and "Live RAG" run in the visitor's browser; nothing that is typed there leaves the device.
+
+| Demo | What runs live | What is recorded |
+|---|---|---|
+| `demos/power` | the price model, copied from Power-Price-Forecast-ML with its equality test | nothing |
+| `demos/access` | the access rule, the search and the filters of Secure-Access-RAG | the answers of the language model |
+| `demos/law` | the date reader and the date filter of Knowledge-Freshness-RAG, with a simple word search | the law texts, Open Government Licence v3.0 |
+| `demos/sure` | the threshold | 201 test answers of Calibrated-Clinical-Evidence-RAG |
+
+`tools/demos/*.py` write the data from a clone of each project, together with the answers of its Python code.
+`node tools/demos/check.mjs access=<file> law=<file>` compares the browser versions with those answers and exits with 1 if one differs.
+
 A photo saved here as `photo.webp`, `photo.jpg` or `photo.png` replaces the initial on the first screen at the next build.
 
 The page uses JavaScript modules, so look at it through a server: `python3 -m http.server 4173`.

@@ -1,11 +1,26 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { power } from './live.js';
+import { law, power } from './live.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
   for (const x of [-w * 0.36, 0, w * 0.36]) put(g, box(0.2, y, d * 0.7, C.white, 0.06), x, y / 2 - 0.06, 0);
 };
+
+// Knowledge-Freshness-RAG: a knob slides along the years, the version valid then steps forward
+function shelf(g, live) {
+  const years = ['2016', '2018', '2021', '2024', '2026'], X = (i) => -2.9 + i * 1.45;
+  const pages = years.map((y, i) => { const f = put(g, group(), X(i), 1.45, -0.5); put(f, page(1.2, 1.6, { lines: 7, title: false })); put(f, plate(y, 0.92, 0.4, [C.lilac, C.sky, C.mint, C.butter, C.coral][i], { size: 0.27, d: 0.06, r: 0.1 }), 0, 0.72, 0.1); return f; });
+  put(g, box(7, 0.16, 0.34, C.ink, 0.08), 0, 0.16, 1.15); years.forEach((_, i) => put(g, cyl(0.07, 0.1, C.white), X(i), 0.27, 1.15));
+  const knob = put(g, group(), 0, 0.42, 1.15); put(knob, ball(0.3, C.cobalt));
+  const stops = [4, 1, 3, 0, 2, 4], mark = [2016, 2018, 2021, 2024, 2026.98]; let now = 4;
+  return (t) => {
+    const q = ((t / 12.5) % 1) * 5, i = Math.floor(q); let x = lerp(stops[i], stops[i + 1], s(q - i, 0.55, 1));
+    if (live) { const j = Math.max(0, mark.findLastIndex((m) => m <= live.year)), to = j > 3 ? 4 : j + clamp((live.year - mark[j]) / (mark[j + 1] - mark[j])); x = now = lerp(now, to, 0.12); }
+    knob.position.x = X(x);
+    pages.forEach((f, j) => { const k = clamp(1 - Math.abs(x - j) * 1.6), e = k * k * (3 - 2 * k); f.position.set(X(j), 1.12 + 0.42 * e, -0.7 + 0.95 * e); f.rotation.set(-0.16 + 0.12 * e, 0, 0); size(f, 0.82 + 0.3 * e); });
+  };
+}
 
 export const scenes = {
   // Production-API-RAG: the model goes to sleep, the belt keeps delivering passages
@@ -195,18 +210,9 @@ export const scenes = {
   } },
 
   // Knowledge-Freshness-RAG: slide to a date and the version that was valid then steps forward
-  freshness: { still: 3.1, build(g) {
-    const years = ['2016', '2018', '2021', '2024', '2026'], X = (i) => -2.9 + i * 1.45;
-    const pages = years.map((y, i) => { const f = put(g, group(), X(i), 1.45, -0.5); put(f, page(1.2, 1.6, { lines: 7, title: false })); put(f, plate(y, 0.92, 0.4, [C.lilac, C.sky, C.mint, C.butter, C.coral][i], { size: 0.27, d: 0.06, r: 0.1 }), 0, 0.72, 0.1); return f; });
-    put(g, box(7, 0.16, 0.34, C.ink, 0.08), 0, 0.16, 1.15); years.forEach((_, i) => put(g, cyl(0.07, 0.1, C.white), X(i), 0.27, 1.15));
-    const knob = put(g, group(), 0, 0.42, 1.15); put(knob, ball(0.3, C.cobalt));
-    const stops = [4, 1, 3, 0, 2, 4];
-    return (t) => {
-      const q = ((t / 12.5) % 1) * 5, i = Math.floor(q), x = lerp(stops[i], stops[i + 1], s(q - i, 0.55, 1));
-      knob.position.x = X(x);
-      pages.forEach((f, j) => { const k = clamp(1 - Math.abs(x - j) * 1.6), e = k * k * (3 - 2 * k); f.position.set(X(j), 1.12 + 0.42 * e, -0.7 + 0.95 * e); f.rotation.set(-0.16 + 0.12 * e, 0, 0); size(f, 0.82 + 0.3 * e); });
-    };
-  } },
+  freshness: { still: 3.1, build: (g) => shelf(g) },
+  // the same shelf of years, moved by the visitor of "The law on any day"
+  law: { still: 3.1, build: (g) => shelf(g, law) },
 
   // Multilingual-Support-RAG: six languages, one help article
   multilingual: { still: 1.4, fov: 22, look: [0, 1.6, 0], yaw: 0, build(g) {
@@ -304,7 +310,7 @@ export const scenes = {
   } },
 
   // the first screen: questions run through three machines and come out sorted
-  hero: { still: 7.35, fov: 22, eye: [0, 3.6, 17.5], look: [0, 2.85, 0], span: 11, pan: 9.7, yaw: 0, pins: { ml: [-1.6, 0.72, 0.4] }, build(g) {
+  hero: { still: 7.35, fov: 22, eye: [0, 3.6, 17.5], look: [0, 2.85, 0], span: 11, pan: 9.7, yaw: 0, pins: { genai: [-5.2, 1.3, 0.4], ml: [-1.6, 0.72, 0.4] }, build(g) {
     const loop = range(13).map((i) => { const a = -Math.PI / 2 + (i / 12) * Math.PI * 2; return [1.9 + Math.cos(a) * 1.02 + i * 0.045, 2.3 + Math.sin(a) * 1.02, -0.32 + i * 0.053]; });
     const path = curve([[-9, 5.3, 0], [-8.6, 4.6, 0], [-7.6, 4.1, 0], [-6.2, 3.55, 0], [-4.6, 2.85, 0], [-3, 2.35, 0], [-1.4, 1.85, 0], [0.2, 1.42, -0.25], ...loop, [3.9, 1.5, 0.2], [5, 1.5, 0], [6.3, 1.25, 0], [7.2, 0.98, 0], [8, 0.75, 0]]);
     path.arcLengthDivisions = 600;

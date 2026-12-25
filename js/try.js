@@ -2,7 +2,7 @@
 import { predict, outside } from '../demos/power/model.js';
 import { power } from './live.js';
 
-const $ = (sel) => root.querySelector(sel), root = document.querySelector('.try'), NS = 'http://www.w3.org/2000/svg';
+const $ = (sel) => root.querySelector(sel), root = document.querySelector('#model-power'), NS = 'http://www.w3.org/2000/svg';
 const form = $('form'), svg = $('.chart'), says = $('.try__says'), warn = $('.try__warn'), tip = $('.try__tip');
 const model = await (await fetch('demos/power/model.json')).json();
 const L = 46, R = 8, T = 12, B = 30, x = (h) => L + (h * (W - L - R)) / 23;
