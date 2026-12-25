@@ -1,0 +1,22 @@
+      <div class="try__head">
+        <h2>One search, or an agent?</h2>
+        <p>Some questions need a sentence from a declaration and a number from a table. The agent splits them and sends each part to the right place. Pick a test question, or type your own and watch the plan change.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="A question for the agent">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Test question <select name="which"></select></label>
+        <label class="try__ask">Question <textarea name="question" rows="5" maxlength="300" autocomplete="off"></textarea></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The planner is loading.</p>
+        <p class="measure__title">The plan, made here</p>
+        <ol class="hunt route"></ol>
+        <div class="recorded">
+          <p class="measure__title">What they found, recorded earlier</p>
+          <ul class="hunt both"></ul>
+        </div>
+        <div class="board"></div>
+        <p class="queue__key"><span class="squares__won">right in all 3 runs</span> <span class="queue__on">in some</span> <span class="queue__off">in none</span></p>
+        <figcaption>Not affiliated with, endorsed by or representing NATO, and not an employer’s system or data. The agent reads only what nato.int publishes for everyone; the links open the originals. Both systems used the same small language model with 0.5 billion parameters.</figcaption>
+      </figure>

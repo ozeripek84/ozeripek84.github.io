@@ -236,7 +236,10 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .squares .you { outline: 3px solid var(--color-ink); outline-offset: 1px; }
 .squares--small { grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 3px; }
 .squares--small i { border-radius: 4px; }
-.hunt { display: grid; gap: var(--space-xs); }
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
+.board > div { display: grid; gap: var(--space-xs); align-content: start; }
+.board ~ .queue__key .queue__on::before { background: color-mix(in oklab, var(--color-mine) 34%, transparent); }
+.hunt { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
 .hunt li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--space-sm); background: color-mix(in oklab, var(--color-ink) 7%, transparent); }
 .hunt small { font-size: var(--text-sm); }
 .hunt__pages { display: flex; flex-wrap: wrap; gap: var(--space-2xs); flex-basis: 100%; }
@@ -369,7 +372,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .scene--hero img { object-position: 18% 50%; }
   .record, .cards, .top__head, .honest { grid-template-columns: minmax(0, 1fr); }
   .cards--1 .card { display: flex; padding: var(--space-lg); padding-top: var(--space-sm); }
-  .gates li, .web, .notes { grid-template-columns: minmax(0, 1fr); }
+  .gates li, .web, .notes, .board { grid-template-columns: minmax(0, 1fr); }
   .web__name { max-width: none; }
   .top .pause { bottom: auto; top: var(--space-md); background: var(--tint); }
   .try { gap: var(--space-lg); }

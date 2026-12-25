@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -90,5 +90,9 @@ if (files.finance) {
 if (files.brief) {
   const { missing } = await import(here('company-risk-brief/logic.js')), { rows } = read(here('company-risk-brief/data.json')), want = read(files.brief);
   report('brief', want.length, want.map(([i, text, out]) => ({ i, text, out, got: missing(text, rows[i]) })).filter((r) => !same(r.out, r.got)));
+}
+if (files.agent) {
+  const { planner } = await import(here('defence-research-agentic/logic.js')), { plan, read: figures } = planner(read(here('defence-research-agentic/data.json'))), want = read(files.agent);
+  report('agent', want.length * 2, want.flatMap(([q, steps, r]) => [same(plan(q), steps) ? 0 : { q, steps, got: plan(q) }, same(figures(q), r) ? 0 : { q, r, got: figures(q) }]).filter(Boolean));
 }
 process.exit(bad ? 1 : 0);

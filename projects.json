@@ -52,6 +52,8 @@
     "problem": "Answers questions that need a sentence from one document and a figure from a table, where a single search often misses one of the two.",
     "group": "agents",
     "headline": {"show": "29 of 48", "text": "right in all three runs; one search alone got 6"},
+    "runs": "the planner, the same steps as the Python version on 1,008 comparisons. The project also asks a small classifier for the tool; without it the rules choose the same tools for 46 of the 48 questions",
+    "recorded": "what both systems found and answered, three runs each",
     "fields": ["genai", "automation"],
     "measure": "Right in all three runs, of 48 questions",
     "bars": [
