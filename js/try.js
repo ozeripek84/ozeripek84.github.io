@@ -1,5 +1,6 @@
 // "Try a model": sliders on the left, the model's answer on the right. The model runs here, on the visitor's device.
 import { predict, outside } from '../demos/power/model.js';
+import { power } from './live.js';
 
 const $ = (sel) => root.querySelector(sel), root = document.querySelector('.try'), NS = 'http://www.w3.org/2000/svg';
 const form = $('form'), svg = $('.chart'), says = $('.try__says'), warn = $('.try__warn'), tip = $('.try__tip');
@@ -29,7 +30,9 @@ function draw() {
   }
   for (const h of W < 440 ? [0, 12, 23] : [0, 6, 12, 18, 23]) svg.append(make('text', { x: x(h), y: H - 8, 'text-anchor': h === 23 ? 'end' : h ? 'middle' : 'start' }, clock(h)));
   svg.append(make('path', { d: `M${path(2).join('L')}L${path(0).reverse().join('L')}Z`, class: 'band' }), make('path', { d: `M${path(1).join('L')}`, class: 'line' }), make('line', { class: 'cursor', y1: T, y2: H - B, visibility: 'hidden' }));
-  const mid = rows.map((r) => r[1]), min = mid.indexOf(Math.min(...mid)), max = mid.indexOf(Math.max(...mid));
+  const mid = rows.map((r) => r[1]);
+  Object.assign(power, { wind: day.wind, solar: day.solar, prices: power.prices.map((_, i) => (mid[3 * i] + mid[3 * i + 1] + mid[3 * i + 2]) / 3) });
+  const min = mid.indexOf(Math.min(...mid)), max = mid.indexOf(Math.max(...mid));
   says.textContent = `Cheapest at ${clock(min)}, about ${euro(mid[min])}. Dearest at ${clock(max)}, about ${euro(mid[max])}.`;
   const odd = outside(model, day);
   warn.textContent = odd.length ? 'The model has never seen a day like this. Do not trust this answer.' : '';

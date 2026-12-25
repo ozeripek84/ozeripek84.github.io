@@ -1,5 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
+import { power } from './live.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -155,6 +156,23 @@ export const scenes = {
       balls.forEach((b, j) => { const f = clamp((step - j - 0.45) / 0.75), out = s(k, 0.9 + j * 0.008, 0.95 + j * 0.008); b.material.color.copy(tone[n][j]); b.position.set(X(j), lerp(2.45, 0.62, f * f) + (f === 1 ? 0.22 * arc(clamp((step - j - 1.2) / 0.5)) : 0), 0.35); size(b, f > 0 ? 1 - out : 0); });
       const say = pop(s(k, 0.68, 0.76)) * (1 - s(k, 0.9, 0.96));
       yes.position.set(0, 1.75 + 0.06 * Math.sin(t * 2), 0.2); no.position.copy(yes.position); size(yes, n ? 0 : say); size(no, n ? say : 0);
+    };
+  } },
+
+  // Live models, electricity price: the turbine, the sun and eight price bars follow what the visitor sets
+  power: { still: 5, yaw: -0.16, look: [0, 1.75, 0], build(g) {
+    put(g, box(6.4, 0.34, 2.9, C.white, 0.16), 0, 0.17, 0); put(g, box(6, 0.1, 0.96, C.ink, 0.05), 0, 0.36, 0.8);
+    const sun = put(g, ball(0.62, new T.MeshStandardMaterial({ color: C.butter, emissive: 0xffa800, emissiveIntensity: 0.35, roughness: 0.4 })), 1.9, 3, -0.9);
+    const mill = (x, z, h, k) => { put(g, cyl(0.13 * k, h, C.white, 0.075 * k), x, 0.34 + h / 2, z); const hub = put(g, group(), x, 0.34 + h, z + 0.2 * k); put(hub, box(0.22 * k, 0.22 * k, 0.5 * k, C.white, 0.08), 0, 0, -0.16 * k); put(hub, ball(0.15 * k, C.coral), 0, 0, 0.12 * k); range(3).forEach((i) => { const arm = put(hub, group(), 0, 0, 0.1 * k); arm.rotation.z = (i / 3) * Math.PI * 2; put(arm, box(0.16 * k, 1.25 * k, 0.05, C.white, 0.024), 0, 0.72 * k, 0); }); return hub; };
+    const hubs = [mill(-1.75, -0.75, 2.3, 0.94), mill(-0.15, -1, 1.75, 0.68)];
+    const plus = new T.Color(C.cobalt), minus = new T.Color(C.coral), bars = range(8).map((i) => put(g, box(0.5, 1, 0.5, new T.MeshStandardMaterial({ roughness: 0.4 }), 0.1), -2.55 + i * 0.73, 0, 0.8));
+    const now = { wind: power.wind, solar: power.solar, prices: [...power.prices] }; let last = 0, turn = 0;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 5); last = t;
+      now.wind = lerp(now.wind, power.wind, k); now.solar = lerp(now.solar, power.solar, k); turn += dt * (0.25 + now.wind * 0.16);
+      hubs.forEach((h, i) => { h.rotation.z = -turn * (1 + i * 0.25) - 0.35 - i; });
+      size(sun, 0.45 + now.solar * 0.055); sun.position.y = 1.9 + now.solar * 0.1 + 0.05 * Math.sin(t * 1.3);
+      bars.forEach((b, i) => { const p = (now.prices[i] = lerp(now.prices[i], power.prices[i], k)), h = Math.max(0.1, Math.min(2.3, Math.abs(p) / 95)); b.scale.y = h; b.position.y = p < 0 ? 0.42 - h * 0.12 : 0.4 + h / 2; b.position.z = p < 0 ? 0.8 + h * 0.62 : 0.8; b.rotation.x = p < 0 ? Math.PI / 2.2 : 0; b.material.color.copy(p < 0 ? minus : plus); });
     };
   } },
 

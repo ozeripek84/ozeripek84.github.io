@@ -32,7 +32,7 @@
   --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
   --radius-card: 32px; --radius-pill: 999px; --radius-tag: 8px;
   --color-paper: #fbfaff; --color-ink: #25233d; --color-ink-2: #403d5c; --color-on-ink: #fbfaff; --color-focus: #1f3fd1;
-  --color-hero: #ffd043; --color-close: #cfc0ff;
+  --color-hero: #ffd043; --color-close: #cfc0ff; --color-lab: #a9ecd0;
   --color-brand: #8c1238; --color-on-brand: #fff3f5; --color-on-brand-2: #ffd5de;
   --color-mine: #2348e0; --color-lost: #c5301c;
   --tint-1: #e3daff; --tint-2: #c9f0df; --tint-3: #ffdac9; --tint-4: #cfe3ff; --tint-5: #ffe9a6; --tint-6: #ffd3df;
@@ -41,7 +41,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-paper: #191730; --color-ink: #f4f2ff; --color-ink-2: #d5d1ec; --color-on-ink: #25233d; --color-focus: #ffd043;
-    --color-hero: #44388f; --color-close: #44388f;
+    --color-hero: #44388f; --color-close: #44388f; --color-lab: #175246;
     --color-brand: #74102f;
     --color-mine: #9db4ff; --color-lost: #ff9d8c;
     --tint-1: #40376f; --tint-2: #1d4f45; --tint-3: #653a2a; --tint-4: #264773; --tint-5: #5d4917; --tint-6: #642f45;
@@ -108,15 +108,23 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .vitreno .btn--primary:hover { background: var(--color-on-brand-2); }
 .vitreno :focus-visible { outline-color: var(--color-on-brand); }
 
-/* a trained model to play with */
-.try { padding-top: var(--space-3xl); }
-.try__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: end; padding-bottom: var(--space-xl); }
-.try__box { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--space-2xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--tint-2); }
-.try form { display: grid; gap: var(--space-lg); align-content: space-between; }
+/* trained models to play with, one tab each */
+.lab { background: var(--color-lab); }
+.lab .container { padding-block: var(--space-2xl); }
+.lab__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--space-2xl); align-items: center; }
+.lab__head .lead { max-width: 30em; margin-top: var(--space-md); }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding-inline: var(--space-xl); }
+.tab { min-height: 52px; padding: 0 var(--space-lg); border: 0; border-radius: var(--space-md) var(--space-md) 0 0; background: color-mix(in oklab, var(--color-paper) 45%, transparent); color: var(--color-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.tab:hover { background: color-mix(in oklab, var(--color-paper) 70%, transparent); }
+.tab[aria-selected="true"] { background: var(--color-paper); }
+.try { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--space-2xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); }
+.try[hidden] { display: none; }
+.try__head { grid-column: 1 / -1; display: grid; gap: var(--space-xs); }
 .try__days { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .chip { min-height: 44px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .chip:hover { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
 .chip:active { transform: translateY(1px); }
+.try form { display: grid; gap: var(--space-lg); align-content: space-between; }
 .try label { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-weight: 600; }
 .try output { font-weight: 800; font-variant-numeric: tabular-nums; }
 .try input[type="range"] { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--color-mine); cursor: pointer; }
@@ -197,8 +205,10 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 }
 @media (max-width: 64rem) {
   :root { --gutter: 28px; --space-3xl: 80px; }
-  .vitreno .container, .head, .close .container, .try__head, .try__box { grid-template-columns: minmax(0, 1fr); }
-  .try__box { padding: var(--space-lg); }
+  .vitreno .container, .head, .close .container, .lab__head, .try { grid-template-columns: minmax(0, 1fr); }
+  .try { padding: var(--space-lg); }
+  .tabs { padding-inline: var(--space-lg); }
+  .try__head { order: -4; }
   .try figure { display: contents; }
   .try__says { order: -3; min-height: 0; }
   .try__plot { order: -2; }
@@ -221,7 +231,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .scene--hero { flex: none; height: 300px; }
   .scene--hero img { object-position: 18% 50%; }
   .record, .grid { grid-template-columns: minmax(0, 1fr); }
-  .try__box { gap: var(--space-lg); }
+  .try { gap: var(--space-lg); }
   .try form { gap: var(--space-sm); }
   .filter legend { float: none; margin-bottom: var(--space-xs); }
   .filter label { padding: 0 var(--space-md); }
@@ -245,8 +255,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 <header class="hero">
   <nav class="nav container" aria-label="Page">
     <a class="nav__name" href="#top">Özer İpek</a>
-    <a href="#projects">Projects</a>
-    <a href="#try">Try a model</a>
+    <a href="#models">Live models</a>
+    <a href="#projects">RAG projects</a>
     <a href="https://vitreno.com/en">Vitreno</a>
     <a href="#contact">Contact</a>
     <button class="pause" type="button" hidden>Pause motion</button>
@@ -256,7 +266,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <h1>I build AI that has to pass a test.</h1>
       <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#projects">See 15 projects</a>
+        <a class="btn btn--primary" href="#models">Try a live model</a>
+        <a class="btn" href="#projects">15 RAG projects</a>
         <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
@@ -271,6 +282,49 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   <li><strong>On Kaggle</strong> Master, with a competition win.</li>
   <li><strong>At university</strong> UK postgraduate diploma in AI, with Distinction.</li>
 </ul>
+<section class="lab" id="models">
+  <div class="container">
+    <div class="lab__head">
+      <div>
+        <h2>Live models</h2>
+        <p class="lead">Trained models you can use right here. Change the numbers: the model answers on your own device, and nothing you enter leaves it.</p>
+      </div>
+      <div class="scene" data-scene="power" role="img" aria-label="A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind"><img src="posters/power.webp" alt="" width="1200" height="640"></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Models">
+      <button class="tab" type="button" role="tab" id="tab-power" aria-controls="model-power" aria-selected="true">Electricity price</button>
+    </div>
+    <article class="try" id="model-power" role="tabpanel" aria-labelledby="tab-power">
+      <div class="try__head">
+        <h3><a href="https://github.com/ozeripek84/Power-Price-Forecast-ML">Power-Price-<wbr>Forecast-ML</a></h3>
+        <p>Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
+      </div>
+      <form aria-label="Tomorrow in Germany">
+        <div class="try__days">
+          <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
+          <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
+        </div>
+        <label>Wind power <output></output><input type="range" name="wind" step="1" data-unit="GW"></label>
+        <label>Solar power <output></output><input type="range" name="solar" step="1" data-unit="GW"></label>
+        <label>Demand <output></output><input type="range" name="load" step="1" data-unit="GW"></label>
+        <label>Price in the past week <output></output><input type="range" name="price" step="1" data-unit="€"></label>
+        <div class="try__pair">
+          <label>Day <select name="day"><option value="weekday">Working day</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
+          <label>Month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="try__plot">
+          <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Price forecast for each hour of the day, in euros per megawatt hour, with the range that should hold eight hours out of ten"></svg>
+          <p class="try__tip" hidden></p>
+        </div>
+        <p class="try__warn" role="status"></p>
+        <figcaption>Euros per MWh. The line is the forecast; the pale band should hold the real price in 8 hours out of 10. Wind, sun and demand are averages over the day. The model runs on your device and sends nothing. A demonstration, not financial advice.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 <section class="vitreno">
   <div class="container">
     <div class="vitreno__text">
@@ -284,46 +338,14 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
     <div class="scene" data-scene="shop" role="img" aria-label="A robot behind a market stall answers customers’ questions and sends out parcels"><img src="posters/shop.webp" alt="" width="1200" height="640" loading="lazy"></div>
   </div>
 </section>
-<section class="try container" id="try">
-  <div class="try__head">
-    <h2>Try one of my models</h2>
-    <p class="lead">Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
-  </div>
-  <div class="try__box">
-    <form aria-label="Tomorrow in Germany">
-      <div class="try__days">
-        <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
-        <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
-      </div>
-      <label>Wind power <output></output><input type="range" name="wind" step="1" data-unit="GW"></label>
-      <label>Solar power <output></output><input type="range" name="solar" step="1" data-unit="GW"></label>
-      <label>Demand <output></output><input type="range" name="load" step="1" data-unit="GW"></label>
-      <label>Price in the past week <output></output><input type="range" name="price" step="1" data-unit="€"></label>
-      <div class="try__pair">
-        <label>Day <select name="day"><option value="weekday">Working day</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
-        <label>Month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
-      </div>
-    </form>
-    <figure>
-      <p class="try__says" role="status">The model is loading.</p>
-      <div class="try__plot">
-        <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Price forecast for each hour of the day, in euros per megawatt hour, with the range that should hold eight hours out of ten"></svg>
-        <p class="try__tip" hidden></p>
-      </div>
-      <p class="try__warn" role="status"></p>
-      <figcaption>Euros per MWh. The line is the forecast; the pale band should hold the real price in 8 hours out of 10. Wind, sun and demand are averages over the day. The model runs on your device and sends nothing. A demonstration, not financial advice.</figcaption>
-    </figure>
-  </div>
-</section>
 <section class="projects container" id="projects">
   <div class="head">
-    <h2>15 projects, each with its test result</h2>
+    <h2>15 RAG projects, each with its test result</h2>
     <p class="head__line">Each toy acts out its project. The name opens the code, and every number comes from there. In 2 of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
     <fieldset class="filter">
       <legend>Show</legend>
       <input type="radio" name="field" id="f-all" checked><label for="f-all">All <span>15</span></label>
-      <input type="radio" name="field" id="f-genai"><label for="f-genai">GenAI / RAG <span>14</span></label>
-      <input type="radio" name="field" id="f-ml"><label for="f-ml">ML <span>7</span></label>
+      <input type="radio" name="field" id="f-ml"><label for="f-ml">RAG evaluation <span>7</span></label>
       <input type="radio" name="field" id="f-automation"><label for="f-automation">AI automation <span>5</span></label>
     </fieldset>
   </div>
@@ -367,7 +389,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Evaluation-Dashboard-RAG">Evaluation-<wbr>Dashboard-<wbr>RAG</a></h3>
         <p>Tells a team whether a change made its RAG system worse, and fails the build if it did.</p>
-        <ul class="fields"><li>GenAI / RAG</li><li>ML</li><li>AI automation</li></ul>
+        <ul class="fields"><li>GenAI / RAG</li><li>RAG evaluation</li><li>AI automation</li></ul>
       </div>
       <figure class="measure">
         <p class="measure__title">Can a model judge answers? Agreement with 160 labels</p>
@@ -401,7 +423,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Graph-vs-Agentic-RAG">Graph-<wbr>vs-<wbr>Agentic-<wbr>RAG</a></h3>
         <p>Asks whether a knowledge graph is still worth building once an agent can simply search again.</p>
-        <ul class="fields"><li>GenAI / RAG</li><li>ML</li><li>AI automation</li></ul>
+        <ul class="fields"><li>GenAI / RAG</li><li>RAG evaluation</li><li>AI automation</li></ul>
       </div>
       <figure class="measure">
         <p class="measure__title">Exact answers, 150 multi-step questions, 4B model</p>
@@ -419,7 +441,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG">Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</a></h3>
         <p>Answers questions about US prevention guidelines with source and grade, and stays silent when it is not sure.</p>
-        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+        <ul class="fields"><li>GenAI / RAG</li><li>RAG evaluation</li></ul>
       </div>
       <figure class="measure">
         <p class="measure__title">Right when at least 90% sure, 83 test questions in three runs</p>
@@ -436,7 +458,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Company-Risk-Brief-RAG">Company-<wbr>Risk-<wbr>Brief-<wbr>RAG</a></h3>
         <p>Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites.</p>
-        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+        <ul class="fields"><li>GenAI / RAG</li><li>RAG evaluation</li></ul>
       </div>
       <figure class="measure">
         <p class="measure__title">What the check did to 170 written sentences</p>
@@ -453,7 +475,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Agent-Memory-RAG">Agent-<wbr>Memory-<wbr>RAG</a></h3>
         <p>Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.</p>
-        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+        <ul class="fields"><li>GenAI / RAG</li><li>RAG evaluation</li></ul>
       </div>
       <figure class="measure">
         <p class="lost">I measured my idea and it did not win</p>
@@ -471,7 +493,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Knowledge-<wbr>Freshness-<wbr>RAG</a></h3>
         <p>Stops a system from confidently quoting a rule that has since changed.</p>
-        <ul class="fields"><li>GenAI / RAG</li><li>ML</li></ul>
+        <ul class="fields"><li>GenAI / RAG</li><li>RAG evaluation</li></ul>
       </div>
       <figure class="measure">
         <p class="measure__title">Right answers about today’s UK payroll law</p>
@@ -523,7 +545,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       <div class="card__text">
         <h3><a href="https://github.com/ozeripek84/Hybrid-Retrieval-Lab-RAG">Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</a></h3>
         <p>Measures what each step of a search pipeline gains and costs, on three public benchmarks.</p>
-        <ul class="fields"><li>ML</li></ul>
+        <ul class="fields"><li>RAG evaluation</li></ul>
       </div>
       <figure class="measure">
         <p class="measure__title">Time per question on the FiQA benchmark</p>

@@ -7,7 +7,8 @@ from string import Template
 
 ROOT = Path(__file__).parent
 OWNER = "https://github.com/ozeripek84/"
-FIELDS = {"genai": "GenAI / RAG", "ml": "ML", "automation": "AI automation"}
+FIELDS = {"genai": "GenAI / RAG", "ml": "RAG evaluation", "automation": "AI automation"}
+FILTERS = ("ml", "automation")  # every project here is about RAG, so that tag would filter nothing
 
 
 def bar(b):
@@ -68,7 +69,7 @@ def portrait():
 
 def filters(projects):
     rows = [("all", "All", len(projects))]
-    rows += [(k, name, sum(k in p["fields"] for p in projects)) for k, name in FIELDS.items()]
+    rows += [(k, name, sum(k in p["fields"] for p in projects)) for k, name in FIELDS.items() if k in FILTERS]
     return "\n".join(
         f'      <input type="radio" name="field" id="f-{k}"{" checked" if k == "all" else ""}>'
         f'<label for="f-{k}">{name} <span>{n}</span></label>' for k, name, n in rows)

@@ -21,8 +21,8 @@ $css</style>
 <header class="hero">
   <nav class="nav container" aria-label="Page">
     <a class="nav__name" href="#top">Özer İpek</a>
-    <a href="#projects">Projects</a>
-    <a href="#try">Try a model</a>
+    <a href="#models">Live models</a>
+    <a href="#projects">RAG projects</a>
     <a href="https://vitreno.com/en">Vitreno</a>
     <a href="#contact">Contact</a>
     <button class="pause" type="button" hidden>Pause motion</button>
@@ -32,7 +32,8 @@ $css</style>
       <h1>I build AI that has to pass a test.</h1>
       <p class="lead">I am Özer İpek, an AI and GenAI engineer: assistants, agents, machine learning and automation, all measured.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#projects">See $count projects</a>
+        <a class="btn btn--primary" href="#models">Try a live model</a>
+        <a class="btn" href="#projects">$count RAG projects</a>
         <a class="btn" href="https://www.linkedin.com/in/ozer-ipek-ai">LinkedIn</a>
         <a class="btn" href="https://github.com/ozeripek84">GitHub</a>
       </div>
@@ -47,6 +48,49 @@ $css</style>
   <li><strong>On Kaggle</strong> Master, with a competition win.</li>
   <li><strong>At university</strong> UK postgraduate diploma in AI, with Distinction.</li>
 </ul>
+<section class="lab" id="models">
+  <div class="container">
+    <div class="lab__head">
+      <div>
+        <h2>Live models</h2>
+        <p class="lead">Trained models you can use right here. Change the numbers: the model answers on your own device, and nothing you enter leaves it.</p>
+      </div>
+      <div class="scene" data-scene="power" role="img" aria-label="A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind"><img src="posters/power.webp" alt="" width="1200" height="640"></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Models">
+      <button class="tab" type="button" role="tab" id="tab-power" aria-controls="model-power" aria-selected="true">Electricity price</button>
+    </div>
+    <article class="try" id="model-power" role="tabpanel" aria-labelledby="tab-power">
+      <div class="try__head">
+        <h3><a href="https://github.com/ozeripek84/Power-Price-Forecast-ML">Power-Price-<wbr>Forecast-ML</a></h3>
+        <p>Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
+      </div>
+      <form aria-label="Tomorrow in Germany">
+        <div class="try__days">
+          <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
+          <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
+        </div>
+        <label>Wind power <output></output><input type="range" name="wind" step="1" data-unit="GW"></label>
+        <label>Solar power <output></output><input type="range" name="solar" step="1" data-unit="GW"></label>
+        <label>Demand <output></output><input type="range" name="load" step="1" data-unit="GW"></label>
+        <label>Price in the past week <output></output><input type="range" name="price" step="1" data-unit="€"></label>
+        <div class="try__pair">
+          <label>Day <select name="day"><option value="weekday">Working day</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
+          <label>Month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="try__plot">
+          <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Price forecast for each hour of the day, in euros per megawatt hour, with the range that should hold eight hours out of ten"></svg>
+          <p class="try__tip" hidden></p>
+        </div>
+        <p class="try__warn" role="status"></p>
+        <figcaption>Euros per MWh. The line is the forecast; the pale band should hold the real price in 8 hours out of 10. Wind, sun and demand are averages over the day. The model runs on your device and sends nothing. A demonstration, not financial advice.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 <section class="vitreno">
   <div class="container">
     <div class="vitreno__text">
@@ -60,40 +104,9 @@ $css</style>
     <div class="scene" data-scene="shop" role="img" aria-label="A robot behind a market stall answers customers’ questions and sends out parcels"><img src="posters/shop.webp" alt="" width="1200" height="640" loading="lazy"></div>
   </div>
 </section>
-<section class="try container" id="try">
-  <div class="try__head">
-    <h2>Try one of my models</h2>
-    <p class="lead">Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
-  </div>
-  <div class="try__box">
-    <form aria-label="Tomorrow in Germany">
-      <div class="try__days">
-        <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
-        <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
-      </div>
-      <label>Wind power <output></output><input type="range" name="wind" step="1" data-unit="GW"></label>
-      <label>Solar power <output></output><input type="range" name="solar" step="1" data-unit="GW"></label>
-      <label>Demand <output></output><input type="range" name="load" step="1" data-unit="GW"></label>
-      <label>Price in the past week <output></output><input type="range" name="price" step="1" data-unit="€"></label>
-      <div class="try__pair">
-        <label>Day <select name="day"><option value="weekday">Working day</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
-        <label>Month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
-      </div>
-    </form>
-    <figure>
-      <p class="try__says" role="status">The model is loading.</p>
-      <div class="try__plot">
-        <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Price forecast for each hour of the day, in euros per megawatt hour, with the range that should hold eight hours out of ten"></svg>
-        <p class="try__tip" hidden></p>
-      </div>
-      <p class="try__warn" role="status"></p>
-      <figcaption>Euros per MWh. The line is the forecast; the pale band should hold the real price in 8 hours out of 10. Wind, sun and demand are averages over the day. The model runs on your device and sends nothing. A demonstration, not financial advice.</figcaption>
-    </figure>
-  </div>
-</section>
 <section class="projects container" id="projects">
   <div class="head">
-    <h2>$count projects, each with its test result</h2>
+    <h2>$count RAG projects, each with its test result</h2>
     <p class="head__line">Each toy acts out its project. The name opens the code, and every number comes from there. In $lost of them my own idea did not win, and I say why. The language models were small and open; no large hosted model was measured.</p>
     <fieldset class="filter">
       <legend>Show</legend>
