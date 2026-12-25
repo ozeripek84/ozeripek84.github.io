@@ -22,6 +22,7 @@ $css</style>
   <nav class="nav container" aria-label="Page">
     <a class="nav__name" href="#top">Özer İpek</a>
     <a href="#projects">Projects</a>
+    <a href="#try">Try a model</a>
     <a href="https://vitreno.com/en">Vitreno</a>
     <a href="#contact">Contact</a>
     <button class="pause" type="button" hidden>Pause motion</button>
@@ -59,6 +60,37 @@ $css</style>
     <div class="scene" data-scene="shop" role="img" aria-label="A robot behind a market stall answers customers’ questions and sends out parcels"><img src="posters/shop.webp" alt="" width="1200" height="640" loading="lazy"></div>
   </div>
 </section>
+<section class="try container" id="try">
+  <div class="try__head">
+    <h2>Try one of my models</h2>
+    <p class="lead">Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
+  </div>
+  <div class="try__box">
+    <form aria-label="Tomorrow in Germany">
+      <div class="try__days">
+        <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
+        <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
+      </div>
+      <label>Wind power <output></output><input type="range" name="wind" step="1" data-unit="GW"></label>
+      <label>Solar power <output></output><input type="range" name="solar" step="1" data-unit="GW"></label>
+      <label>Demand <output></output><input type="range" name="load" step="1" data-unit="GW"></label>
+      <label>Price in the past week <output></output><input type="range" name="price" step="1" data-unit="€"></label>
+      <div class="try__pair">
+        <label>Day <select name="day"><option value="weekday">Working day</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
+        <label>Month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+      </div>
+    </form>
+    <figure>
+      <p class="try__says" role="status">The model is loading.</p>
+      <div class="try__plot">
+        <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Price forecast for each hour of the day, in euros per megawatt hour, with the range that should hold eight hours out of ten"></svg>
+        <p class="try__tip" hidden></p>
+      </div>
+      <p class="try__warn" role="status"></p>
+      <figcaption>Euros per MWh. The line is the forecast; the pale band should hold the real price in 8 hours out of 10. Wind, sun and demand are averages over the day. The model runs on your device and sends nothing. A demonstration, not financial advice.</figcaption>
+    </figure>
+  </div>
+</section>
 <section class="projects container" id="projects">
   <div class="head">
     <h2>$count projects, each with its test result</h2>
@@ -92,6 +124,8 @@ $projects
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }
+const tryIt = document.querySelector('.try');
+new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }); } }, { rootMargin: '600px' }).observe(tryIt);
 </script>
 </body>
 </html>

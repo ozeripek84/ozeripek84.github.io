@@ -108,6 +108,37 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .vitreno .btn--primary:hover { background: var(--color-on-brand-2); }
 .vitreno :focus-visible { outline-color: var(--color-on-brand); }
 
+/* a trained model to play with */
+.try { padding-top: var(--space-3xl); }
+.try__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: end; padding-bottom: var(--space-xl); }
+.try__box { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--space-2xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--tint-2); }
+.try form { display: grid; gap: var(--space-lg); align-content: space-between; }
+.try__days { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.chip { min-height: 44px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.chip:hover { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.chip:active { transform: translateY(1px); }
+.try label { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-weight: 600; }
+.try output { font-weight: 800; font-variant-numeric: tabular-nums; }
+.try input[type="range"] { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--color-mine); cursor: pointer; }
+.try__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.try__pair label { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+.try select { width: 100%; min-height: 48px; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); border-radius: var(--space-sm); background: var(--color-paper); color: var(--color-ink); font: inherit; }
+.try figure { display: grid; gap: var(--space-sm); align-content: start; min-width: 0; }
+.try__says { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; min-height: 2.4em; }
+.try__plot { position: relative; }
+.chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.chart text { fill: var(--color-ink-2); font: 500 15px var(--font-body); font-variant-numeric: tabular-nums; }
+.chart .rule { stroke: color-mix(in oklab, var(--color-ink) 16%, transparent); }
+.chart .zero { stroke: var(--color-ink); }
+.chart .band { fill: color-mix(in oklab, var(--color-mine) 24%, transparent); }
+.chart .line { fill: none; stroke: var(--color-mine); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.chart .cursor { stroke: var(--color-ink); stroke-dasharray: 4 4; }
+.try__tip { position: absolute; top: 0; left: var(--x); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-tag); background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; pointer-events: none; transform: translateX(var(--space-xs)); }
+.try__tip[data-side="left"] { transform: translateX(calc(-100% - var(--space-xs))); }
+.try__warn { font-weight: 700; color: var(--color-lost); }
+.try__warn:empty { display: none; }
+.try figcaption { font-size: var(--text-sm); }
+
 /* the filter: four radios and :has(), no script */
 .projects { padding-block: var(--space-3xl); }
 .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: end; padding-bottom: var(--space-xl); }
@@ -166,7 +197,12 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 }
 @media (max-width: 64rem) {
   :root { --gutter: 28px; --space-3xl: 80px; }
-  .vitreno .container, .head, .close .container { grid-template-columns: minmax(0, 1fr); }
+  .vitreno .container, .head, .close .container, .try__head, .try__box { grid-template-columns: minmax(0, 1fr); }
+  .try__box { padding: var(--space-lg); }
+  .try figure { display: contents; }
+  .try__says { order: -3; min-height: 0; }
+  .try__plot { order: -2; }
+  .try__warn { order: -1; }
   .record { gap: var(--space-lg); }
   .card { padding: var(--space-lg); padding-top: var(--space-sm); }
   .card .scene { margin-inline: calc(-1 * var(--space-md)); }
@@ -185,6 +221,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .scene--hero { flex: none; height: 300px; }
   .scene--hero img { object-position: 18% 50%; }
   .record, .grid { grid-template-columns: minmax(0, 1fr); }
+  .try__box { gap: var(--space-lg); }
+  .try form { gap: var(--space-sm); }
   .filter legend { float: none; margin-bottom: var(--space-xs); }
   .filter label { padding: 0 var(--space-md); }
 }
@@ -196,7 +234,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .filter label, .card .scene { transition: none; }
+  .btn, .chip, .filter label, .card .scene { transition: none; }
   .btn:hover, .btn:active, .pause:active, .card:hover .scene { transform: none; }
 }
 @media print { .filter, .actions, .nav { display: none; } .card { break-inside: avoid; } }
@@ -208,6 +246,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   <nav class="nav container" aria-label="Page">
     <a class="nav__name" href="#top">Özer İpek</a>
     <a href="#projects">Projects</a>
+    <a href="#try">Try a model</a>
     <a href="https://vitreno.com/en">Vitreno</a>
     <a href="#contact">Contact</a>
     <button class="pause" type="button" hidden>Pause motion</button>
@@ -243,6 +282,37 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
       </div>
     </div>
     <div class="scene" data-scene="shop" role="img" aria-label="A robot behind a market stall answers customers’ questions and sends out parcels"><img src="posters/shop.webp" alt="" width="1200" height="640" loading="lazy"></div>
+  </div>
+</section>
+<section class="try container" id="try">
+  <div class="try__head">
+    <h2>Try one of my models</h2>
+    <p class="lead">Set tomorrow’s weather and demand, and the model draws the German electricity price for every hour.</p>
+  </div>
+  <div class="try__box">
+    <form aria-label="Tomorrow in Germany">
+      <div class="try__days">
+        <button class="chip" type="button" data-set='{"wind":35,"solar":14,"load":44,"price":70,"day":"sunday","month":5}'>Windy Sunday in May</button>
+        <button class="chip" type="button" data-set='{"wind":3,"solar":1,"load":63,"price":110,"day":"weekday","month":1}'>Dark, still day in January</button>
+      </div>
+      <label>Wind power <output></output><input type="range" name="wind" step="1" data-unit="GW"></label>
+      <label>Solar power <output></output><input type="range" name="solar" step="1" data-unit="GW"></label>
+      <label>Demand <output></output><input type="range" name="load" step="1" data-unit="GW"></label>
+      <label>Price in the past week <output></output><input type="range" name="price" step="1" data-unit="€"></label>
+      <div class="try__pair">
+        <label>Day <select name="day"><option value="weekday">Working day</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
+        <label>Month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+      </div>
+    </form>
+    <figure>
+      <p class="try__says" role="status">The model is loading.</p>
+      <div class="try__plot">
+        <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Price forecast for each hour of the day, in euros per megawatt hour, with the range that should hold eight hours out of ten"></svg>
+        <p class="try__tip" hidden></p>
+      </div>
+      <p class="try__warn" role="status"></p>
+      <figcaption>Euros per MWh. The line is the forecast; the pale band should hold the real price in 8 hours out of 10. Wind, sun and demand are averages over the day. The model runs on your device and sends nothing. A demonstration, not financial advice.</figcaption>
+    </figure>
   </div>
 </section>
 <section class="projects container" id="projects">
@@ -539,6 +609,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }
+const tryIt = document.querySelector('.try');
+new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); import('./js/try.js').catch(() => { tryIt.querySelector('.try__says').textContent = 'The model could not be loaded.'; }); } }, { rootMargin: '600px' }).observe(tryIt);
 </script>
 </body>
 </html>
