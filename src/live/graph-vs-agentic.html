@@ -1,0 +1,20 @@
+      <div class="try__head">
+        <h2>Who finds every page?</h2>
+        <p>Each question needs two, three or four Wikipedia pages at once. A plain search looks once, the graph follows links, the agent searches again. Pick a question and see who got them all.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Test questions">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Questions that need <select name="hops"><option value="0">any number of pages</option><option value="2">two pages</option><option value="3">three pages</option><option value="4">four pages</option></select></label>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="queue__on">Found by all</span> <span class="squares__won">Plain search missed a page</span> <span class="squares__gone">Graph or agent did worse</span> <span class="queue__off">Missed by all</span></p>
+        <div class="actions"><button class="chip" type="button" data-do="-1">Previous question</button><button class="chip" type="button" data-do="1">Next question</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The questions are loading.</p>
+        <p class="hunt__answer"></p>
+        <ul class="hunt"></ul>
+        <p class="measure__title among"></p>
+        <ul class="bars shares"></ul>
+        <figcaption>A filled page was among the eight that the system handed to the model. The answers are those of qwen3.5:4b, a small open model, asked three times. Questions and page titles: <a href="https://github.com/StonyBrookNLP/musique">MuSiQue</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+      </figure>

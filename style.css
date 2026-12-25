@@ -232,6 +232,17 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .squares .gone, .queue__key .squares__gone::before { background: var(--color-lost); }
 .squares ~ .queue__key .queue__on::before { background: color-mix(in oklab, var(--color-mine) 34%, transparent); }
 
+/* who found which page */
+.squares .you { outline: 3px solid var(--color-ink); outline-offset: 1px; }
+.hunt { display: grid; gap: var(--space-xs); }
+.hunt li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--space-sm); background: color-mix(in oklab, var(--color-ink) 7%, transparent); }
+.hunt small { font-size: var(--text-sm); }
+.hunt__pages { display: flex; flex-wrap: wrap; gap: var(--space-2xs); flex-basis: 100%; }
+.hunt__pages > span { padding: var(--space-2xs) var(--space-sm); border: 2px dashed color-mix(in oklab, var(--color-ink) 45%, transparent); border-radius: var(--radius-tag); overflow-wrap: anywhere; }
+.hunt__pages [data-found="1"] { border: 2px solid var(--color-mine); background: var(--color-mine); color: var(--color-on-mine); font-weight: 700; }
+.hunt .tag { font-size: var(--text-sm); }
+.hunt .is-full > b::after { content: " found them all"; font-weight: 500; }
+
 /* a conversation */
 .chat { display: grid; gap: var(--space-xs); }
 .chat p { max-width: 85%; padding: var(--space-sm) var(--space-md); border-radius: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-2xs); background: color-mix(in oklab, var(--color-ink) 9%, transparent); font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }

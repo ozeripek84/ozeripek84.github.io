@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph-vs-Agentic-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Asks whether a knowledge graph is still worth building once an agent can simply search again. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Graph-vs-Agentic-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Asks whether a knowledge graph is still worth building once an agent can simply search again.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/graph-vs-agentic/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/graph-vs-agentic/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=2bd695f9">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--search top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Graph-<wbr>vs-<wbr>Agentic-<wbr>RAG</h1>
+      <p class="lead">Asks whether a knowledge graph is still worth building once an agent can simply search again.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Graph-vs-Agentic-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="graph" role="img" aria-label="A small red agent hops from fact to fact across a network"><img src="../../posters/graph.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--search">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Who finds every page?</h2>
+        <p>Each question needs two, three or four Wikipedia pages at once. A plain search looks once, the graph follows links, the agent searches again. Pick a question and see who got them all.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Test questions">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Questions that need <select name="hops"><option value="0">any number of pages</option><option value="2">two pages</option><option value="3">three pages</option><option value="4">four pages</option></select></label>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="queue__on">Found by all</span> <span class="squares__won">Plain search missed a page</span> <span class="squares__gone">Graph or agent did worse</span> <span class="queue__off">Missed by all</span></p>
+        <div class="actions"><button class="chip" type="button" data-do="-1">Previous question</button><button class="chip" type="button" data-do="1">Next question</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The questions are loading.</p>
+        <p class="hunt__answer"></p>
+        <ul class="hunt"></ul>
+        <p class="measure__title among"></p>
+        <ul class="bars shares"></ul>
+        <figcaption>A filled page was among the eight that the system handed to the model. The answers are those of qwen3.5:4b, a small open model, asked three times. Questions and page titles: <a href="https://github.com/StonyBrookNLP/musique">MuSiQue</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>only the counting: how many needed pages each system found, for the questions you choose.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the searches of all four systems and the answers of a small open model, for 150 test questions.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Exact answers, 150 multi-step questions, 4B model</p>
+      <ul class="bars">
+        <li><span>Plain RAG</span><span class="value">20.0%</span><span class="bar" style="--v:0.2000"></span></li>
+        <li class="mine"><span>Agent that searches again</span><span class="value">26.4%</span><span class="bar" style="--v:0.2640"></span></li>
+        <li><span>The same agent with the graph</span><span class="value">27.3%</span><span class="bar" style="--v:0.2730"></span></li>
+      </ul>
+      <p>The agent helps. Adding the graph to it brought no measurable gain: +0.9 points, 95% interval −0.9 to +2.9.</p>
+      <p class="tech">Built with MCP server, search agents, GraphRAG, networkx, paired tests.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Graph-vs-Agentic-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--search" href="../multilingual-support/"><img src="../../posters/multilingual.webp" alt="" width="1200" height="640" loading="lazy"><b>Multilingual-<wbr>Support-<wbr>RAG</b></a>
+    <a class="more__link group--search" href="../hybrid-retrieval-lab/"><img src="../../posters/hybrid.webp" alt="" width="1200" height="640" loading="lazy"><b>Hybrid-<wbr>Retrieval-<wbr>Lab-<wbr>RAG</b></a>
+    <a class="more__link group--search" href="../codebase-qa/"><img src="../../posters/codebase.webp" alt="" width="1200" height="640" loading="lazy"><b>Codebase-<wbr>QA-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../calibrated-clinical-evidence/"><img src="../../posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"><b>Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

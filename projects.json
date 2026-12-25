@@ -104,6 +104,8 @@
     "problem": "Asks whether a knowledge graph is still worth building once an agent can simply search again.",
     "group": "search",
     "headline": {"show": "26.4%", "text": "exact answers with an agent, 20.0% without; the graph added nothing measurable"},
+    "runs": "only the counting: how many needed pages each system found, for the questions you choose",
+    "recorded": "the searches of all four systems and the answers of a small open model, for 150 test questions",
     "fields": ["genai", "ml", "automation"],
     "measure": "Exact answers, 150 multi-step questions, 4B model",
     "bars": [
