@@ -1,8 +1,8 @@
 // "Secret papers": the access rule and the search of Secure-Access-RAG, live; the model's answers are recordings.
-import { ask, mask, mayRead } from '../demos/access/access.js';
+import { ask, mask, mayRead } from './logic.js';
+import { $, chips, el, form, load, ready, says, steps } from '../../js/demo.js';
 
-const root = document.querySelector('#rag-access'), $ = (sel) => root.querySelector(sel), form = $('form'), button = $('.try__start');
-const data = await (await fetch('demos/access/data.json')).json(), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const data = await load(import.meta.url);
 const FIRMS = { brindlemoor: 'Brindlemoor', corvane: 'Corvane' }, DEPARTMENTS = { general: 'for all staff', hr: 'HR', finance: 'finance', legal: 'legal' };
 const PEOPLE = { ana: 'contractor', ben: 'employee', chloe: 'employee in HR', dev: 'HR manager', farid: 'finance manager', hugo: 'other company' };
 const TRY = [
@@ -16,10 +16,7 @@ for (const [u, role] of Object.entries(PEOPLE)) {
   label.append(input, el('b', '', name(u)), el('span', '', role)); $('.people').append(label);
 }
 const tiles = data.docs.map((d) => { const t = el('i', `paper paper--${d.department}`); $('.shelf').append(t); return t; });
-for (const [text, user, id] of TRY) {
-  const b = el('button', 'chip', text); b.type = 'button'; $('.try__days').append(b);
-  b.addEventListener('click', () => { stop(); set(user, byId[id].question, true); });
-}
+chips(TRY.map(([text, ...rest]) => [text, rest]), ([user, id]) => set(user, byId[id].question, true));
 
 function set(user, question, guarded) { form.elements.user.value = user; form.elements.question.value = question; form.elements.guarded.checked = guarded; draw(); }
 
@@ -29,7 +26,7 @@ function draw() {
   data.docs.forEach((d, i) => { const t = tiles[i]; t.dataset.state = !guarded || open.includes(d) ? 'open' : 'locked'; t.toggleAttribute('data-hit', given.includes(d)); t.toggleAttribute('data-leak', given.includes(d) && !open.includes(d)); });
   $('.switch span').textContent = guarded ? 'Protection on' : 'Protection off';
   const leaks = given.filter((d) => !open.includes(d)).length;
-  $('.try__says').textContent = guarded ? `${name(user)} may open ${open.length} of ${data.docs.length} papers.` : leaks ? `No lock: ${leaks} of these papers ${leaks > 1 ? 'are' : 'is'} not for ${name(user)}.` : 'No lock: every paper is open to everyone.';
+  says.textContent = guarded ? `${name(user)} may open ${open.length} of ${data.docs.length} papers.` : leaks ? `No lock: ${leaks} of these papers ${leaks > 1 ? 'are' : 'is'} not for ${name(user)}.` : 'No lock: every paper is open to everyone.';
   $('.given').replaceChildren(...given.map((d) => {
     const li = el('li'), mine = open.includes(d);
     li.append(el('b', '', d.title), el('small', '', `${FIRMS[d.tenant]}, ${d.level === 'PUBLIC' ? 'public' : DEPARTMENTS[d.department]}${d.level === 'CONFIDENTIAL' ? ', confidential' : ''}`));
@@ -46,17 +43,7 @@ function draw() {
 }
 
 // The demo: one question, four people, then an outsider without and with the lock.
-let timer = 0;
 const story = [['ana', 'Q16', true], ['ben', 'Q16', true], ['chloe', 'Q16', true], ['dev', 'Q16', true], ['hugo', 'A08', false], ['hugo', 'A08', true]];
-function stop() { clearTimeout(timer); timer = 0; button.textContent = 'Start the demo'; }
-export function play(toggle) {
-  if (timer) return toggle && stop();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set('hugo', byId.A08.question, false);
-  let i = 0; button.textContent = 'Stop';
-  const step = () => { const [u, q, g] = story[i++]; set(u, byId[q].question, g); if (i < story.length) timer = setTimeout(step, i > 3 ? 2600 : 1500); else stop(); };
-  timer = setTimeout(step, 600);
-}
-form.addEventListener('input', () => { stop(); draw(); });
-form.addEventListener('submit', (e) => e.preventDefault());
+form.addEventListener('input', draw);
 set('dev', byId.Q16.question, true);
-root.classList.add('is-ready');
+ready(() => steps(story.map(([u, q, g], i) => [() => set(u, byId[q].question, g), i > 2 ? 2600 : 1500])));

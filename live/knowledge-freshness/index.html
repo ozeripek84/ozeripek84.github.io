@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge-Freshness-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Stops a system from confidently quoting a rule that has since changed. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Knowledge-Freshness-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Stops a system from confidently quoting a rule that has since changed.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/knowledge-freshness/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/knowledge-freshness/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=88421f2a">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--trust top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Knowledge-<wbr>Freshness-<wbr>RAG</h1>
+      <p class="lead">Stops a system from confidently quoting a rule that has since changed.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="freshness" role="img" aria-label="A slider moves along the years and the version of a page valid then steps forward"><img src="../../posters/freshness.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--trust">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Ask about any day since 2015</h2>
+        <p>UK pay and tax rules change every year, and old versions stay in the search. Here the day decides.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Question and day">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Question <textarea name="question" rows="3" maxlength="200" autocomplete="off" spellcheck="false"></textarea></label>
+        <label>Day <output></output><input type="range" name="day" step="1"></label>
+        <label class="switch"><input type="checkbox" name="dated" checked> Search only what was valid that day</label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The rules are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="The value of the rule since 2015"></svg></div>
+        <p class="try__warn" role="status"></p>
+        <blockquote class="law"></blockquote>
+        <figcaption>Eight of the project’s rules. The day is read by the project’s own rule set; the search here goes by words only. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not legal advice.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the date reader and the date filter, checked against the Python project on 492 cases; the search here goes by words only.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the wording of the rules, from legislation.gov.uk.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Right answers about today’s UK payroll law</p>
+      <ul class="bars">
+        <li><span>Plain search</span><span class="value">24%</span><span class="bar" style="--v:0.2400"></span></li>
+        <li class="mine"><span>My filter on the date asked about</span><span class="value">78%</span><span class="bar" style="--v:0.7800"></span></li>
+      </ul>
+      <p>Plain search put an outdated version first for 54% of the 37 questions about today. With the filter: 0%.</p>
+      <p class="tech">Built with Qdrant, LangChain, hybrid search, re-ranking, paired tests.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../calibrated-clinical-evidence/"><img src="../../posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"><b>Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</b></a>
+    <a class="more__link group--data" href="../text2sql-analyst/"><img src="../../posters/sql.webp" alt="" width="1200" height="640" loading="lazy"><b>Text2SQL-<wbr>Analyst-<wbr>RAG</b></a>
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

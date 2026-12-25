@@ -1,6 +1,6 @@
 """Data for the Calibrated-Clinical-Evidence-RAG demo: every recorded test answer with its two signals of confidence.
 
-    python3 tools/demos/sure.py <clone>      needs numpy, scipy and scikit-learn
+    python3 tools/demos/calibrated-clinical-evidence.py <clone>      needs numpy, scipy and scikit-learn
 """
 import json
 import sys
@@ -19,7 +19,7 @@ rows = [r for r in measure.guideline_rows(answers) if r["part"] == "test"]
 asked = {q["id"]: q for q in run.questions()}
 given = sorted((r for r in rows if r["outcome"] != "silent"), key=lambda r: (r["id"], r["run"]))
 ids = sorted({r["id"] for r in rows})
-out = Path(__file__).parents[2] / "demos" / "sure" / "data.json"
+out = Path(__file__).parents[2] / "live/calibrated-clinical-evidence" / "data.json"
 out.write_text(json.dumps({
     "model": answers["model"], "asked": len(rows), "questions": {i: asked[i]["question"] for i in ids},
     "answers": [[r["id"], r["run"], int(r["outcome"] == "right"), r["said"], r["repeated"]] for r in given],

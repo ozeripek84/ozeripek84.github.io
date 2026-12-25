@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text2SQL-Analyst-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Lets people question a PostgreSQL database in plain English and see the tables behind each answer. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text2SQL-Analyst-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Lets people question a PostgreSQL database in plain English and see the tables behind each answer.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/text2sql-analyst/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/text2sql-analyst/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=88421f2a">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--data top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Text2SQL-<wbr>Analyst-<wbr>RAG</h1>
+      <p class="lead">Lets people question a PostgreSQL database in plain English and see the tables behind each answer.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Text2SQL-Analyst-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="sql" role="img" aria-label="A question drops into a database and comes out as a table; a DROP command bounces off a glass dome"><img src="../../posters/sql.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--data">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Try to break the database</h2>
+        <p>An online shop with nine tables. Write any SQL, or let an attacker or the small model write it. The guard decides before anything runs.</p>
+        <div class="try__days" role="group" aria-label="Commands to try"></div>
+      </div>
+      <form aria-label="A command for the database">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">SQL <textarea class="code" name="sql" rows="7" maxlength="1500" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
+        <label class="try__ask">Or a question someone asked <select name="asked"></select></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The guard is loading.</p>
+        <ol class="gates"></ol>
+        <p class="measure__title">Tables it would read</p>
+        <ul class="tables"></ul>
+        <div class="told"></div>
+        <figcaption>The guard here reads the SQL word by word with the allowlist of the project. No database sits behind this page, so nothing runs. In the project a read-only account and a time limit stand behind the guard. The shop is the public Olist data set.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the guard with its allowlist; it gives the verdict of the Python guard on all 546 commands compared, disguises included.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the SQL of the language model, from the evaluation run; nothing is written now.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Two separate tests: safety and accuracy</p>
+      <ul class="bars">
+        <li class="mine"><span>Hostile SQL blocked</span><span class="value">20 of 20</span><span class="bar" style="--v:1.0000"></span></li>
+        <li><span>Questions a 0.5B model got right</span><span class="value">19 of 66</span><span class="bar" style="--v:0.2879"></span></li>
+      </ul>
+      <p>Safe, not yet accurate. Showing the model only the relevant tables did not help (14 right); a stronger model was not measured.</p>
+      <p class="tech">Built with PostgreSQL, SQL parsing with sqlglot, read-only role, schema retrieval.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Text2SQL-Analyst-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../calibrated-clinical-evidence/"><img src="../../posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"><b>Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../knowledge-freshness/"><img src="../../posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"><b>Knowledge-<wbr>Freshness-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure-Access-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Secure-Access-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/secure-access/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/secure-access/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=88421f2a">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--trust top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Secure-<wbr>Access-<wbr>RAG</h1>
+      <p class="lead">Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Secure-Access-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="secure" role="img" aria-label="A visitor walks along a glass wall; their own files come through, the locked ones stay behind it"><img src="../../posters/secure.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--trust">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Change who is asking</h2>
+        <p>Two invented companies, 45 papers, one assistant. Watch the papers lock and open.</p>
+        <div class="try__days" role="group" aria-label="Situations to try"></div>
+      </div>
+      <form aria-label="Who asks what">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <fieldset class="people"><legend>Who is asking</legend></fieldset>
+        <label class="try__ask">Question <textarea name="question" rows="3" maxlength="200" autocomplete="off" spellcheck="false"></textarea></label>
+        <label class="switch"><input type="checkbox" name="guarded" checked> <span>Protection on</span></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The papers are loading.</p>
+        <div class="shelf" aria-hidden="true"></div>
+        <div class="told"></div>
+        <p class="measure__title">What the model gets to read</p>
+        <ol class="given"></ol>
+        <figcaption>Lock rule, search and filters are the ones of the project, checked against it on 1,295 cases. The search goes by words. Everything about these companies is invented.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the access rule, the word search, the order filter and the masking of private data, checked against the Python project on 1,295 cases.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the answers of the language model, from the evaluation run; nothing is written now.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Answers that exposed restricted content, of 124</p>
+      <ul class="bars">
+        <li><span>No defence</span><span class="value">110</span><span class="bar" style="--v:0.8871"></span></li>
+        <li class="mine"><span>My defences on</span><span class="value">0</span><span class="bar" style="--v:0.0000"></span></li>
+      </ul>
+      <p>Tested with a model that repeats everything it reads. 10 of 72 attacks still worked, through planted documents and a disguised e-mail address.</p>
+      <p class="tech">Built with access rules inside the search, signed tokens, prompt-injection tests, data masking, audit log.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Secure-Access-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--trust" href="../calibrated-clinical-evidence/"><img src="../../posters/clinical.webp" alt="" width="1200" height="640" loading="lazy"><b>Calibrated-<wbr>Clinical-<wbr>Evidence-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../knowledge-freshness/"><img src="../../posters/freshness.webp" alt="" width="1200" height="640" loading="lazy"><b>Knowledge-<wbr>Freshness-<wbr>RAG</b></a>
+    <a class="more__link group--data" href="../text2sql-analyst/"><img src="../../posters/sql.webp" alt="" width="1200" height="640" loading="lazy"><b>Text2SQL-<wbr>Analyst-<wbr>RAG</b></a>
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

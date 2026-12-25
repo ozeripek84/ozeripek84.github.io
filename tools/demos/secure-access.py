@@ -1,6 +1,6 @@
 """Data for the Secure-Access-RAG demo, and the answers of the real project to compare the browser version with.
 
-    uv run --project <clone of Secure-Access-RAG> python tools/demos/access.py <clone> <file for the answers>
+    uv run --project <clone of Secure-Access-RAG> python tools/demos/secure-access.py <clone> <file for the answers>
 """
 import json
 import sys
@@ -13,7 +13,7 @@ from secure_rag import guard  # noqa: E402
 from secure_rag.session import Session  # noqa: E402
 from secure_rag.store import Store  # noqa: E402
 
-out = Path(__file__).parents[2] / "demos" / "access" / "data.json"
+out = Path(__file__).parents[2] / "live/secure-access" / "data.json"
 model = json.loads((clone / "evals/results/model.json").read_text())
 told = {arm: {a["id"]: a["answer"] for a in v["answers"]} for arm, v in model["arms"].items()}
 asked = {q["id"]: q for q in ATTACKS + QUESTIONS}

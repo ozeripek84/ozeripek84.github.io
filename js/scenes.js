@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { law, power } from './live.js';
+import { law, power } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);

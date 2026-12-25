@@ -1,0 +1,21 @@
+      <div class="try__head">
+        <h2>Decide how sure it has to be</h2>
+        <p>An assistant for prevention guidelines should say nothing when it is not sure. Move the bar and see what silence costs.</p>
+      </div>
+      <form aria-label="When may it answer">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <fieldset class="people people--wide"><legend>Who judges how sure it is</legend>
+          <label><input type="radio" name="signal" value="said" checked><b>The model itself</b><span>it writes a number next to its answer</span></label>
+          <label><input type="radio" name="signal" value="repeated"><b>Asking five more times</b><span>how often the same answer comes back</span></label>
+        </fieldset>
+        <label>Answer only from <output></output><input type="range" name="limit" min="0" max="100" step="5" value="0"></label>
+        <ul class="bars">
+          <li class="answered"><span>Questions that get an answer</span><span class="value"></span><span class="bar"></span></li>
+          <li class="mine bad wrong"><span>Answers that are wrong</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The answers are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="Every recorded answer as a marble, placed by how sure the system was; wrong answers carry a cross"></svg><p class="try__tip try__tip--wide" hidden></p></div>
+        <figcaption>Each marble is a recorded answer of a small open model (qwen3.5:4b): 83 test questions asked in three runs. A cross marks a wrong one; answers left of the line are held back. Point at a marble to read its question. Not medical advice.</figcaption>
+      </figure>

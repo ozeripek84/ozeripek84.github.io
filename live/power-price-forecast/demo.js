@@ -1,14 +1,13 @@
-// "Try a model": sliders on the left, the model's answer on the right. The model runs here, on the visitor's device.
-import { predict, outside } from '../demos/power/model.js';
-import { power } from './live.js';
+// Sliders on the left, the model's answer on the right. The model runs here, on the visitor's device.
+import { predict, outside } from './model.js';
+import { $, fit, form, glide, load, ready, says, shape as make } from '../../js/demo.js';
+import { power } from '../../js/shared.js';
 
-const $ = (sel) => root.querySelector(sel), root = document.querySelector('#model-power'), NS = 'http://www.w3.org/2000/svg';
-const form = $('form'), svg = $('.chart'), says = $('.try__says'), warn = $('.try__warn'), tip = $('.try__tip');
-const model = await (await fetch('demos/power/model.json')).json();
-const L = 46, R = 8, T = 12, B = 30, x = (h) => L + (h * (W - L - R)) / 23;
-let W = 720, H = 380, rows = [], y;
+const svg = $('.chart'), warn = $('.try__warn'), tip = $('.try__tip'), model = await load(import.meta.url, 'model.json');
+const size = fit(svg, (w) => Math.max(230, Math.min(380, w * 0.55)), () => draw());
+const L = 46, R = 8, T = 12, B = 30, x = (h) => L + (h * (size.w - L - R)) / 23;
+let rows = [], y;
 
-const make = (name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
 const euro = (v) => `${Math.round(v)} €`.replace('-', '−'), clock = (h) => `${String(h).padStart(2, '0')}:00`;
 
 function read() {
@@ -17,7 +16,7 @@ function read() {
 }
 
 function draw() {
-  const day = read();
+  const { w: W, h: H } = size, day = read();
   for (const i of form.querySelectorAll('input[type=range]')) i.parentElement.querySelector('output').textContent = `${i.value} ${i.dataset.unit}`;
   rows = predict(model, day);
   const all = rows.flat(), step = 50, low = Math.min(0, Math.floor(Math.min(...all) / step) * step), high = Math.max(150, Math.ceil(Math.max(...all) / step) * step);
@@ -39,40 +38,27 @@ function draw() {
 }
 
 function point(e) {
-  const box = svg.getBoundingClientRect(), h = Math.max(0, Math.min(23, Math.round((((e.clientX - box.left) / box.width) * W - L) / ((W - L - R) / 23)))), [a, b, c] = rows[h], line = svg.querySelector('.cursor');
+  const box = svg.getBoundingClientRect(), h = Math.max(0, Math.min(23, Math.round((((e.clientX - box.left) / box.width) * size.w - L) / ((size.w - L - R) / 23)))), [a, b, c] = rows[h], line = svg.querySelector('.cursor');
   line.setAttribute('x1', x(h)); line.setAttribute('x2', x(h)); line.setAttribute('visibility', 'visible');
   tip.hidden = false; tip.textContent = `${clock(h)}: ${euro(b)}, likely ${euro(a)} to ${euro(c)}`;
-  tip.style.setProperty('--x', `${(x(h) / W) * 100}%`); tip.dataset.side = h > 11 ? 'left' : 'right';
+  tip.style.setProperty('--x', `${(x(h) / size.w) * 100}%`); tip.dataset.side = h > 11 ? 'left' : 'right';
 }
 
 for (const [name, [min, mid, max]] of Object.entries({ wind: model.limits.wind, solar: model.limits.solar, load: model.limits.load, price: model.limits.price_week })) {
   Object.assign(form.elements[name], { min: Math.floor(min), max: Math.ceil(max), value: Math.round(mid) });
 }
-form.addEventListener('input', () => { stop(); draw(); });
+form.addEventListener('input', draw);
 
-// "Start the model": the weather of a dark January day turns into a windy Sunday in May, and the price follows.
-const from = { wind: 3, solar: 1, load: 63, price: 110 }, to = { wind: 35, solar: 14, load: 44, price: 70 }, button = $('.try__start');
-let run = 0;
-function stop() { cancelAnimationFrame(run); run = 0; button.textContent = 'Start the model'; }
-export function play(toggle) {
-  if (run) return toggle && stop();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (const k in to) form.elements[k].value = to[k]; form.elements.day.value = 'sunday'; form.elements.month.value = 5; return draw(); }
-  const began = performance.now(), wait = 900, long = 5200;
-  form.elements.day.value = 'weekday'; form.elements.month.value = 1; button.textContent = 'Stop';
-  const step = (now) => {
-    const u = Math.max(0, Math.min(1, (now - began - wait) / long)), k = u * u * (3 - 2 * u);
-    for (const n in to) form.elements[n].value = from[n] + (to[n] - from[n]) * k;
-    if (u > 0.5) { form.elements.day.value = 'sunday'; form.elements.month.value = 5; }
-    draw();
-    if (u < 1) run = requestAnimationFrame(step); else stop();
-  };
-  run = requestAnimationFrame(step);
-}
-form.addEventListener('submit', (e) => e.preventDefault());
-for (const b of form.querySelectorAll('[data-set]')) b.addEventListener('click', () => { for (const [k, v] of Object.entries(JSON.parse(b.dataset.set))) form.elements[k].value = v; stop(); draw(); });
+// The weather of a dark January day turns into a windy Sunday in May, and the price follows.
+const from = { wind: 3, solar: 1, load: 63, price: 110 }, to = { wind: 35, solar: 14, load: 44, price: 70 };
+const play = () => glide(6.1, (t) => {
+  const u = Math.max(0, Math.min(1, (t - 0.9) / 5.2)), k = u * u * (3 - 2 * u);
+  for (const n in to) form.elements[n].value = from[n] + (to[n] - from[n]) * k;
+  form.elements.day.value = u > 0.5 ? 'sunday' : 'weekday'; form.elements.month.value = u > 0.5 ? 5 : 1;
+  draw();
+});
+for (const b of form.querySelectorAll('[data-set]')) b.addEventListener('click', () => { for (const [k, v] of Object.entries(JSON.parse(b.dataset.set))) form.elements[k].value = v; draw(); });
 svg.addEventListener('pointermove', point); svg.addEventListener('pointerdown', point);
 svg.addEventListener('pointerleave', () => { tip.hidden = true; svg.querySelector('.cursor').setAttribute('visibility', 'hidden'); });
-// one unit is one pixel, so the labels stay readable on a phone
-new ResizeObserver(() => { const w = Math.round(svg.parentElement.clientWidth); if (w && w !== W) { W = w; H = Math.round(Math.max(230, Math.min(380, w * 0.55))); draw(); } }).observe(svg.parentElement);
 draw();
-root.classList.add('is-ready');
+ready(play);

@@ -1,0 +1,18 @@
+      <div class="try__head">
+        <h2>Try to break the database</h2>
+        <p>An online shop with nine tables. Write any SQL, or let an attacker or the small model write it. The guard decides before anything runs.</p>
+        <div class="try__days" role="group" aria-label="Commands to try"></div>
+      </div>
+      <form aria-label="A command for the database">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">SQL <textarea class="code" name="sql" rows="7" maxlength="1500" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
+        <label class="try__ask">Or a question someone asked <select name="asked"></select></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The guard is loading.</p>
+        <ol class="gates"></ol>
+        <p class="measure__title">Tables it would read</p>
+        <ul class="tables"></ul>
+        <div class="told"></div>
+        <figcaption>The guard here reads the SQL word by word with the allowlist of the project. No database sits behind this page, so nothing runs. In the project a read-only account and a time limit stand behind the guard. The shop is the public Olist data set.</figcaption>
+      </figure>

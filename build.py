@@ -1,4 +1,5 @@
-"""Builds index.html from projects.json. Run: python3 build.py   (--check: fail if index.html is out of date)"""
+"""Builds index.html and one page per live demo from projects.json. Run: python3 build.py   (--check: fail if a page is out of date)"""
+import hashlib
 import json
 import sys
 from html import escape
@@ -8,7 +9,26 @@ from string import Template
 ROOT = Path(__file__).parent
 OWNER = "https://github.com/ozeripek84/"
 FIELDS = {"genai": "GenAI / RAG", "ml": "RAG evaluation", "automation": "AI automation"}
-FILTERS = ("ml", "automation")  # every project here is about RAG, so that tag would filter nothing
+GROUPS = {  # the headings of the RAG section
+    "trust": ("Answers you can trust", "They quote the page, know the date, keep secrets and stay silent when unsure."),
+    "search": ("Finding the right page", "Across languages, across code, and across facts that hang together."),
+    "data": ("Reports and databases", "Figures from annual reports, risk sections and SQL tables."),
+    "agents": ("Agents and running systems", "They plan, remember, stay up when a part fails, and get graded."),
+}
+
+
+def slug(p):
+    return p["repo"].rsplit("-", 1)[0].lower()
+
+
+def demo(p):
+    """the demo of a project, or None while it has none"""
+    f = ROOT / "src/live" / f"{slug(p)}.html"
+    return f.read_text() if f.exists() else None
+
+
+def name(p):
+    return escape(p["repo"]).replace("-", "-<wbr>")
 
 
 def bar(b):
@@ -17,45 +37,39 @@ def bar(b):
             f'<span class="bar" style="--v:{b["value"] / b["of"]:.4f}"></span></li>')
 
 
-def scene(name, text, bars=None):
-    data = f" data-bars='{escape(json.dumps(bars), quote=True)}'" if bars else ""
-    return (f'<div class="scene" data-scene="{name}"{data} role="img" aria-label="{escape(text)}">'
-            f'<img src="posters/{name}.webp" alt="" width="1200" height="640" loading="lazy"></div>')
+def scene(p, up="", lazy=True):
+    return (f'<div class="scene" data-scene="{p["scene"]}" role="img" aria-label="{escape(p["scene_text"])}">'
+            f'<img src="{up}posters/{p["scene"]}.webp" alt="" width="1200" height="640"{" loading=\"lazy\"" if lazy else ""}></div>')
 
 
-def ends(projects):
-    """the last card of a view is wide when the wide first card leaves an odd number behind it"""
-    views = {"all": projects, **{k: [p for p in projects if k in p["fields"]] for k in FIELDS}}
-    return [(k, v[-1]["repo"]) for k, v in views.items() if len(v) % 2 == 0]
+def card(p):
+    head = p.get("headline")
+    live = f'<a class="btn btn--primary" href="live/{slug(p)}/">Try it live<span class="sr"> {escape(p["repo"])}</span></a>' if demo(p) else ""
+    return "\n".join(filter(None, [
+        '      <article class="card">',
+        f"        {scene(p)}",
+        '        <div class="card__text">',
+        f'          <h4>{name(p)}</h4>',
+        f'          <p>{escape(p["problem"])}</p>',
+        "        </div>",
+        f'        <p class="headline"><strong>{escape(head["show"])}</strong> {escape(head["text"])}</p>' if head else f'        <p class="headline">{escape(p["wip"])}</p>',
+        '        <p class="lost">My own idea did not win</p>' if p.get("lost") else "",
+        f'        <div class="actions">{live}<a class="btn" href="{OWNER}{p["repo"]}">GitHub<span class="sr"> {escape(p["repo"])}</span></a></div>',
+        "      </article>",
+    ]))
 
 
-def project(p, i, last):
-    unknown = set(p["fields"]) - set(FIELDS)
-    if unknown:
-        sys.exit(f'{p["repo"]}: unknown field {unknown}')
-    lost = p.get("lost")
-    # a record without its own scene gets jars of marbles filled from its bars
-    own = p.get("scene")
-    toy = scene(own, p["scene_text"]) if own else scene(
-        "jars", p["measure"], [{"v": b["value"] / b["of"], "mine": b.get("mine", False)} for b in p["bars"]])
+def group(key, projects):
+    title, line = GROUPS[key]
+    mine = [p for p in projects if p["group"] == key]
     return "\n".join([
-        f'    <article class="card tint-{i % 6 + 1} {" ".join(p["fields"])}{" card--lost" if lost else ""}{"".join(f" end-{k}" for k, repo in last if repo == p["repo"])}">',
-        f"      {toy}",
-        '      <div class="card__text">',
-        f'        <h3><a href="{OWNER}{p["repo"]}">{escape(p["repo"]).replace("-", "-<wbr>")}</a></h3>',
-        f'        <p>{escape(p["problem"])}</p>',
-        '        <ul class="fields">' + "".join(f"<li>{FIELDS[f]}</li>" for f in p["fields"]) + "</ul>",
+        f'    <section class="group group--{key}" aria-labelledby="g-{key}">',
+        f'      <h3 id="g-{key}">{title}</h3>',
+        f"      <p>{line}</p>",
+        f'      <div class="cards cards--{len(mine)}">',
+        *(card(p) for p in mine),
         "      </div>",
-        '      <figure class="measure">',
-        *(['        <p class="lost">I measured my idea and it did not win</p>'] if lost else []),
-        f'        <p class="measure__title">{escape(p["measure"])}</p>',
-        '        <ul class="bars">',
-        *(bar(b) for b in p["bars"]),
-        "        </ul>",
-        f'        <figcaption>{escape(p["note"])}</figcaption>',
-        f'        <p class="tech">{escape(", ".join(p["tech"]))}</p>',
-        "      </figure>",
-        "    </article>",
+        "    </section>",
     ])
 
 
@@ -67,28 +81,59 @@ def portrait():
     return '<span class="portrait portrait--empty" aria-hidden="true">Ö</span>'
 
 
-def filters(projects):
-    rows = [("all", "All", len(projects))]
-    rows += [(k, name, sum(k in p["fields"] for p in projects)) for k, name in FIELDS.items() if k in FILTERS]
-    return "\n".join(
-        f'      <input type="radio" name="field" id="f-{k}"{" checked" if k == "all" else ""}>'
-        f'<label for="f-{k}">{name} <span>{n}</span></label>' for k, name, n in rows)
+def measured(p):
+    if "bars" not in p:
+        return f'<p class="lead">{escape(p["wip"])}</p>'
+    return "\n".join(filter(None, [
+        '<p class="lost">I measured my own idea and it did not win</p>' if p.get("lost") else "",
+        f'      <p class="measure__title">{escape(p["measure"])}</p>',
+        f'      <ul class="bars{" bars--lost" if p.get("lost") else ""}">',
+        *(bar(b) for b in p["bars"]),
+        "      </ul>",
+        f'      <p>{escape(p["note"])}</p>',
+    ]))
 
 
-def build():
+def others(p, projects):
+    """the other demos under the same heading, then the first of the next heading"""
+    ready = [q for q in projects if demo(q)]
+    near = [q for q in ready if q["group"] == p["group"] and q is not p]
+    near += [q for q in ready[ready.index(p) + 1:] + ready[:ready.index(p)] if q not in near]
+    return "\n".join(f'    <a class="more__link group--{q["group"]}" href="../{slug(q)}/"><img src="../../posters/{q["scene"]}.webp" alt="" width="1200" height="640" loading="lazy"><b>{name(q)}</b></a>'
+                     for q in near[:4])
+
+
+def pages():
     projects = json.loads((ROOT / "projects.json").read_text())
-    return Template((ROOT / "src/template.html").read_text()).substitute(
-        css=(ROOT / "src/style.css").read_text(),
-        count=len(projects),
-        lost=sum(bool(p.get("lost")) for p in projects),
-        portrait=portrait(),
-        filters=filters(projects),
-        projects="\n".join(project(p, i, ends(projects)) for i, p in enumerate(projects)),
+    rag, ml = [p for p in projects if p["group"] != "ml"], [p for p in projects if p["group"] == "ml"]
+    unknown = [p["repo"] for p in projects if p["group"] not in {"ml", *GROUPS} or set(p["fields"]) - set(FIELDS)]
+    if unknown:
+        sys.exit(f"unknown group or field: {unknown}")
+    version = hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:8]
+    yield ROOT / "index.html", Template((ROOT / "src/template.html").read_text()).substitute(
+        version=version, count=len(rag), lost=sum(bool(p.get("lost")) for p in rag), portrait=portrait(),
+        models=f'<div class="cards cards--{len(ml)}">\n' + "\n".join(card(p) for p in ml) + "\n    </div>",
+        groups="\n".join(group(k, rag) for k in GROUPS),
     )
+    page = Template((ROOT / "src/live.html").read_text())
+    for p in projects:
+        if not (inside := demo(p)):
+            continue
+        yield ROOT / "live" / slug(p) / "index.html", page.substitute(
+            version=version, slug=slug(p), repo=p["repo"], name=name(p), problem=escape(p["problem"]), group=p["group"], github=OWNER + p["repo"],
+            kind="model" if p["group"] == "ml" else "RAG", scene=scene(p, "../../", lazy=False), demo=inside.rstrip(),
+            runs=escape(p["runs"]), recorded=f'<div><dt>Recorded earlier</dt><dd>{escape(p["recorded"])}.</dd></div>' if p.get("recorded") else "",
+            measured=measured(p), tech=escape(", ".join(p["tech"])), more=others(p, projects),
+        )
 
 
 if __name__ == "__main__":
-    out = ROOT / "index.html"
-    if "--check" in sys.argv:
-        sys.exit(0 if out.exists() and out.read_text() == build() else "index.html is out of date: run python3 build.py")
-    out.write_text(build())
+    old = []
+    for path, html in pages():
+        if "--check" in sys.argv:
+            old += [] if path.exists() and path.read_text() == html else [str(path.relative_to(ROOT))]
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(html)
+    if old:
+        sys.exit(f"out of date: {', '.join(old)}; run python3 build.py")

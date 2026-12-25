@@ -1,6 +1,6 @@
 """Data for the Knowledge-Freshness-RAG demo, and the answers of the real project to compare the browser version with.
 
-    uv run python tools/demos/law.py <clone of Knowledge-Freshness-RAG> <file for the answers> <folder for the law pages>
+    uv run python tools/demos/knowledge-freshness.py <clone of Knowledge-Freshness-RAG> <file for the answers> <folder for the law pages>
 
 The first run fetches about 100 pages from legislation.gov.uk, five seconds apart as its robots.txt asks.
 """
@@ -39,7 +39,7 @@ for v in found:
     m = re.search(pattern, v["text"])
     passages.append({"id": f'{v["path"]}@{v["from"]}', "chain": v["path"], "title": f'{v["law"]}, {kind} {number}: {v["heading"]}',
                      "start": v["from"], "end": v["to"], "text": v["text"], "fact": m and m[0], "at": m and m.start()})
-out = Path(__file__).parents[2] / "demos" / "law" / "data.json"
+out = Path(__file__).parents[2] / "live/knowledge-freshness" / "data.json"
 out.write_text(json.dumps({"first": law.FIRST, "today": law.TODAY, "topics": {k: v[:2] for k, v in RULES.items()}, "passages": passages}, ensure_ascii=False, separators=(",", ":")))
 
 questions = [json.loads(line) for line in (clone / "evals/questions.jsonl").read_text().splitlines()]

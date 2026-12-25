@@ -1,9 +1,23 @@
 [
   {
+    "repo": "Power-Price-Forecast-ML",
+    "scene": "power",
+    "scene_text": "A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind",
+    "problem": "Forecasts tomorrow’s German and Belgian electricity price for every hour, with the range it should fall into.",
+    "group": "ml",
+    "field": "Energy",
+    "wip": "Still being measured. The test year stays closed until every choice is made.",
+    "runs": "the whole model, a small gradient boosting model trained in Python; it gives the same prices as the Python version on 200 test days",
+    "fields": [],
+    "tech": ["LightGBM", "quantile forecasts", "Chronos-3", "conformal ranges", "time-respecting tests"]
+  },
+  {
     "repo": "Production-API-RAG",
     "scene": "production",
     "scene_text": "A robot on a conveyor belt turns questions into answers, falls asleep, and the belt goes on delivering source pages",
     "problem": "Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.",
+    "group": "agents",
+    "headline": {"show": "58 of 58", "text": "questions still got a source while the model was down"},
     "fields": ["genai", "automation"],
     "measure": "With the model down, 58 questions",
     "bars": [
@@ -18,6 +32,8 @@
     "scene": "agent",
     "scene_text": "A robot fetches one half of an answer from a pile of papers and the other half from a table, then joins them",
     "problem": "Answers questions that need a sentence from one document and a figure from a table, where a single search often misses one of the two.",
+    "group": "agents",
+    "headline": {"show": "29 of 48", "text": "right in all three runs; one search alone got 6"},
     "fields": ["genai", "automation"],
     "measure": "Right in all three runs, of 48 questions",
     "bars": [
@@ -32,6 +48,8 @@
     "scene": "evaluation",
     "scene_text": "Cards pass a barrier on a belt; the one with a cross is stopped and sent back",
     "problem": "Tells a team whether a change made its RAG system worse, and fails the build if it did.",
+    "group": "agents",
+    "headline": {"show": "95.6%", "text": "agreement with 160 labels for a 4B model as judge; a 0.5B model got 58.1%"},
     "fields": ["genai", "ml", "automation"],
     "measure": "Can a model judge answers? Agreement with 160 labels",
     "bars": [
@@ -46,6 +64,10 @@
     "scene": "secure",
     "scene_text": "A visitor walks along a glass wall; their own files come through, the locked ones stay behind it",
     "problem": "Stops a company assistant from telling readers what they may not see, or obeying instructions hidden in a document.",
+    "group": "trust",
+    "headline": {"show": "0 of 124", "text": "answers exposed restricted content; without a defence it was 110"},
+    "runs": "the access rule, the word search, the order filter and the masking of private data, checked against the Python project on 1,295 cases",
+    "recorded": "the answers of the language model, from the evaluation run; nothing is written now",
     "fields": ["genai"],
     "measure": "Answers that exposed restricted content, of 124",
     "bars": [
@@ -60,6 +82,8 @@
     "scene": "graph",
     "scene_text": "A small red agent hops from fact to fact across a network",
     "problem": "Asks whether a knowledge graph is still worth building once an agent can simply search again.",
+    "group": "search",
+    "headline": {"show": "26.4%", "text": "exact answers with an agent, 20.0% without; the graph added nothing measurable"},
     "fields": ["genai", "ml", "automation"],
     "measure": "Exact answers, 150 multi-step questions, 4B model",
     "bars": [
@@ -75,6 +99,10 @@
     "scene": "clinical",
     "scene_text": "One question is asked six times: six equal answers count as an answer, mixed ones as not sure",
     "problem": "Answers questions about US prevention guidelines with source and grade, and stays silent when it is not sure.",
+    "group": "trust",
+    "headline": {"show": "98%", "text": "right when it is at least 90% sure; the model’s own word reached 77%"},
+    "runs": "the threshold and the counting",
+    "recorded": "all 201 answers, from the evaluation run; nothing is written now",
     "fields": ["genai", "ml"],
     "measure": "Right when at least 90% sure, 83 test questions in three runs",
     "bars": [
@@ -89,6 +117,8 @@
     "scene": "brief",
     "scene_text": "Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin",
     "problem": "Sums up what changed in a company’s annual reports and checks every sentence against the passage it cites.",
+    "group": "data",
+    "headline": {"show": "15 of 20", "text": "unsupported sentences stopped, at the price of 33 of 150 good ones"},
     "fields": ["genai", "ml"],
     "measure": "What the check did to 170 written sentences",
     "bars": [
@@ -103,6 +133,8 @@
     "scene": "memory",
     "scene_text": "Chat bubbles become cards in a box; the card for Rome replaces the one for Paris",
     "problem": "Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.",
+    "group": "agents",
+    "headline": {"show": "69%", "text": "right with my fact memory; plain search in old messages got 72%"},
     "fields": ["genai", "ml"],
     "lost": true,
     "measure": "Right answers, 148 questions",
@@ -118,6 +150,10 @@
     "scene": "freshness",
     "scene_text": "A slider moves along the years and the version of a page valid then steps forward",
     "problem": "Stops a system from confidently quoting a rule that has since changed.",
+    "group": "trust",
+    "headline": {"show": "78%", "text": "right about today’s law; plain search got 24%"},
+    "runs": "the date reader and the date filter, checked against the Python project on 492 cases; the search here goes by words only",
+    "recorded": "the wording of the rules, from legislation.gov.uk",
     "fields": ["genai", "ml"],
     "measure": "Right answers about today’s UK payroll law",
     "bars": [
@@ -132,6 +168,8 @@
     "scene": "multilingual",
     "scene_text": "Greetings in six languages circle one help article",
     "problem": "Answers customers in six languages from English help articles, and hands over to a person when it is unsure.",
+    "group": "search",
+    "headline": {"show": "174 of 180", "text": "bad answers stopped, with the model taken over"},
     "fields": ["genai", "automation"],
     "measure": "Bad answers stopped, of 180, with the model taken over",
     "bars": [
@@ -146,6 +184,8 @@
     "scene": "finance",
     "scene_text": "A bar chart rises from a printed page and a magnifying glass reads one bar after another",
     "problem": "Reads figures from the tables and charts of annual reports and shows the page behind every number.",
+    "group": "data",
+    "headline": {"show": "33 of 50", "text": "right with my safeguards; the simplest version got 37"},
     "fields": ["genai"],
     "lost": true,
     "measure": "Right answers, of 50",
@@ -161,6 +201,8 @@
     "scene": "hybrid",
     "scene_text": "Two ranked stacks of results slide together into one",
     "problem": "Measures what each step of a search pipeline gains and costs, on three public benchmarks.",
+    "group": "search",
+    "headline": {"show": "6 ms", "text": "per question; the popular re-ranker took 860 ms for no proven gain"},
     "fields": ["ml"],
     "measure": "Time per question on the FiQA benchmark",
     "bars": [
@@ -175,6 +217,8 @@
     "scene": "visa",
     "scene_text": "A paragraph is lifted from an official page and stamped",
     "problem": "Answers work-visa questions from official pages only, with the quoted paragraph, its address and its date.",
+    "group": "trust",
+    "headline": {"show": "100.0%", "text": "right paragraph among the first five; search by meaning alone got 91.4%"},
     "fields": ["genai"],
     "measure": "Right paragraph among the first five",
     "bars": [
@@ -189,6 +233,10 @@
     "scene": "sql",
     "scene_text": "A question drops into a database and comes out as a table; a DROP command bounces off a glass dome",
     "problem": "Lets people question a PostgreSQL database in plain English and see the tables behind each answer.",
+    "group": "data",
+    "headline": {"show": "20 of 20", "text": "hostile SQL commands blocked"},
+    "runs": "the guard with its allowlist; it gives the verdict of the Python guard on all 546 commands compared, disguises included",
+    "recorded": "the SQL of the language model, from the evaluation run; nothing is written now",
     "fields": ["genai"],
     "measure": "Two separate tests: safety and accuracy",
     "bars": [
@@ -203,6 +251,8 @@
     "scene": "codebase",
     "scene_text": "One line of a code file lights up together with the two files that call it",
     "problem": "Answers questions about a code base with file and line, and says so when a named thing does not exist.",
+    "group": "search",
+    "headline": {"show": "33 of 52", "text": "right with a list of who calls whom; fixed-size pieces got 23"},
     "fields": ["genai"],
     "measure": "Right answers, of 52, on the Scrapy code base",
     "bars": [

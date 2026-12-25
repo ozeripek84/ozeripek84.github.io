@@ -1,0 +1,18 @@
+      <div class="try__head">
+        <h2>Ask about any day since 2015</h2>
+        <p>UK pay and tax rules change every year, and old versions stay in the search. Here the day decides.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Question and day">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Question <textarea name="question" rows="3" maxlength="200" autocomplete="off" spellcheck="false"></textarea></label>
+        <label>Day <output></output><input type="range" name="day" step="1"></label>
+        <label class="switch"><input type="checkbox" name="dated" checked> Search only what was valid that day</label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The rules are loading.</p>
+        <div class="try__plot"><svg class="chart" role="img" aria-label="The value of the rule since 2015"></svg></div>
+        <p class="try__warn" role="status"></p>
+        <blockquote class="law"></blockquote>
+        <figcaption>Eight of the project’s rules. The day is read by the project’s own rule set; the search here goes by words only. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not legal advice.</figcaption>
+      </figure>
