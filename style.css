@@ -236,6 +236,11 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .squares .you { outline: 3px solid var(--color-ink); outline-offset: 1px; }
 .squares--small { grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 3px; }
 .squares--small i { border-radius: 4px; }
+.squares--room { min-height: 66px; align-content: start; }
+.squares .shut, .queue__key .squares__shut::before { background: var(--color-hero-paper); }
+.squares .wait, .queue__key .squares__wait::before { background: transparent; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.why { font-size: var(--text-sm); min-height: 3em; }
+.measured { min-height: 1.5em; }
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
 .board > div { display: grid; gap: var(--space-xs); align-content: start; }
 .board ~ .queue__key .queue__on::before { background: color-mix(in oklab, var(--color-mine) 34%, transparent); }

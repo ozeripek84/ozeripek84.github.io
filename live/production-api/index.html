@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production-API-RAG, live demo by Özer İpek</title>
+<meta name="description" content="Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Production-API-RAG, live demo by Özer İpek">
+<meta property="og:description" content="Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/production-api/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/production-api/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=f6520ad0">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--agents top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Production-<wbr>API-<wbr>RAG</h1>
+      <p class="lead">Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Production-API-RAG">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="production" role="img" aria-label="A robot on a conveyor belt turns questions into answers, falls asleep, and the belt goes on delivering source pages"><img src="../../posters/production.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--agents">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Break the model</h2>
+        <p>The model behind a question service will be slow, wrong or down one day. Break it here and see what the readers still get. Every square is a reader.</p>
+        <div class="try__days" role="group" aria-label="Situations to try"></div>
+      </div>
+      <form aria-label="The model, the protections and the readers">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">The model <select name="mode"><option value="ok">works</option><option value="down">is down</option><option value="hang">hangs, never answers</option><option value="invent">invents an amount</option></select></label>
+        <label class="switch"><input type="checkbox" role="switch" name="pause" checked> Pause after 3 failures</label>
+        <label class="switch"><input type="checkbox" role="switch" name="limit" checked> Limit per reader</label>
+        <label class="switch"><input type="checkbox" role="switch" name="cache" checked> Keep good answers</label>
+        <div class="actions"><button class="chip" type="button" data-send="one">Ask one question</button><button class="chip" type="button" data-send="crowd">20 readers</button><button class="chip" type="button" data-send="same">20 with the same question</button><button class="chip" type="button" data-send="greedy">One reader, 50 questions</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The service is starting.</p>
+        <p class="measured measure__title"></p>
+        <div class="squares squares--small squares--room" aria-hidden="true"></div>
+        <p class="queue__key"><span class="squares__won"><b data-n="answered"></b> checked answer</span> <span class="queue__on"><b data-n="fallback"></b> best passage instead</span> <span class="squares__shut"><b data-n="not_found"></b> “not found”</span> <span class="squares__gone"><b data-n="refused"></b> asked to come back</span> <span class="squares__wait"><b data-n="waiting"></b> waiting</span></p>
+        <ol class="gates"></ol>
+        <p class="why"></p>
+        <figcaption>A simulation, three times faster than real: the rules are those of the service, the model is pretended, and its times come from my measurement. No question is answered here. In the test the best passage was the right one in 52 of 58 cases.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>the queue, the pause, the limit and the cache, the same results as the Python version on 3,600 comparisons. In the eight situations that I measured on the real service, the simulation gives the same counts.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the times of the search and the model.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">With the model down, 58 questions</p>
+      <ul class="bars">
+        <li class="mine"><span>Still got a source passage</span><span class="value">58 of 58</span><span class="bar" style="--v:1.0000"></span></li>
+        <li class="mine"><span>It was the right passage</span><span class="value">52 of 58</span><span class="bar" style="--v:0.8966"></span></li>
+      </ul>
+      <p>No errors. A CI gate also blocked a change that passed every unit test but cut right answers from 19 to 9 of 20.</p>
+      <p class="tech">Built with FastAPI, Docker, streaming, caching, source checks, CI quality gate.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Production-API-RAG">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--agents" href="../defence-research-agentic/"><img src="../../posters/agent.webp" alt="" width="1200" height="640" loading="lazy"><b>Defence-<wbr>Research-<wbr>Agentic-<wbr>RAG</b></a>
+    <a class="more__link group--agents" href="../evaluation-dashboard/"><img src="../../posters/evaluation.webp" alt="" width="1200" height="640" loading="lazy"><b>Evaluation-<wbr>Dashboard-<wbr>RAG</b></a>
+    <a class="more__link group--agents" href="../agent-memory/"><img src="../../posters/memory.webp" alt="" width="1200" height="640" loading="lazy"><b>Agent-<wbr>Memory-<wbr>RAG</b></a>
+    <a class="more__link group--trust" href="../secure-access/"><img src="../../posters/secure.webp" alt="" width="1200" height="640" loading="lazy"><b>Secure-<wbr>Access-<wbr>RAG</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

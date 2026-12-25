@@ -36,6 +36,8 @@
     "problem": "Keeps a question-answering service useful when its model is slow, wrong, down or flooded with questions.",
     "group": "agents",
     "headline": {"show": "58 of 58", "text": "questions still got a source while the model was down"},
+    "runs": "the queue, the pause, the limit and the cache, the same results as the Python version on 3,600 comparisons. In the eight situations that I measured on the real service, the simulation gives the same counts",
+    "recorded": "the times of the search and the model",
     "fields": ["genai", "automation"],
     "measure": "With the model down, 58 questions",
     "bars": [

@@ -1,0 +1,22 @@
+      <div class="try__head">
+        <h2>Break the model</h2>
+        <p>The model behind a question service will be slow, wrong or down one day. Break it here and see what the readers still get. Every square is a reader.</p>
+        <div class="try__days" role="group" aria-label="Situations to try"></div>
+      </div>
+      <form aria-label="The model, the protections and the readers">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">The model <select name="mode"><option value="ok">works</option><option value="down">is down</option><option value="hang">hangs, never answers</option><option value="invent">invents an amount</option></select></label>
+        <label class="switch"><input type="checkbox" role="switch" name="pause" checked> Pause after 3 failures</label>
+        <label class="switch"><input type="checkbox" role="switch" name="limit" checked> Limit per reader</label>
+        <label class="switch"><input type="checkbox" role="switch" name="cache" checked> Keep good answers</label>
+        <div class="actions"><button class="chip" type="button" data-send="one">Ask one question</button><button class="chip" type="button" data-send="crowd">20 readers</button><button class="chip" type="button" data-send="same">20 with the same question</button><button class="chip" type="button" data-send="greedy">One reader, 50 questions</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The service is starting.</p>
+        <p class="measured measure__title"></p>
+        <div class="squares squares--small squares--room" aria-hidden="true"></div>
+        <p class="queue__key"><span class="squares__won"><b data-n="answered"></b> checked answer</span> <span class="queue__on"><b data-n="fallback"></b> best passage instead</span> <span class="squares__shut"><b data-n="not_found"></b> “not found”</span> <span class="squares__gone"><b data-n="refused"></b> asked to come back</span> <span class="squares__wait"><b data-n="waiting"></b> waiting</span></p>
+        <ol class="gates"></ol>
+        <p class="why"></p>
+        <figcaption>A simulation, three times faster than real: the rules are those of the service, the model is pretended, and its times come from my measurement. No question is answered here. In the test the best passage was the right one in 52 of 58 cases.</figcaption>
+      </figure>

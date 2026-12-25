@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -94,5 +94,19 @@ if (files.brief) {
 if (files.agent) {
   const { planner } = await import(here('defence-research-agentic/logic.js')), { plan, read: figures } = planner(read(here('defence-research-agentic/data.json'))), want = read(files.agent);
   report('agent', want.length * 2, want.flatMap(([q, steps, r]) => [same(plan(q), steps) ? 0 : { q, steps, got: plan(q) }, same(figures(q), r) ? 0 : { q, r, got: figures(q) }]).filter(Boolean));
+}
+if (files.api) { // the guards against Python, and the whole simulation against what the real service did in the same situations
+  const { Breaker, RateLimit, SCENES, Service } = await import(here('production-api/logic.js')), data = read(here('production-api/data.json')), want = read(files.api), wrong = []; let n = 0;
+  for (const [args, log] of want.limits) { const g = new RateLimit(...args); for (const [now, client, out] of log) { n++; const got = g.wait(client, now); if (Math.abs(got - out) > 1e-9) wrong.push({ args, now, client, out, got }); } }
+  for (const [args, log] of want.breakers) { const g = new Breaker(...args); for (const [now, act, out, open] of log) { n++; const got = g[act](now) ?? null; if (got !== out || g.isOpen(now) !== open) wrong.push({ args, now, act, out, open, got }); } }
+  report('api guards', n, wrong);
+  const off = []; n = 0;
+  for (const [name, m] of Object.entries(data.measured)) {
+    const s = new Service(data); SCENES[name](s, data.questions); s.run(Infinity);
+    const seen = name.startsWith('rate') ? s.readers.slice(1) : s.readers, count = (state) => seen.filter((r) => r.state === state).length, got = { asked: seen.length, answered: count('answered'), fallback: count('fallback'), not_found: count('not_found'), refused_429: count('refused'), http_errors: count('waiting'), model_calls: s.calls };
+    for (const [k, v] of Object.entries(got)) if (m[k] != null || (v && k !== 'model_calls')) { n++; if ((m[k] ?? 0) !== v) off.push({ name, k, measured: m[k], got: v }); }
+    if (m.seconds_for_all) { n++; if (Math.abs(s.now - m.seconds_for_all) > 0.15 * m.seconds_for_all) off.push({ name, measured: m.seconds_for_all, got: s.now }); }
+  }
+  report('api simulation against the measured service', n, off);
 }
 process.exit(bad ? 1 : 0);
