@@ -1,0 +1,32 @@
+      <div class="try__head">
+        <h2>One patient, two hospitals</h2>
+        <p>Sepsis is the body’s own runaway answer to an infection, and it can kill. Make up a patient in intensive care. The model comes from hospital A; see what it says there and in hospital B.</p>
+        <p class="try__warn">Not medical advice.</p>
+        <div class="try__days" role="group" aria-label="Invented patients"></div>
+      </div>
+      <form aria-label="An invented patient">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Temperature <output></output><input type="range" name="Temp" min="35" max="41" step="0.1"></label>
+        <label>Heart rate <output></output><input type="range" name="HR" min="40" max="180" step="1"></label>
+        <label>Breaths per minute <output></output><input type="range" name="Resp" min="8" max="45" step="1"></label>
+        <label>Upper blood pressure <output></output><input type="range" name="SBP" min="60" max="200" step="1"></label>
+        <label>Age <output></output><input type="range" name="Age" min="19" max="89" step="1"></label>
+        <p class="measure__title">Blood tests, far left: nobody asked for one</p>
+        <label>Lactate <output></output><input type="range" name="Lactate" min="0.4" max="12" step="0.1"></label>
+        <label>White blood cells <output></output><input type="range" name="WBC" min="0.5" max="40" step="0.5"></label>
+        <label>Urea nitrogen <output></output><input type="range" name="BUN" min="4" max="120" step="1"></label>
+        <div class="ticks"><label><input type="checkbox" name="FiO2"> Gets extra oxygen (60%)</label></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <p class="measure__title">Risk that sepsis begins within six hours or has begun</p>
+        <ul class="bars both">
+          <li><span>Hospital A, where it was trained</span><span class="value"></span><span class="bar"></span></li>
+          <li><span>Hospital B, where it is a guest</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="signs"></p>
+        <p class="measure__title">What moves the risk most in hospital A</p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn try__far" role="status"></p>
+        <figcaption>Each line: the change if only this value were as on the quiet night. This small model has sixteen inputs and also learned habits of the staff: asking for a lactate test raises the risk, even when the result is normal. Oxygen in the blood, sex and four more tests stay fixed, and the mean blood pressure follows the upper one. The patient is invented. Not medical advice.</figcaption>
+      </figure>

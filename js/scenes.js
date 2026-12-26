@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { credit, fraud, law, power } from './shared.js';
+import { credit, fraud, law, power, sepsis } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -188,6 +188,34 @@ export const scenes = {
       hubs.forEach((h, i) => { h.rotation.z = -turn * (1 + i * 0.25) - 0.35 - i; });
       size(sun, 0.45 + now.solar * 0.055); sun.position.y = 1.9 + now.solar * 0.1 + 0.05 * Math.sin(t * 1.3);
       bars.forEach((b, i) => { const p = (now.prices[i] = lerp(now.prices[i], power.prices[i], k)), h = Math.max(0.1, Math.min(2.3, Math.abs(p) / 95)); b.scale.y = h; b.position.y = p < 0 ? 0.42 - h * 0.12 : 0.4 + h / 2; b.position.z = p < 0 ? 0.8 + h * 0.62 : 0.8; b.rotation.x = p < 0 ? Math.PI / 2.2 : 0; b.material.color.copy(p < 0 ? minus : plus); });
+    };
+  } },
+
+  // Live models, sepsis: the same heartbeat runs into two hospitals; the lamp on the roof turns red where the alarm rings
+  sepsis: { still: 2.2, yaw: -0.16, look: [0, 1.55, 0], build(g) {
+    put(g, box(7.8, 0.3, 3, C.white, 0.14), 0, 0.15, 0);
+    const house = (x, letter, color) => {
+      put(g, box(2.3, 1.9, 1.3, C.white, 0.14), x, 1.25, -0.55); put(g, box(2.5, 0.2, 1.5, C.ink, 0.09), x, 2.28, -0.55);
+      put(g, plate(letter, 0.84, 0.78, color, { size: 0.52, d: 0.08, r: 0.16 }), x - 0.56, 1.62, 0.16);
+      put(g, box(0.62, 0.2, 0.08, C.coral, 0.04), x + 0.52, 1.62, 0.16); put(g, box(0.2, 0.62, 0.08, C.coral, 0.04), x + 0.52, 1.62, 0.17);
+      put(g, cyl(0.24, 0.14, C.ink), x, 2.44, -0.55);
+      const skin = new T.MeshStandardMaterial({ color: letter === 'A' ? C.coral : C.mint, roughness: 0.35 }), lamp = put(g, ball(0.27, skin), x, 2.66, -0.55), waves = range(2).map(() => put(g, ring(0.5, 0.045, C.coral), x, 2.7, -0.5));
+      return { x, skin, lamp, waves };
+    };
+    const houses = [house(-1.95, 'A', C.butter), house(1.95, 'B', C.lilac)];
+    put(g, box(7.2, 0.1, 0.8, C.ink, 0.05), 0, 0.33, 0.95);
+    const dots = range(97).map((i) => put(g, ball(0.06, C.mint), -3.4 + i * (6.8 / 96), 0.6, 0.95));
+    const beat = (u) => (u < 0.3 || u > 0.62 ? 0 : u < 0.36 ? -0.25 * arc((u - 0.3) / 0.06) : u < 0.48 ? arc((u - 0.36) / 0.12) : u < 0.56 ? -0.35 * arc((u - 0.48) / 0.08) : 0.12 * arc((u - 0.56) / 0.06));
+    const red = new T.Color(C.coral), green = new T.Color(C.mint), now = { home: sepsis.home, away: sepsis.away }; let last = 0, run = 0;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 5); last = t;
+      now.home = lerp(now.home, sepsis.home, k); now.away = lerp(now.away, sepsis.away, k); run += dt * (0.32 + 0.5 * now.home);
+      dots.forEach((d, i) => { const w = lerp(now.home, now.away, i / 96); d.position.y = 0.62 + (0.35 + 0.45 * w) * beat((((i / 96) * 2.4 - (run || t * 0.6)) % 1 + 1) % 1); });
+      houses.forEach(({ skin, lamp, waves }, j) => {
+        const rings = j ? sepsis.awayRings : sepsis.homeRings; skin.color.lerp(rings ? red : green, k);
+        lamp.position.x = houses[j].x + (rings ? 0.035 * Math.sin(t * 26) : 0);
+        waves.forEach((w, i) => { const u = (t * 0.7 + i / 2) % 1; w.scale.setScalar(rings ? 0.7 + u * 1.1 : 0.0001); w.visible = rings && u < 0.92; });
+      });
     };
   } },
 
