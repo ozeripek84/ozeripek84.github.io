@@ -43,6 +43,7 @@
   },
   {
     "repo": "Sepsis-Early-Warning-ML",
+    "notebook": true,
     "scene": "sepsis",
     "scene_text": "One heartbeat runs into two hospitals, A and B; the lamp on the roof turns red and rings where the alarm goes off",
     "problem": "Warns of sepsis in intensive care, and measures what a model loses when it moves to another hospital.",
