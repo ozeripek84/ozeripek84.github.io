@@ -247,6 +247,7 @@
   },
   {
     "repo": "Calibrated-Clinical-Evidence-RAG",
+    "notebook": true,
     "scene": "clinical",
     "scene_text": "One question is asked six times: six equal answers count as an answer, mixed ones as not sure",
     "problem": "Answers questions about US prevention guidelines with source and grade, and stays silent when it is not sure.",
