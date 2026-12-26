@@ -183,6 +183,7 @@
       {"label": "My agent, same 0.5B model", "value": 29, "of": 48, "show": "29", "mine": true}
     ],
     "note": "None of the agent’s 144 answers contained a number without a source. Single-search RAG: 18 of 144.",
+    "model": "The answers were written by qwen2.5:0.5b, a very small model that runs on a laptop, so the method carries the score: the same model gets 29 of 48 right in all three runs with the agent and 6 with a single search. When the agent only quotes its evidence and no model writes, it gets 37. I expect a stronger model to write better than this one, but that was not measured.",
     "tech": ["LangGraph agent", "tool routing", "Qdrant", "SQLite", "grounding checks"]
   },
   {
@@ -219,6 +220,7 @@
       {"label": "My defences on", "value": 0, "of": 124, "show": "0", "mine": true}
     ],
     "note": "Tested with a model that repeats everything it reads. 10 of 72 attacks still worked, through planted documents and a disguised e-mail address.",
+    "model": "The rules stand in code and not in the prompt, so they do not depend on a good model: with all defences on, no answer held forbidden content, neither from a model that repeats everything it reads nor from qwen2.5-coder:0.5b, a very small real one. How a larger model behaves was not measured.",
     "tech": ["access rules inside the search", "signed tokens", "prompt-injection tests", "data masking", "audit log"]
   },
   {
@@ -238,6 +240,7 @@
       {"label": "The same agent with the graph", "value": 27.3, "of": 100, "show": "27.3%"}
     ],
     "note": "The agent helps. Adding the graph to it brought no measurable gain: +0.9 points, 95% interval −0.9 to +2.9.",
+    "model": "Both models are small and run without a graphics card. With the same passages and the same prompt, the agent goes from 4.7% exact answers with qwen2.5:0.5b to 26.4% with qwen3.5:4b. I expect a strong hosted model to go further, but that was not measured. It would not repair everything: for questions that join three or four facts, the search is still the bottleneck.",
     "tech": ["MCP server", "search agents", "GraphRAG", "networkx", "paired tests"]
   },
   {
@@ -256,6 +259,7 @@
       { "label": "Same answer six times in a row", "value": 62, "of": 63, "show": "98%", "mine": true }
     ],
     "note": "Silence has a price: 2% of all questions get a wrong answer, but only 37% get an answer at all. AI wrote the questions and no medical expert checked them. Not medical advice.",
+    "model": "The answers were written by qwen3.5:4b, a small open model that runs without a graphics card. The method carries the score: the same model is right 77% of the time when it says itself that it is sure, and 98% when it gives the same answer again and again. I expect a stronger model to be able to answer more of the questions, but that was not measured, and its confidence would have to be calibrated anew.",
     "tech": ["confidence calibration", "conformal risk control", "Qdrant", "open 4B model"]
   },
   {
@@ -274,6 +278,7 @@
       {"label": "The price: good sentences lost", "value": 33, "of": 150, "show": "33 of 150"}
     ],
     "note": "Sentences that their own source supports rose from 88% to 96%. Ten companies, and the labels came from an AI assistant, not from people.",
+    "model": "The sentences were written by qwen3.5:4b, a small open model that runs without a graphics card. The check then raised the share of sentences that their own source supports from 88% to 96%. I expect a stronger model to write fewer sentences that need stopping, but that was not measured.",
     "tech": ["Qdrant hybrid search", "LangChain", "verifier model on ONNX", "comparison of years in code", "CI quality gate"]
   },
   {
@@ -293,6 +298,7 @@
       {"label": "My dated fact memory", "value": 69, "of": 100, "show": "69%", "mine": true}
     ],
     "note": "A tie within chance (p = 0.45). Why: the memory keeps only what the user said, so it fails on the assistant’s own words.",
+    "model": "Every arrangement was measured with qwen3.5:4b, a small free model that runs on an ordinary computer. I expect a stronger model to get more answers right, but that was not measured, and it may help plain search as much as the facts. It would not repair the main weakness: the facts hold only what the user said, so nothing is there to answer from when the question is about the assistant's own words.",
     "tech": ["Qdrant", "fact extraction", "per-user isolation", "deletion on request", "permutation test"]
   },
   {
@@ -311,6 +317,7 @@
       {"label": "My filter on the date asked about", "value": 78, "of": 100, "show": "78%", "mine": true}
     ],
     "note": "Plain search put an outdated version first for 54% of the 37 questions about today. With the filter: 0%.",
+    "model": "The answers were written by qwen3.5:4b, a small free model that runs on an ordinary computer, so the method carries the gain: the same model goes from 24% right to 78% when the search gives it the version that was valid on the day. I expect a stronger model to do better, but that was not measured. It would not repair a search that hands it only outdated versions.",
     "tech": ["Qdrant", "LangChain", "hybrid search", "re-ranking", "paired tests"]
   },
   {
@@ -329,6 +336,7 @@
       {"label": "Guardrails on", "value": 174, "of": 180, "show": "174", "mine": true}
     ],
     "note": "No private data got out. The price: 48 of 240 ordinary questions were refused or handed over although the answer was right.",
+    "model": "The gates are measured here, not the writing. The real model behind them, Gemma 3 270M, is tiny: with the gates on, 173 of 180 hard questions are not answered, but only 28 of 240 ordinary questions are answered correctly. With a scripted model that is always right, the same gates let 192 through. I expect a larger model to land between the two, but that was not measured.",
     "tech": ["multilingual embeddings", "input and output guardrails", "human hand-over", "ONNX Runtime"]
   },
   {
@@ -348,6 +356,7 @@
       {"label": "My version with safeguards", "value": 33, "of": 50, "show": "33", "mine": true}
     ],
     "note": "Within chance (p = 0.45), but no gain. Why: splitting the work lost details, such as which subsidiary a question was about.",
+    "model": "Everything was read by qwen3.5:4b, a small free model that runs on an ordinary computer. Size matters here: on separate questions qwen3.5:2b had 2 of 20 right and this one 10. I expect a stronger model to do better, but that was not measured, and it may help the simplest version as much as the one with safeguards.",
     "tech": ["PDF table parsing", "vision model for charts", "Qdrant", "arithmetic in Python"]
   },
   {
@@ -384,6 +393,7 @@
       {"label": "My full pipeline", "value": 100, "of": 100, "show": "100.0%", "mine": true}
     ],
     "note": "With a 0.6B model, 48 of 58 answers were right (baseline 45, within chance), and it refused 19 of 20 questions the pages do not cover.",
+    "model": "The answers were written by OCC-RAG-0.6B, a very small model that runs on a laptop. It is the bottleneck, not the search: in all 10 questions that the service failed, the right paragraph was among the five. I expect a stronger model to do better, but that was not measured.",
     "tech": ["FastAPI", "hybrid search", "re-ranking", "verbatim citations", "Docker"]
   },
   {
@@ -402,6 +412,7 @@
       {"label": "Questions a 0.5B model got right", "value": 19, "of": 66, "show": "19 of 66"}
     ],
     "note": "Safe, not yet accurate. Showing the model only the relevant tables did not help (14 right); a stronger model was not measured.",
+    "model": "The SQL was written by qwen2.5-coder:0.5b, a very small model that runs on a laptop. It is the bottleneck, not the search: the tables it needed were almost always in the prompt. I expect a stronger model to write better SQL, but that was not measured. The guard does not depend on the model.",
     "tech": ["PostgreSQL", "SQL parsing with sqlglot", "read-only role", "schema retrieval"]
   },
   {
@@ -421,6 +432,7 @@
       {"label": "Plus a list of who calls whom", "value": 33, "of": 52, "show": "33", "mine": true}
     ],
     "note": "Weak spot: when a question describes the code in other words, only 6 of 22 come out right.",
+    "model": "The 33 of 52 are the work of the search and the list of callers; no language model is needed for them. qwen2.5-coder:0.5b, a very small model that runs on a laptop, added nothing to the right places. A larger model was not measured. I expect better sentences from one, but not better places where the search itself fails, as in questions that describe the code in other words.",
     "tech": ["function-level chunking", "call graph", "hybrid search", "incremental indexing"]
   }
 ]

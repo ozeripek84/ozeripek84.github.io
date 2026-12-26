@@ -72,6 +72,8 @@
         <li class="mine"><span>My full pipeline</span><span class="value">100.0%</span><span class="bar" style="--v:1.0000"></span></li>
       </ul>
       <p>With a 0.6B model, 48 of 58 answers were right (baseline 45, within chance), and it refused 19 of 20 questions the pages do not cover.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The answers were written by OCC-RAG-0.6B, a very small model that runs on a laptop. It is the bottleneck, not the search: in all 10 questions that the service failed, the right paragraph was among the five. I expect a stronger model to do better, but that was not measured.</p>
       <p class="tech">Built with FastAPI, hybrid search, re-ranking, verbatim citations, Docker.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Visa-Rules-Citation-RAG">Read the code and the full results</a></div>
     </div>

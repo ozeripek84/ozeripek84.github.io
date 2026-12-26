@@ -72,6 +72,8 @@
         <li><span>Questions a 0.5B model got right</span><span class="value">19 of 66</span><span class="bar" style="--v:0.2879"></span></li>
       </ul>
       <p>Safe, not yet accurate. Showing the model only the relevant tables did not help (14 right); a stronger model was not measured.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The SQL was written by qwen2.5-coder:0.5b, a very small model that runs on a laptop. It is the bottleneck, not the search: the tables it needed were almost always in the prompt. I expect a stronger model to write better SQL, but that was not measured. The guard does not depend on the model.</p>
       <p class="tech">Built with PostgreSQL, SQL parsing with sqlglot, read-only role, schema retrieval.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Text2SQL-Analyst-RAG">Read the code and the full results</a></div>
     </div>

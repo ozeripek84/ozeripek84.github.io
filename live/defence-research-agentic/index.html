@@ -76,6 +76,8 @@
         <li class="mine"><span>My agent, same 0.5B model</span><span class="value">29</span><span class="bar" style="--v:0.6042"></span></li>
       </ul>
       <p>None of the agent’s 144 answers contained a number without a source. Single-search RAG: 18 of 144.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The answers were written by qwen2.5:0.5b, a very small model that runs on a laptop, so the method carries the score: the same model gets 29 of 48 right in all three runs with the agent and 6 with a single search. When the agent only quotes its evidence and no model writes, it gets 37. I expect a stronger model to write better than this one, but that was not measured.</p>
       <p class="tech">Built with LangGraph agent, tool routing, Qdrant, SQLite, grounding checks.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Defence-Research-Agentic-RAG">Read the code and the full results</a></div>
     </div>

@@ -75,6 +75,8 @@
         <li><span>The same agent with the graph</span><span class="value">27.3%</span><span class="bar" style="--v:0.2730"></span></li>
       </ul>
       <p>The agent helps. Adding the graph to it brought no measurable gain: +0.9 points, 95% interval −0.9 to +2.9.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>Both models are small and run without a graphics card. With the same passages and the same prompt, the agent goes from 4.7% exact answers with qwen2.5:0.5b to 26.4% with qwen3.5:4b. I expect a strong hosted model to go further, but that was not measured. It would not repair everything: for questions that join three or four facts, the search is still the bottleneck.</p>
       <p class="tech">Built with MCP server, search agents, GraphRAG, networkx, paired tests.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Graph-vs-Agentic-RAG">Read the code and the full results</a></div>
     </div>

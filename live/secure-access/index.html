@@ -73,6 +73,8 @@
         <li class="mine"><span>My defences on</span><span class="value">0</span><span class="bar" style="--v:0.0000"></span></li>
       </ul>
       <p>Tested with a model that repeats everything it reads. 10 of 72 attacks still worked, through planted documents and a disguised e-mail address.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The rules stand in code and not in the prompt, so they do not depend on a good model: with all defences on, no answer held forbidden content, neither from a model that repeats everything it reads nor from qwen2.5-coder:0.5b, a very small real one. How a larger model behaves was not measured.</p>
       <p class="tech">Built with access rules inside the search, signed tokens, prompt-injection tests, data masking, audit log.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Secure-Access-RAG">Read the code and the full results</a></div>
     </div>

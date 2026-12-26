@@ -74,6 +74,8 @@
         <li class="mine"><span>My version with safeguards</span><span class="value">33</span><span class="bar" style="--v:0.6600"></span></li>
       </ul>
       <p>Within chance (p = 0.45), but no gain. Why: splitting the work lost details, such as which subsidiary a question was about.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>Everything was read by qwen3.5:4b, a small free model that runs on an ordinary computer. Size matters here: on separate questions qwen3.5:2b had 2 of 20 right and this one 10. I expect a stronger model to do better, but that was not measured, and it may help the simplest version as much as the one with safeguards.</p>
       <p class="tech">Built with PDF table parsing, vision model for charts, Qdrant, arithmetic in Python.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Financial-Reports-Multimodal-RAG">Read the code and the full results</a></div>
     </div>

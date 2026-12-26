@@ -72,6 +72,8 @@
         <li class="mine"><span>My filter on the date asked about</span><span class="value">78%</span><span class="bar" style="--v:0.7800"></span></li>
       </ul>
       <p>Plain search put an outdated version first for 54% of the 37 questions about today. With the filter: 0%.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The answers were written by qwen3.5:4b, a small free model that runs on an ordinary computer, so the method carries the gain: the same model goes from 24% right to 78% when the search gives it the version that was valid on the day. I expect a stronger model to do better, but that was not measured. It would not repair a search that hands it only outdated versions.</p>
       <p class="tech">Built with Qdrant, LangChain, hybrid search, re-ranking, paired tests.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Knowledge-Freshness-RAG">Read the code and the full results</a></div>
     </div>

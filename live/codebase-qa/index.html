@@ -76,6 +76,8 @@
         <li class="mine"><span>Plus a list of who calls whom</span><span class="value">33</span><span class="bar" style="--v:0.6346"></span></li>
       </ul>
       <p>Weak spot: when a question describes the code in other words, only 6 of 22 come out right.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The 33 of 52 are the work of the search and the list of callers; no language model is needed for them. qwen2.5-coder:0.5b, a very small model that runs on a laptop, added nothing to the right places. A larger model was not measured. I expect better sentences from one, but not better places where the search itself fails, as in questions that describe the code in other words.</p>
       <p class="tech">Built with function-level chunking, call graph, hybrid search, incremental indexing.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Codebase-QA-RAG">Read the code and the full results</a></div>
     </div>

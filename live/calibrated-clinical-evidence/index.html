@@ -75,6 +75,8 @@
         <li class="mine"><span>Same answer six times in a row</span><span class="value">98%</span><span class="bar" style="--v:0.9841"></span></li>
       </ul>
       <p>Silence has a price: 2% of all questions get a wrong answer, but only 37% get an answer at all. AI wrote the questions and no medical expert checked them. Not medical advice.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The answers were written by qwen3.5:4b, a small open model that runs without a graphics card. The method carries the score: the same model is right 77% of the time when it says itself that it is sure, and 98% when it gives the same answer again and again. I expect a stronger model to be able to answer more of the questions, but that was not measured, and its confidence would have to be calibrated anew.</p>
       <p class="tech">Built with confidence calibration, conformal risk control, Qdrant, open 4B model.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG">Read the code and the full results</a></div>
     </div>

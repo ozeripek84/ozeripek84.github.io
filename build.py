@@ -98,6 +98,7 @@ def measured(p):
         "      </ul>",
         f'      <p>{escape(p["note"])}</p>',
         f'      <p class="measure__title">Why the score stops here</p>\n      <p>{escape(p["why"])}</p>' if "why" in p else "",
+        f'      <p class="measure__title">The model is small, on purpose</p>\n      <p>{escape(p["model"])}</p>' if "model" in p else "",
     ]))
 
 

@@ -77,6 +77,8 @@
         <li class="mine"><span>Guardrails on</span><span class="value">174</span><span class="bar" style="--v:0.9667"></span></li>
       </ul>
       <p>No private data got out. The price: 48 of 240 ordinary questions were refused or handed over although the answer was right.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>The gates are measured here, not the writing. The real model behind them, Gemma 3 270M, is tiny: with the gates on, 173 of 180 hard questions are not answered, but only 28 of 240 ordinary questions are answered correctly. With a scripted model that is always right, the same gates let 192 through. I expect a larger model to land between the two, but that was not measured.</p>
       <p class="tech">Built with multilingual embeddings, input and output guardrails, human hand-over, ONNX Runtime.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Multilingual-Support-RAG">Read the code and the full results</a></div>
     </div>
