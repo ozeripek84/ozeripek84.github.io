@@ -129,6 +129,7 @@
     "tech": ["LightGBM", "action values", "record linkage", "shrinkage and ranges", "FastAPI"]
   },  {
     "repo": "Wind-Turbine-Early-Fault-ML",
+    "notebook": true,
     "scene": "turbine",
     "scene_text": "A look into the machine house of a wind turbine: the last bearing on the turning shaft goes from green to red, and a lamp on the roof rings",
     "problem": "Tries to announce a wind turbine fault days ahead from the turbine’s own sensors, and counts what the false alarms cost.",
