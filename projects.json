@@ -189,6 +189,7 @@
   },
   {
     "repo": "Evaluation-Dashboard-RAG",
+    "notebook": true,
     "scene": "evaluation",
     "scene_text": "Cards pass a barrier on a belt; the one with a cross is stopped and sent back",
     "problem": "Tells a team whether a change made its RAG system worse, and fails the build if it did.",
