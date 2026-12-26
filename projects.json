@@ -100,6 +100,26 @@
     "tech": ["LightGBM", "LEAR", "quantile forecasts", "Chronos-3", "conformal ranges", "time-respecting tests"]
   },
   {
+    "repo": "Football-Scouting-Score-ML",
+    "scene": "football",
+    "scene_text": "A row of table football players on a strip of grass; a ball lies at one of them, and two corner flags mark how far off that place may be",
+    "problem": "Scores footballers from one season and checks two years later whether the score still says anything, also for those who changed clubs.",
+    "group": "ml",
+    "field": "Football",
+    "headline": {"show": "0.38 against 0.07", "text": "is how well the score of 2015/16 agrees with the ranking two years later, against the player’s age and minutes alone; 1 would be the same order"},
+    "runs": "the small model, twelve numbers of a box score for each of five positions; it gives the same answers as the Python version",
+    "fields": [],
+    "measure": "Agreement with 2017/18 inside the position (rank correlation), 747 players; 0 is no agreement",
+    "bars": [
+      {"label": "Age and minutes", "value": 0.07, "of": 0.5, "show": "0.07"},
+      {"label": "Expected goals and assists", "value": 0.31, "of": 0.5, "show": "0.31"},
+      {"label": "Value of every action, LightGBM", "value": 0.38, "of": 0.5, "show": "0.38", "mine": true},
+      {"label": "Twelve numbers, linear", "value": 0.42, "of": 0.5, "show": "0.42"}
+    ],
+    "note": "Tested once. The 0.38 lies between 0.31 and 0.44, the lead over age and minutes between 0.21 and 0.40. The score is not shown to beat expected goals and assists (+0.07, between −0.01 and 0.14), and the heavy model was not needed: twelve numbers of a box score did as well. It fades where scouts need it: 0.46 for players who stayed, 0.28 for those who changed clubs, and under 23 nothing could be shown (0.10, between −0.07 and 0.27). Those who disappear are not a random group: 37% are no longer in the five leagues, and weighted for that the 0.38 falls to 0.31. Data: StatsBomb and Wyscout. Not affiliated with any club, league or data provider.",
+    "tech": ["LightGBM", "action values", "record linkage", "shrinkage and ranges", "FastAPI"]
+  },
+  {
     "repo": "Production-API-RAG",
     "scene": "production",
     "scene_text": "A robot on a conveyor belt turns questions into answers, falls asleep, and the belt goes on delivering source pages",

@@ -1,0 +1,33 @@
+      <div class="try__head">
+        <h2>How sure can a scout be?</h2>
+        <p>Make up a footballer and one season of numbers. The model places him among the players of his position, and says how far off that may be. Then let him play less and watch the range.</p>
+        <div class="try__days" role="group" aria-label="Invented players"></div>
+      </div>
+      <form aria-label="An invented player">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Minutes seen, his form stays the same <output></output><input type="range" name="minutes" min="300" max="3600" step="30"></label>
+        <label>Age <output></output><input type="range" name="age" min="18" max="41" step="1"></label>
+        <label class="try__ask">Position <select name="place"></select></label>
+        <fieldset class="try__numbers"><legend>His season in numbers</legend></fieldset>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <p class="measure__title spread__title"></p>
+        <div class="spread" role="img"><span class="spread__range"></span><span class="spread__at"></span></div>
+        <p class="axis"><span>Last</span><span>Middle</span><span>First</span></p>
+        <p class="worth"></p>
+        <p class="try__warn try__far" role="status"></p>
+        <p class="measure__title">Chance to be in the top quarter of his position in two years</p>
+        <ul class="bars both">
+          <li><span>From age and minutes alone</span><span class="value"></span><span class="bar"></span></li>
+          <li><span>With his numbers</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="measure__title">How much of a number is the player; the rest is chance</p>
+        <ul class="bars trust"></ul>
+        <p class="try__warn">Not advice, and not made for decisions about real people.</p>
+        <div class="source">
+          <a href="https://statsbomb.com" rel="noopener" aria-label="StatsBomb, their website"><img src="statsbomb.png" alt="StatsBomb" width="720" height="115"></a>
+          <p>Data of 2015/16: <a href="https://github.com/statsbomb/open-data" rel="noopener">StatsBomb open data</a>. The model was learned from StatsBomb’s data and is not for commercial use. Data of 2017/18: Pappalardo et al., <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noopener">Scientific Data 6:236 (2019)</a>, events by Wyscout, CC BY 4.0, converted, valued and added up. Not affiliated with any club, league or data provider.</p>
+        </div>
+        <figcaption>The range should hold his true place eight times in ten. This is the small model: twelve numbers of a box score, five positions, no goalkeepers. The value is in goals that his actions add in 90 minutes. For centre-forwards the range covers nearly the whole scale, because these numbers say little about what a forward adds. The chance counts those who leave the five leagues as a no. All players here are invented; the page holds no real one.</figcaption>
+      </figure>

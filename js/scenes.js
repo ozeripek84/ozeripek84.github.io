@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { credit, fraud, insure, law, power, sepsis } from './shared.js';
+import { credit, fraud, insure, scout, law, power, sepsis } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -216,6 +216,27 @@ export const scenes = {
         lamp.position.x = houses[j].x + (rings ? 0.035 * Math.sin(t * 26) : 0);
         waves.forEach((w, i) => { const u = (t * 0.7 + i / 2) % 1; w.scale.setScalar(rings ? 0.7 + u * 1.1 : 0.0001); w.visible = rings && u < 0.92; });
       });
+    };
+  } },
+
+  // Live models, football: the ball lies where the player stands in the row; two corner flags hold the range, and the fewer minutes were seen the further apart they are
+  football: { still: 2.2, yaw: -0.16, look: [0, 1.25, 0], build(g) {
+    const N = 9, X = (u) => -3.2 + 6.4 * u;
+    put(g, box(7.8, 0.3, 3.1, C.white, 0.14), 0, 0.15, 0); put(g, box(7.5, 0.08, 2.8, C.mint, 0.04), 0, 0.31, 0);
+    for (const x of [-3.2, 0, 3.2]) put(g, box(0.07, 0.03, 2.5, C.white, 0.01), x, 0.35, 0);
+    const middle = put(g, ring(0.85, 0.035, C.white), 0, 0.35, 0); middle.rotation.x = Math.PI / 2; middle.scale.z = 0.4;
+    const men = range(N).map((i) => { const skin = new T.MeshStandardMaterial({ roughness: 0.42, color: C.white }), m = put(g, group(), X((i + 0.5) / N), 0.35, -0.75); put(m, cyl(0.24, 0.1, C.ink), 0, 0.05, 0); put(m, cyl(0.24, 0.95, skin, 0.17), 0, 0.57, 0); put(m, ball(0.22, C.butter), 0, 1.2, 0); return { m, skin, u: (i + 0.5) / N }; });
+    const flags = [-1, 1].map((side) => { const p = put(g, group(), 0, 0.35, 0.55); put(p, cyl(0.05, 2, C.ink), 0, 1, 0); const cloth = slab(0.7, 0.44, C.coral, { d: 0.05, r: 0.06 }); put(p, cloth, side * 0.38, 1.76, 0); return { p, cloth, side }; });
+    const foot = put(g, group(), 0, 0.75, 0.75); put(foot, ball(0.42, C.white));
+    const a = (1 + Math.sqrt(5)) / 2, out = new T.Vector3(0, 0, 1);
+    for (const s1 of [-1, 1]) for (const s2 of [-a, a]) for (const v of [[0, s1, s2], [s1, s2, 0], [s2, 0, s1]]) { const n = new T.Vector3(...v).normalize(), patch = mesh(new T.CircleGeometry(0.15, 5), C.ink); patch.castShadow = false; patch.quaternion.setFromUnitVectors(out, n); patch.position.copy(n.multiplyScalar(0.424)); foot.add(patch); }
+    const now = { at: scout.at, low: scout.low, high: scout.high }, white = new T.Color(C.white), blue = new T.Color(C.cobalt); let last = 0;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 4), few = !scout.set && (t % 9) > 5; last = t;
+      const to = few ? { at: 0.72, low: 0.2, high: 0.96 } : scout, x0 = X(now.at); for (const q of ['at', 'low', 'high']) now[q] = lerp(now[q], to[q], k);
+      const x = X(now.at), far = Math.abs(to.at - now.at); foot.position.set(x, 0.79 + Math.min(0.7, far * 2.5) + 0.05 * Math.abs(Math.sin(t * 2.6)), 0.75); foot.rotation.z -= (x - x0) / 0.42; foot.rotation.y = 0.3 * Math.sin(t * 0.7);
+      flags.forEach(({ p, cloth, side }) => { p.position.x = side < 0 ? Math.min(X(now.low), x - 0.5) : Math.max(X(now.high), x + 0.5); cloth.rotation.y = 0.22 * Math.sin(t * 3 + side); p.rotation.z = 0.03 * Math.sin(t * 2 + side); });
+      men.forEach(({ m, skin, u }, i) => { const inside = clamp(1 - Math.max(now.low - u, u - now.high, 0) * 8); skin.color.lerpColors(white, blue, inside); m.position.y = 0.35 + 0.16 * inside * Math.abs(Math.sin(t * 2.6 + i * 0.7)); });
     };
   } },
 
