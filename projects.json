@@ -364,6 +364,7 @@
   },
   {
     "repo": "Hybrid-Retrieval-Lab-RAG",
+    "notebook": true,
     "scene": "hybrid",
     "scene_text": "Two ranked stacks of results slide together into one",
     "problem": "Measures what each step of a search pipeline gains and costs, on three public benchmarks.",
