@@ -66,10 +66,18 @@
     "problem": "Forecasts tomorrow’s German and Belgian electricity price for every hour, with the range it should fall into.",
     "group": "ml",
     "field": "Energy",
-    "wip": "Still being measured. The test year stays closed until every choice is made.",
+    "headline": {"show": "15% less error", "text": "for a ready-made model that was never trained on this market than for the trees I trained on it every day; I had expected the opposite"},
     "runs": "the whole model, a small gradient boosting model trained in Python; it gives the same prices as the Python version on 200 sample days, made up at random",
     "fields": [],
-    "tech": ["LightGBM", "quantile forecasts", "Chronos-3 mini and small", "conformal ranges", "time-respecting tests"]
+    "measure": "Average error of the German price over 395 days, in euros per MWh; shorter is better",
+    "bars": [
+      {"label": "Same hour last week", "value": 42.80, "of": 42.80, "show": "42.80"},
+      {"label": "LEAR, the usual yardstick", "value": 17.81, "of": 42.80, "show": "17.81"},
+      {"label": "LightGBM, trained again every day", "value": 15.78, "of": 42.80, "show": "15.78"},
+      {"label": "Chronos-3, ready-made", "value": 13.41, "of": 42.80, "show": "13.41", "mine": true}
+    ],
+    "note": "Every forecast uses only what was public before the auction closes at noon. The ready-made model won in Belgium too; without tomorrow’s wind, sun and demand it falls behind. Its range that promises 80% of the hours held 78%, that of the trees 56%; a correction repairs both. In Belgium the later evening forecast of wind and sun brought no clear gain. The demo above is not the ready-made model but a small set of my own trees, and it knows prices only up to October 2025; they have more than doubled since. The forecast you can run from the repository is not it either: it is the mean of LEAR and the trees, with an error of 15.24. Not financial advice.",
+    "tech": ["LightGBM", "LEAR", "quantile forecasts", "Chronos-3", "conformal ranges", "time-respecting tests"]
   },
   {
     "repo": "Production-API-RAG",

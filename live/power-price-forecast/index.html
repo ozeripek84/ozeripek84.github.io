@@ -29,7 +29,7 @@
     <div>
       <h1>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</h1>
       <p class="lead">Forecasts tomorrow’s German and Belgian electricity price for every hour, with the range it should fall into.</p>
-      <p class="lost lost--top">In progress: the results are not final</p>
+      
       <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Power-Price-Forecast-ML">Code on GitHub</a></div>
     </div>
     <div class="scene" data-scene="power" role="img" aria-label="A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind"><img src="../../posters/power.webp" alt="" width="1200" height="640"></div>
@@ -76,9 +76,16 @@
   <div class="container">
     <h2>What I measured</h2>
     <div class="measure">
-      <p class="lead">Still being measured. The test year stays closed until every choice is made.</p>
-      <p class="tech">Built with LightGBM, quantile forecasts, Chronos-3 mini and small, conformal ranges, time-respecting tests.</p>
-      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Power-Price-Forecast-ML">Read the code so far</a></div>
+            <p class="measure__title">Average error of the German price over 395 days, in euros per MWh; shorter is better</p>
+      <ul class="bars">
+        <li><span>Same hour last week</span><span class="value">42.80</span><span class="bar" style="--v:1.0000"></span></li>
+        <li><span>LEAR, the usual yardstick</span><span class="value">17.81</span><span class="bar" style="--v:0.4161"></span></li>
+        <li><span>LightGBM, trained again every day</span><span class="value">15.78</span><span class="bar" style="--v:0.3687"></span></li>
+        <li class="mine"><span>Chronos-3, ready-made</span><span class="value">13.41</span><span class="bar" style="--v:0.3133"></span></li>
+      </ul>
+      <p>Every forecast uses only what was public before the auction closes at noon. The ready-made model won in Belgium too; without tomorrow’s wind, sun and demand it falls behind. Its range that promises 80% of the hours held 78%, that of the trees 56%; a correction repairs both. In Belgium the later evening forecast of wind and sun brought no clear gain. The demo above is not the ready-made model but a small set of my own trees, and it knows prices only up to October 2025; they have more than doubled since. The forecast you can run from the repository is not it either: it is the mean of LEAR and the trees, with an error of 15.24. Not financial advice.</p>
+      <p class="tech">Built with LightGBM, LEAR, quantile forecasts, Chronos-3, conformal ranges, time-respecting tests.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Power-Price-Forecast-ML">Read the code and the full results</a></div>
     </div>
   </div>
 </section>
