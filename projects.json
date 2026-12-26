@@ -348,6 +348,7 @@
   },
   {
     "repo": "Financial-Reports-Multimodal-RAG",
+    "notebook": true,
     "scene": "finance",
     "scene_text": "A bar chart rises from a printed page and a magnifying glass reads one bar after another",
     "problem": "Reads figures from the tables and charts of annual reports and shows the page behind every number.",
