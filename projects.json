@@ -63,6 +63,7 @@
   },
   {
     "repo": "Insurance-Pricing-Fairness-ML",
+    "notebook": true,
     "scene": "insurance",
     "scene_text": "A car between two umbrellas; beside each stands a pile of coins, the price, and the car parks under the cheaper one",
     "problem": "Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others.",
@@ -104,6 +105,7 @@
   },
   {
     "repo": "Football-Scouting-Score-ML",
+    "notebook": true,
     "scene": "football",
     "scene_text": "A row of table football players on a strip of grass; a ball lies at one of them, and two corner flags mark how far off that place may be",
     "problem": "Scores footballers from one season and checks two years later whether the score still says anything, also for those who changed clubs.",
