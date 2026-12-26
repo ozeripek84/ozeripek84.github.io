@@ -66,9 +66,17 @@
     "problem": "Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others.",
     "group": "ml",
     "field": "Insurance",
-    "wip": "The results are in and are being checked. They appear here when they have passed.",
-    "runs": "both pricing models for France, small versions of the full ones; they give the same prices as the Python version",
+    "headline": {"show": "About €15", "text": "a year for every car insured in the market is what the insurer that keeps the old table loses in a simulated French market; in Belgium no loss could be shown"},
+    "runs": "the actuary’s table and a small set of boosted trees for France (Gini 0.326; the full model has 0.339); they give the same prices as the Python version",
     "fields": [],
+    "measure": "How well the price tells cheap customers from dear ones (Gini); 0 is no order at all",
+    "bars": [
+      {"label": "France, the actuary’s table", "value": 0.315, "of": 0.5, "show": "0.315"},
+      {"label": "France, LightGBM", "value": 0.343, "of": 0.5, "show": "0.343", "mine": true},
+      {"label": "Belgium, the actuary’s table", "value": 0.288, "of": 0.5, "show": "0.288"},
+      {"label": "Belgium, LightGBM", "value": 0.284, "of": 0.5, "show": "0.284"}
+    ],
+    "note": "Tested once, on 136,733 French and 32,604 Belgian policies. In Belgium the trees are not shown to be better. The €15 lie between €7 and €24, and that the other insurer earns more is not shown. A copy of the French data that many tutorials use counts 9,658 claims that have no amount; a table trained on it expects 1.34 times the claims that came. I had expected that a split by row, which puts the same car, place and driver signature on both sides, flatters the result; it did not. There is no field for sex: insurers in the EU may not use it in prices. The other columns give it away in part, yet leaving it out moved the average price for women in the Belgian table by only 0.1%. Not insurance advice and not financial advice.",
     "tech": ["GLM", "LightGBM", "Gini and calibration", "discrimination-free prices", "FastAPI"]
   },
   {

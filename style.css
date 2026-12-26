@@ -300,6 +300,11 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .group--ml { --tint: var(--color-lab); } .group--trust { --tint: var(--tint-4); } .group--search { --tint: var(--tint-1); } .group--data { --tint: var(--tint-5); } .group--agents { --tint: var(--tint-3); }
 .cards { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--gap); }
 .cards--1 { --n: 1; } .cards--2 { --n: 2; } .cards--3, .cards--6 { --n: 3; }
+@media (min-width: 80.01rem) {
+  .cards--5, .cards--7 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .cards--5 .card { grid-column: span 4; } .cards--5 .card:nth-child(-n + 2) { grid-column: span 6; }
+  .cards--7 .card { grid-column: span 3; } .cards--7 .card:nth-child(n + 5) { grid-column: span 4; }
+}
 .card { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); padding-top: var(--space-sm); border-radius: var(--radius-card); background: var(--tint, var(--color-paper)); }
 .card .scene { margin-inline: calc(-1 * var(--space-md)); }
 .card h4 { font-size: 1.375rem; line-height: 1.15; }
@@ -357,7 +362,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 
 @media (max-width: 80rem) {
   .cards { --n: 2; } .cards--1 { --n: 1; }
-  .cards--3 .card:first-child { grid-column: 1 / -1; }
+  .cards--3 .card:first-child, .cards--5 .card:first-child, .cards--7 .card:first-child { grid-column: 1 / -1; }
   .more__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 64rem) {

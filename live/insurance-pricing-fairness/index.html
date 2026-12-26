@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://ozeripek84.github.io/live/insurance-pricing-fairness/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=fc7253f1">
+<link rel="stylesheet" href="../../style.css?v=c041159f">
 <script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     <div>
       <h1>Insurance-<wbr>Pricing-<wbr>Fairness-<wbr>ML</h1>
       <p class="lead">Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others.</p>
-      <p class="lost lost--top">In progress: the results are not final</p>
+      
       <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Insurance-Pricing-Fairness-ML">Code on GitHub</a></div>
     </div>
     <div class="scene" data-scene="insurance" role="img" aria-label="A car between two umbrellas; beside each stands a pile of coins, the price, and the car parks under the cheaper one"><img src="../../posters/insurance.webp" alt="" width="1200" height="640"></div>
@@ -69,11 +69,11 @@
         <p class="measure__title ladder__title"></p>
         <ul class="bars pushes"></ul>
         <p class="try__warn try__far" role="status"></p>
-        <figcaption>In the claims score of French insurers 50 is the best and 100 is where a new driver starts; a claim raises it. The makes of car carry only code names in the data. Learned from public French policies without names. The trees give no table; their reasons are in the repository. The driver is invented.</figcaption>
+        <figcaption>In the claims score of French insurers 50 is the best and 100 is where a new driver starts; a claim raises it. The makes of car carry only code names in the data. Learned from public French policies without names. The trees here are a small version of the full model. There is no field for sex, because insurers in the EU may not use it in prices. The trees give no table; their reasons are in the repository. The driver is invented.</figcaption>
       </figure>
     </article>
     <dl class="honest">
-      <div><dt>Runs in your browser</dt><dd>both pricing models for France, small versions of the full ones; they give the same prices as the Python version.</dd></div>
+      <div><dt>Runs in your browser</dt><dd>the actuary’s table and a small set of boosted trees for France (Gini 0.326; the full model has 0.339); they give the same prices as the Python version.</dd></div>
       
     </dl>
 </div>
@@ -81,9 +81,16 @@
   <div class="container">
     <h2>What I measured</h2>
     <div class="measure">
-      <p class="lead">The results are in and are being checked. They appear here when they have passed.</p>
+            <p class="measure__title">How well the price tells cheap customers from dear ones (Gini); 0 is no order at all</p>
+      <ul class="bars">
+        <li><span>France, the actuary’s table</span><span class="value">0.315</span><span class="bar" style="--v:0.6300"></span></li>
+        <li class="mine"><span>France, LightGBM</span><span class="value">0.343</span><span class="bar" style="--v:0.6860"></span></li>
+        <li><span>Belgium, the actuary’s table</span><span class="value">0.288</span><span class="bar" style="--v:0.5760"></span></li>
+        <li><span>Belgium, LightGBM</span><span class="value">0.284</span><span class="bar" style="--v:0.5680"></span></li>
+      </ul>
+      <p>Tested once, on 136,733 French and 32,604 Belgian policies. In Belgium the trees are not shown to be better. The €15 lie between €7 and €24, and that the other insurer earns more is not shown. A copy of the French data that many tutorials use counts 9,658 claims that have no amount; a table trained on it expects 1.34 times the claims that came. I had expected that a split by row, which puts the same car, place and driver signature on both sides, flatters the result; it did not. There is no field for sex: insurers in the EU may not use it in prices. The other columns give it away in part, yet leaving it out moved the average price for women in the Belgian table by only 0.1%. Not insurance advice and not financial advice.</p>
       <p class="tech">Built with GLM, LightGBM, Gini and calibration, discrimination-free prices, FastAPI.</p>
-      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Insurance-Pricing-Fairness-ML">Read the code so far</a></div>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Insurance-Pricing-Fairness-ML">Read the code and the full results</a></div>
     </div>
   </div>
 </section>
