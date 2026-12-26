@@ -170,6 +170,7 @@
   },
   {
     "repo": "Defence-Research-Agentic-RAG",
+    "notebook": true,
     "scene": "agent",
     "scene_text": "A robot fetches one half of an answer from a pile of papers and the other half from a table, then joins them",
     "problem": "Answers questions that need a sentence from one document and a figure from a table, where a single search often misses one of the two.",
