@@ -60,6 +60,18 @@
     "tech": ["LightGBM", "GRU network", "TabICLv2", "external validation", "calibration", "decision curves", "FastAPI"]
   },
   {
+    "repo": "Insurance-Pricing-Fairness-ML",
+    "scene": "insurance",
+    "scene_text": "A car between two umbrellas; beside each stands a pile of coins, the price, and the car parks under the cheaper one",
+    "problem": "Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others.",
+    "group": "ml",
+    "field": "Insurance",
+    "wip": "The results are in and are being checked. They appear here when they have passed.",
+    "runs": "both pricing models for France, small versions of the full ones; they give the same prices as the Python version",
+    "fields": [],
+    "tech": ["GLM", "LightGBM", "Gini and calibration", "discrimination-free prices", "FastAPI"]
+  },
+  {
     "repo": "Power-Price-Forecast-ML",
     "scene": "power",
     "scene_text": "A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind",

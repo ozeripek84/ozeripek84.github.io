@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance-Pricing-Fairness-ML, live demo by Özer İpek</title>
+<meta name="description" content="Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insurance-Pricing-Fairness-ML, live demo by Özer İpek">
+<meta property="og:description" content="Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/insurance-pricing-fairness/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/insurance-pricing-fairness/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=fc7253f1">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--ml top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Insurance-<wbr>Pricing-<wbr>Fairness-<wbr>ML</h1>
+      <p class="lead">Prices car insurance with the actuary’s table and with boosted trees, and checks whether a forbidden feature slips in through the others.</p>
+      <p class="lost lost--top">In progress: the results are not final</p>
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Insurance-Pricing-Fairness-ML">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="insurance" role="img" aria-label="A car between two umbrellas; beside each stands a pile of coins, the price, and the car parks under the cheaper one"><img src="../../posters/insurance.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--ml">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Two insurers, one driver</h2>
+        <p>Make up a driver in France. One insurer reads the price from the actuary’s table, the other asks boosted trees. The driver takes the cheaper offer.</p>
+        <div class="try__days" role="group" aria-label="Invented drivers"></div>
+      </div>
+      <form aria-label="An invented driver">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Age of the driver <output></output><input type="range" name="DrivAge" min="18" max="95" step="1"></label>
+        <label>Claims score <output></output><input type="range" name="BonusMalus" min="50" max="200" step="1"></label>
+        <label>Age of the car <output></output><input type="range" name="VehAge" min="0" max="30" step="1"></label>
+        <label>Engine power, class <output></output><input type="range" name="VehPower" min="4" max="15" step="1"></label>
+        <label>Neighbours per km² <output></output><input type="range" name="Density" min="0" max="100" step="1"></label>
+        <div class="try__pair">
+          <label>Region <select name="Region"></select></label>
+          <label>Make of the car <select name="VehBrand"></select></label>
+        </div>
+        <div class="try__pair">
+          <label>Fuel <select name="VehGas"><option value="Regular">Petrol</option><option value="Diesel">Diesel</option></select></label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <p class="measure__title">Expected claims a year, without costs or profit</p>
+        <ul class="bars both">
+          <li><span>The actuary’s table</span><span class="value"></span><span class="bar"></span></li>
+          <li><span>Boosted trees</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="try__warn">Not insurance advice, not financial advice and not an offer.</p>
+        <p class="measure__title ladder__title"></p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn try__far" role="status"></p>
+        <figcaption>In the claims score of French insurers 50 is the best and 100 is where a new driver starts; a claim raises it. The makes of car carry only code names in the data. Learned from public French policies without names. The trees give no table; their reasons are in the repository. The driver is invented.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>both pricing models for France, small versions of the full ones; they give the same prices as the Python version.</dd></div>
+      
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+      <p class="lead">The results are in and are being checked. They appear here when they have passed.</p>
+      <p class="tech">Built with GLM, LightGBM, Gini and calibration, discrimination-free prices, FastAPI.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Insurance-Pricing-Fairness-ML">Read the code so far</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--ml" href="../fraud-delayed-labels/"><img src="../../posters/fraud.webp" alt="" width="1200" height="640" loading="lazy"><b>Fraud-<wbr>Delayed-<wbr>Labels-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../credit-risk-scorecard/"><img src="../../posters/credit.webp" alt="" width="1200" height="640" loading="lazy"><b>Credit-<wbr>Risk-<wbr>Scorecard-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../sepsis-early-warning/"><img src="../../posters/sepsis.webp" alt="" width="1200" height="640" loading="lazy"><b>Sepsis-<wbr>Early-<wbr>Warning-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../power-price-forecast/"><img src="../../posters/power.webp" alt="" width="1200" height="640" loading="lazy"><b>Power-<wbr>Price-<wbr>Forecast-<wbr>ML</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

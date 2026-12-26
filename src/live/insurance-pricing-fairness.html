@@ -1,0 +1,33 @@
+      <div class="try__head">
+        <h2>Two insurers, one driver</h2>
+        <p>Make up a driver in France. One insurer reads the price from the actuary’s table, the other asks boosted trees. The driver takes the cheaper offer.</p>
+        <div class="try__days" role="group" aria-label="Invented drivers"></div>
+      </div>
+      <form aria-label="An invented driver">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label>Age of the driver <output></output><input type="range" name="DrivAge" min="18" max="95" step="1"></label>
+        <label>Claims score <output></output><input type="range" name="BonusMalus" min="50" max="200" step="1"></label>
+        <label>Age of the car <output></output><input type="range" name="VehAge" min="0" max="30" step="1"></label>
+        <label>Engine power, class <output></output><input type="range" name="VehPower" min="4" max="15" step="1"></label>
+        <label>Neighbours per km² <output></output><input type="range" name="Density" min="0" max="100" step="1"></label>
+        <div class="try__pair">
+          <label>Region <select name="Region"></select></label>
+          <label>Make of the car <select name="VehBrand"></select></label>
+        </div>
+        <div class="try__pair">
+          <label>Fuel <select name="VehGas"><option value="Regular">Petrol</option><option value="Diesel">Diesel</option></select></label>
+        </div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <p class="measure__title">Expected claims a year, without costs or profit</p>
+        <ul class="bars both">
+          <li><span>The actuary’s table</span><span class="value"></span><span class="bar"></span></li>
+          <li><span>Boosted trees</span><span class="value"></span><span class="bar"></span></li>
+        </ul>
+        <p class="try__warn">Not insurance advice, not financial advice and not an offer.</p>
+        <p class="measure__title ladder__title"></p>
+        <ul class="bars pushes"></ul>
+        <p class="try__warn try__far" role="status"></p>
+        <figcaption>In the claims score of French insurers 50 is the best and 100 is where a new driver starts; a claim raises it. The makes of car carry only code names in the data. Learned from public French policies without names. The trees give no table; their reasons are in the repository. The driver is invented.</figcaption>
+      </figure>

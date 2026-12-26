@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { credit, fraud, law, power, sepsis } from './shared.js';
+import { credit, fraud, insure, law, power, sepsis } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -216,6 +216,30 @@ export const scenes = {
         lamp.position.x = houses[j].x + (rings ? 0.035 * Math.sin(t * 26) : 0);
         waves.forEach((w, i) => { const u = (t * 0.7 + i / 2) % 1; w.scale.setScalar(rings ? 0.7 + u * 1.1 : 0.0001); w.visible = rings && u < 0.92; });
       });
+    };
+  } },
+
+  // Live models, insurance: a pile of coins is the price under each umbrella; the car parks under the cheaper one
+  insurance: { still: 2.6, yaw: -0.16, look: [0, 1.6, 0], build(g) {
+    put(g, box(7.8, 0.3, 3.2, C.white, 0.14), 0, 0.15, 0); put(g, box(7.4, 0.06, 1.35, C.ink, 0.03), 0, 0.31, 0.72);
+    const N = 8, H = 0.22, tall = (v) => 1 + 7 * clamp(v / 900) ** 0.6;
+    const stand = (x, color) => {
+      put(g, cyl(0.07, 2.9, C.ink), x, 1.75, -0.75);
+      const top = put(g, group(), x, 2.55, -0.35); const dome = mesh(new T.SphereGeometry(1.45, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), color, { side: T.DoubleSide }); dome.scale.y = 0.62; put(top, dome); put(top, ball(0.1, C.ink), 0, 0.93, 0);
+      return { top, coins: range(N).map((i) => put(g, cyl(0.42, H * 0.86, i % 2 ? C.white : C.butter), x + 1.5, 0.3 + H * (i + 0.5), -0.75)) };
+    };
+    const stands = [stand(-2.25, C.cobalt), stand(1.75, C.coral)], X = [-2.25, 1.75];
+    const car = put(g, group(), 0, 0.34, 0.72), wheels = [];
+    put(car, box(1.75, 0.42, 0.86, C.mint, 0.16), 0, 0.42, 0); put(car, box(0.95, 0.42, 0.76, C.mint, 0.16), -0.08, 0.76, 0); put(car, box(0.8, 0.26, 0.79, C.ink, 0.08), -0.08, 0.79, 0);
+    put(car, ball(0.08, C.butter), 0.87, 0.46, 0.26);
+    for (const x of [-0.52, 0.52]) for (const z of [-0.4, 0.4]) { const w = put(car, group(), x, 0.22, z), tyre = cyl(0.22, 0.16, C.ink); tyre.rotation.x = Math.PI / 2; put(w, tyre); put(w, box(0.24, 0.07, 0.18, C.white, 0.02)); wheels.push(w); }
+    const now = { a: tall(insure.table), b: tall(insure.trees), x: null }; let last = 0;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 5); last = t;
+      const swap = !insure.set && (t % 10) > 5.5, a = swap ? insure.trees : insure.table, b = swap ? insure.table : insure.trees, to = X[a < b ? 0 : 1];
+      now.a = lerp(now.a, tall(a), k); now.b = lerp(now.b, tall(b), k); now.x ??= to; const x = lerp(now.x, to, 1 - Math.exp(-dt * 2.6)), speed = x - now.x; now.x = x;
+      car.position.x = x; car.rotation.z = Math.max(-0.06, Math.min(0.06, speed * 0.6)); wheels.forEach((w) => { w.rotation.z = -x / 0.22; });
+      stands.forEach(({ top, coins }, i) => { const n = i ? now.b : now.a, near = clamp(1 - Math.abs(x - X[i]) / 1.6); top.position.y = 2.55 + 0.16 * near + 0.03 * Math.sin(t * 1.8 + i * 2); size(top, 0.9 + 0.1 * near); coins.forEach((c, j) => size(c, clamp(n - j))); });
     };
   } },
 
