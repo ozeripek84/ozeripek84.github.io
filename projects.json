@@ -1,6 +1,7 @@
 [
   {
     "repo": "Fraud-Delayed-Labels-ML",
+    "notebook": true,
     "scene": "fraud",
     "scene_text": "Application cards stand in a row, riskiest first; a magnifying glass checks as many as the team can manage in a day and the rest go unseen",
     "problem": "Finds fraud in bank applications when the truth arrives one or two months late and the team can review only 200 a day.",
@@ -19,6 +20,7 @@
   },
   {
     "repo": "Credit-Risk-Scorecard-ML",
+    "notebook": true,
     "scene": "credit",
     "scene_text": "Three piles of coins grow, one coin for every answer; a pile that reaches over the bar gets a tick, the others a cross",
     "problem": "Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it.",
@@ -81,6 +83,7 @@
   },
   {
     "repo": "Power-Price-Forecast-ML",
+    "notebook": true,
     "scene": "power",
     "scene_text": "A wind turbine and a sun behind a row of bars; the turbine turns faster and the bars, the prices of the day, sink when you raise the wind",
     "problem": "Forecasts tomorrow’s German and Belgian electricity price for every hour, with the range it should fall into.",

@@ -42,6 +42,11 @@ def scene(p, up="", lazy=True):
             f'<img src="{up}posters/{p["scene"]}.webp" alt="" width="1200" height="640"{" loading=\"lazy\"" if lazy else ""}></div>')
 
 
+def notebook(p):
+    """the executed notebook, which GitHub shows with its charts"""
+    return f'<a class="btn" href="{OWNER}{p["repo"]}/blob/main/walkthrough.ipynb">Notebook<span class="sr"> {escape(p["repo"])}</span></a>' if p.get("notebook") else ""
+
+
 def card(p):
     head = p.get("headline")
     live = f'<a class="btn btn--primary" href="live/{slug(p)}/">Try it live<span class="sr"> {escape(p["repo"])}</span></a>' if demo(p) else ""
@@ -55,7 +60,7 @@ def card(p):
         f'        <p class="headline"><strong>{escape(head["show"])}</strong> {escape(head["text"])}</p>' if head else f'        <p class="headline">{escape(p["wip"])}</p>',
         '        <p class="lost">My own idea did not win</p>' if p.get("lost") else "",
         '        <p class="lost">In progress</p>' if "wip" in p else "",
-        f'        <div class="actions">{live}<a class="btn" href="{OWNER}{p["repo"]}">GitHub<span class="sr"> {escape(p["repo"])}</span></a></div>',
+        f'        <div class="actions">{live}{notebook(p)}<a class="btn" href="{OWNER}{p["repo"]}">GitHub<span class="sr"> {escape(p["repo"])}</span></a></div>',
         "      </article>",
     ]))
 
@@ -121,7 +126,7 @@ def pages():
         if not (inside := demo(p)):
             continue
         yield ROOT / "live" / slug(p) / "index.html", page.substitute(
-            version=version, slug=slug(p), repo=p["repo"], name=name(p), problem=escape(p["problem"]), group=p["group"], github=OWNER + p["repo"],
+            version=version, slug=slug(p), repo=p["repo"], name=name(p), problem=escape(p["problem"]), group=p["group"], github=OWNER + p["repo"], notebook=notebook(p),
             kind="model" if p["group"] == "ml" else "RAG", scene=scene(p, "../../", lazy=False), demo=inside.rstrip(),
             runs=escape(p["runs"]), recorded=f'<div><dt>Recorded earlier</dt><dd>{escape(p["recorded"])}.</dd></div>' if p.get("recorded") else "",
             state='<p class="lost lost--top">In progress: the results are not final</p>' if "wip" in p else "", read="Read the code so far" if "wip" in p else "Read the code and the full results",
