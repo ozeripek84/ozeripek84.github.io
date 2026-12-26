@@ -306,6 +306,7 @@
   },
   {
     "repo": "Knowledge-Freshness-RAG",
+    "notebook": true,
     "scene": "freshness",
     "scene_text": "A slider moves along the years and the version of a page valid then steps forward",
     "problem": "Stops a system from confidently quoting a rule that has since changed.",
