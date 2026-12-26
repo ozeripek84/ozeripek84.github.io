@@ -36,6 +36,7 @@ shows what it wrote in the measured run and says so.
 |---|---|---|
 | Fraud-Delayed-Labels-ML | a small version of the model, 100 trees | 300 inputs, in the project's own test |
 | Power-Price-Forecast-ML | a small version of the model | 200 sample days, in the project's own test |
+| Wind-Turbine-Early-Fault-ML | a small model of one bearing, 60 trees, on invented weather | in the project's own test |
 | Secure-Access-RAG | access rule, search, filters | 1,295 results |
 | Calibrated-Clinical-Evidence-RAG | the threshold on 201 recorded answers | counted from its result file |
 | Knowledge-Freshness-RAG | reader of dates, date filter, a simple word search | 492 |
@@ -60,3 +61,5 @@ A photo saved here as `photo.webp`, `photo.jpg` or `photo.png` replaces the init
 The pages use JavaScript modules, so look at them through a server: `python3 -m http.server 4173`.
 
 Font: Host Grotesk, SIL Open Font License (text in `fonts/`). 3D: Three.js 0.188.0, MIT (text in `vendor/three-LICENSE.txt`).
+
+`live/wind-turbine-early-fault/model.json` is made from CARE to Compare, version 6 (https://zenodo.org/records/15846963, Gück and Roelofs, Fraunhofer IEE, and others) and stands under the same licence, CC BY-SA 4.0.

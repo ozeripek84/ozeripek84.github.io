@@ -6,3 +6,4 @@ export const credit = { place: 0.62, cut: 0.35 };
 export const sepsis = { home: 0.55, away: 0.25, homeRings: true, awayRings: false };
 export const insure = { table: 510, trees: 420, set: false };
 export const scout = { at: 0.89, low: 0.84, high: 0.92, set: false };
+export const turbine = { wind: 7, heat: 0, alarm: false, set: false };

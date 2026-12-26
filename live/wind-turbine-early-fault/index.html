@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind-Turbine-Early-Fault-ML, live demo by Özer İpek</title>
+<meta name="description" content="Tries to announce a wind turbine fault days ahead from the turbine’s own sensors, and counts what the false alarms cost. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wind-Turbine-Early-Fault-ML, live demo by Özer İpek">
+<meta property="og:description" content="Tries to announce a wind turbine fault days ahead from the turbine’s own sensors, and counts what the false alarms cost.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/wind-turbine-early-fault/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/wind-turbine-early-fault/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=24c69753">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--ml top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>Wind-<wbr>Turbine-<wbr>Early-<wbr>Fault-<wbr>ML</h1>
+      <p class="lead">Tries to announce a wind turbine fault days ahead from the turbine’s own sensors, and counts what the false alarms cost.</p>
+      
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Wind-Turbine-Early-Fault-ML">Code on GitHub</a></div>
+    </div>
+    <div class="scene" data-scene="turbine" role="img" aria-label="A look into the machine house of a wind turbine: the last bearing on the turning shaft goes from green to red, and a lamp on the roof rings"><img src="../../posters/turbine.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--ml">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Let a bearing run hot</h2>
+        <p>Choose the weather and how fast the fault grows. The model works out how warm this bearing should be in that weather, and rings when it stays too far from it.</p>
+      </div>
+      <form aria-label="Thirty days of one invented turbine">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <div class="try__days" role="group" aria-label="Invented faults"></div>
+        <label>Extra heat from the fault <output></output><input type="range" name="drift" min="0" max="4" step="0.1" value="2"></label>
+        <label>The fault begins <output></output><input type="range" name="from" min="2" max="25" step="1" value="8"></label>
+        <label>Wind <output></output><input type="range" name="wind" min="3" max="14" step="0.5" value="7"></label>
+        <label>Air outside <output></output><input type="range" name="outside" min="10" max="36" step="1" value="12"></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="try__plot">
+          <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Thirty days of the bearing temperature: measured, expected by the model, and the range in which no alarm is raised"></svg>
+          <p class="try__tip" hidden></p>
+        </div>
+        <ul class="keys"><li class="keys__line">Measured</li><li class="keys__dash">Expected by the model</li><li class="keys__band">No alarm in here</li></ul>
+        <p class="try__warn try__far" role="status"></p>
+        <p class="try__warn">Not for operating a turbine.</p>
+        <div class="source">
+          <p>Learned from <a href="https://zenodo.org/records/15846963" rel="noopener">CARE to Compare, version 6</a>, by Gück and Roelofs, Fraunhofer IEE, and others, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. The <a href="model.json">model file</a> on this page is made from that data and stands under the same licence.</p>
+        </div>
+        <figcaption>Degrees Celsius, means of the last 24 hours. The alarm needs 12 hours outside the pale range. This is a small model of one bearing in one turbine. The weather and the fault are invented; the model runs on your device and sends nothing. In the test on real turbines the best method announced half of the faults.</figcaption>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>a small model of one bearing in one turbine, trained in Python; the project’s own test holds both to the same numbers.</dd></div>
+      
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+      <p class="lost">I measured my own idea and it did not win</p>
+      <p class="measure__title">Faults announced at least a day ahead, of 28; 20 turbines, tested once</p>
+      <ul class="bars bars--lost">
+        <li><span>Plain limit on the temperature</span><span class="value">14</span><span class="bar" style="--v:0.5000"></span></li>
+        <li class="mine"><span>LightGBM, one model per sensor</span><span class="value">13</span><span class="bar" style="--v:0.4643"></span></li>
+        <li><span>Chronos-3 mini, ready-made</span><span class="value">10</span><span class="bar" style="--v:0.3571"></span></li>
+      </ul>
+      <p>With 28 faults no difference between the three can be shown. The false alarms per turbine and year were 6.3 for the limit, 11.3 for LightGBM and 5.6 for the ready-made model. Only the limit rang more often before faults than chance would (p = 0.020, weak evidence when three methods are tried). The trained model does not travel: on another wind farm it is 12 to 20 °C off. With assumed costs, only a limit set to one alarm a year pays for its visits. Not for operating a turbine.</p>
+      <p class="tech">Built with LightGBM, Chronos-3, SCADA data, cluster bootstrap, FastAPI.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Wind-Turbine-Early-Fault-ML">Read the code and the full results</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--ml" href="../fraud-delayed-labels/"><img src="../../posters/fraud.webp" alt="" width="1200" height="640" loading="lazy"><b>Fraud-<wbr>Delayed-<wbr>Labels-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../credit-risk-scorecard/"><img src="../../posters/credit.webp" alt="" width="1200" height="640" loading="lazy"><b>Credit-<wbr>Risk-<wbr>Scorecard-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../sepsis-early-warning/"><img src="../../posters/sepsis.webp" alt="" width="1200" height="640" loading="lazy"><b>Sepsis-<wbr>Early-<wbr>Warning-<wbr>ML</b></a>
+    <a class="more__link group--ml" href="../insurance-pricing-fairness/"><img src="../../posters/insurance.webp" alt="" width="1200" height="640" loading="lazy"><b>Insurance-<wbr>Pricing-<wbr>Fairness-<wbr>ML</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>

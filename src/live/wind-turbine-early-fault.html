@@ -1,0 +1,26 @@
+      <div class="try__head">
+        <h2>Let a bearing run hot</h2>
+        <p>Choose the weather and how fast the fault grows. The model works out how warm this bearing should be in that weather, and rings when it stays too far from it.</p>
+      </div>
+      <form aria-label="Thirty days of one invented turbine">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <div class="try__days" role="group" aria-label="Invented faults"></div>
+        <label>Extra heat from the fault <output></output><input type="range" name="drift" min="0" max="4" step="0.1" value="2"></label>
+        <label>The fault begins <output></output><input type="range" name="from" min="2" max="25" step="1" value="8"></label>
+        <label>Wind <output></output><input type="range" name="wind" min="3" max="14" step="0.5" value="7"></label>
+        <label>Air outside <output></output><input type="range" name="outside" min="10" max="36" step="1" value="12"></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The model is loading.</p>
+        <div class="try__plot">
+          <svg class="chart" viewBox="0 0 720 380" role="img" aria-label="Thirty days of the bearing temperature: measured, expected by the model, and the range in which no alarm is raised"></svg>
+          <p class="try__tip" hidden></p>
+        </div>
+        <ul class="keys"><li class="keys__line">Measured</li><li class="keys__dash">Expected by the model</li><li class="keys__band">No alarm in here</li></ul>
+        <p class="try__warn try__far" role="status"></p>
+        <p class="try__warn">Not for operating a turbine.</p>
+        <div class="source">
+          <p>Learned from <a href="https://zenodo.org/records/15846963" rel="noopener">CARE to Compare, version 6</a>, by Gück and Roelofs, Fraunhofer IEE, and others, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. The <a href="model.json">model file</a> on this page is made from that data and stands under the same licence.</p>
+        </div>
+        <figcaption>Degrees Celsius, means of the last 24 hours. The alarm needs 12 hours outside the pale range. This is a small model of one bearing in one turbine. The weather and the fault are invented; the model runs on your device and sends nothing. In the test on real turbines the best method announced half of the faults.</figcaption>
+      </figure>

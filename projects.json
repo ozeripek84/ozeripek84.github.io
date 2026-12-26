@@ -124,7 +124,27 @@
     ],
     "note": "Tested once. The 0.38 lies between 0.31 and 0.44, the lead over age and minutes between 0.21 and 0.40. The score is not shown to beat expected goals and assists (+0.07, between −0.01 and 0.14), and the heavy model was not needed: twelve numbers of a box score did as well. It fades where scouts need it: 0.46 for players who stayed, 0.28 for those who changed clubs, and under 23 nothing could be shown (0.10, between −0.07 and 0.27). Those who disappear are not a random group: 37% are no longer in the five leagues, and weighted for that the 0.38 falls to 0.31. Data: StatsBomb and Wyscout. Not affiliated with any club, league or data provider.",
     "tech": ["LightGBM", "action values", "record linkage", "shrinkage and ranges", "FastAPI"]
+  },  {
+    "repo": "Wind-Turbine-Early-Fault-ML",
+    "scene": "turbine",
+    "scene_text": "A look into the machine house of a wind turbine: the last bearing on the turning shaft goes from green to red, and a lamp on the roof rings",
+    "problem": "Tries to announce a wind turbine fault days ahead from the turbine’s own sensors, and counts what the false alarms cost.",
+    "group": "ml",
+    "lost": true,
+    "field": "Wind energy",
+    "headline": {"show": "14 of 28", "text": "faults announced at least a day ahead by the simplest method, a plain limit on the temperature; the model I trained found 13, and none did well"},
+    "runs": "a small model of one bearing in one turbine, trained in Python; the project’s own test holds both to the same numbers",
+    "fields": [],
+    "measure": "Faults announced at least a day ahead, of 28; 20 turbines, tested once",
+    "bars": [
+      {"label": "Plain limit on the temperature", "value": 14, "of": 28, "show": "14"},
+      {"label": "LightGBM, one model per sensor", "value": 13, "of": 28, "show": "13", "mine": true},
+      {"label": "Chronos-3 mini, ready-made", "value": 10, "of": 28, "show": "10"}
+    ],
+    "note": "With 28 faults no difference between the three can be shown. The false alarms per turbine and year were 6.3 for the limit, 11.3 for LightGBM and 5.6 for the ready-made model. Only the limit rang more often before faults than chance would (p = 0.020, weak evidence when three methods are tried). The trained model does not travel: on another wind farm it is 12 to 20 °C off. With assumed costs, only a limit set to one alarm a year pays for its visits. Not for operating a turbine.",
+    "tech": ["LightGBM", "Chronos-3", "SCADA data", "cluster bootstrap", "FastAPI"]
   },
+
   {
     "repo": "Production-API-RAG",
     "scene": "production",

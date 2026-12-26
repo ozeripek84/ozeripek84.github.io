@@ -1,6 +1,6 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
 import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
-import { credit, fraud, insure, scout, law, power, sepsis } from './shared.js';
+import { credit, fraud, insure, scout, law, power, sepsis, turbine } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
   put(g, box(w, 0.26, d, color, 0.13), 0, y, 0);
@@ -188,6 +188,34 @@ export const scenes = {
       hubs.forEach((h, i) => { h.rotation.z = -turn * (1 + i * 0.25) - 0.35 - i; });
       size(sun, 0.45 + now.solar * 0.055); sun.position.y = 1.9 + now.solar * 0.1 + 0.05 * Math.sin(t * 1.3);
       bars.forEach((b, i) => { const p = (now.prices[i] = lerp(now.prices[i], power.prices[i], k)), h = Math.max(0.1, Math.min(2.3, Math.abs(p) / 95)); b.scale.y = h; b.position.y = p < 0 ? 0.42 - h * 0.12 : 0.4 + h / 2; b.position.z = p < 0 ? 0.8 + h * 0.62 : 0.8; b.rotation.x = p < 0 ? Math.PI / 2.2 : 0; b.material.color.copy(p < 0 ? minus : plus); });
+    };
+  } },
+
+  // Live models, wind turbine: a look into the machine house; the last bearing on the shaft heats up until the bell on the roof rings
+  turbine: { still: 9.4, yaw: -0.16, look: [0, 1.75, 0], build(g) {
+    put(g, box(7.4, 0.3, 3, C.white, 0.14), 0, 0.15, 0);
+    put(g, cyl(0.62, 1, C.white, 0.5), 0.5, 0.75, 0);
+    const house = put(g, group(), 0.5, 2.05, 0); house.rotation.y = 0.54;
+    put(house, box(4.7, 0.2, 1.7, C.ink, 0.09), 0.1, -0.76, 0); put(house, box(4.7, 0.16, 1.7, C.white, 0.07), 0.1, 0.94, 0); put(house, box(4.5, 1.6, 0.1, C.sky, 0.04), 0.1, 0.1, -0.76);
+    for (const [x, z] of [[-2.15, 0.74], [2.35, 0.74]]) put(house, box(0.12, 1.6, 0.12, C.white, 0.05), x, 0.1, z);
+    const along = (m) => { m.rotation.z = Math.PI / 2; return m; }, turn = put(house, group(), 0, 0, 0);
+    put(turn, along(cyl(0.13, 5, C.grey)), -0.35, 0, 0);
+    const gear = put(turn, group(), -0.95, 0, 0); put(gear, along(cyl(0.5, 0.36, C.butter))); range(10).forEach((i) => { const a = (i / 10) * Math.PI * 2, tooth = put(gear, box(0.34, 0.22, 0.2, C.butter, 0.04), 0, 0.54 * Math.cos(a), 0.54 * Math.sin(a)); tooth.rotation.x = a; });
+    put(turn, along(cyl(0.34, 0.12, C.coral)), 0.22, 0, 0); put(house, box(1.05, 1.1, 1.1, C.cobalt, 0.2), 0.78, -0.12, 0); range(3).forEach((i) => put(house, box(0.07, 1.16, 1.16, C.ink, 0.03), 0.5 + i * 0.28, -0.12, 0));
+    const skin = new T.MeshStandardMaterial({ color: C.mint, roughness: 0.35, emissive: 0xff3a1a, emissiveIntensity: 0 }), hot = put(house, ring(0.42, 0.17, skin), 1.88, 0, 0); hot.rotation.y = Math.PI / 2; put(house, box(0.3, 0.42, 0.5, C.ink, 0.08), 1.88, -0.55, 0);
+    const hub = put(turn, group(), -2.72, 0, 0); put(hub, ball(0.42, C.coral)); range(3).forEach((i) => { const arm = put(hub, group()); arm.rotation.x = (i / 3) * Math.PI * 2; const b = put(arm, box(0.12, 1.6, 0.46, C.white, 0.05), 0, 1.04, 0); b.rotation.y = 0.35; });
+    const bell = put(house, group(), 1.88, 1.06, 0), lamp = new T.MeshStandardMaterial({ color: C.mint, roughness: 0.3 }); put(bell, cyl(0.26, 0.1, C.ink), 0, 0.02, 0); put(bell, ball(0.25, lamp), 0, 0.22, 0);
+    const waves = range(2).map(() => put(bell, ring(0.5, 0.045, C.coral), 0, 0.24, 0));
+    const smoke = range(4).map((i) => put(house, ball(0.16, C.white), 1.88, 0.4, 0.55));
+    const cool = new T.Color(C.mint), warm = new T.Color(C.butter), burn = new T.Color(C.coral), mix = new T.Color(); let last = 0, heat = 0, wind = turbine.wind;
+    return (t) => {
+      const dt = Math.max(0, Math.min(0.1, t - last)), k = 1 - Math.exp(-dt * 5), own = s(t % 14, 2, 9) * (1 - s(t % 14, 12, 13.6)); if (Math.abs(t - last) > 1) heat = own; last = t;
+      const to = turbine.set ? turbine.heat : own, rings = turbine.set ? turbine.alarm : own > 0.62; heat = lerp(heat, to, k); wind = lerp(wind, turbine.wind, k);
+      turn.rotation.x -= dt * (0.3 + wind * 0.14);
+      mix.lerpColors(cool, warm, clamp(heat * 2)); if (heat > 0.5) mix.lerpColors(warm, burn, clamp(heat * 2 - 1)); skin.color.copy(mix); skin.emissiveIntensity = 0.7 * clamp(heat * 2 - 1); hot.position.y = heat * 0.035 * Math.sin(t * 38); size(hot, 1 + 0.12 * heat);
+      lamp.color.copy(rings ? burn : cool); bell.rotation.z = rings ? 0.14 * Math.sin(t * 16) : 0;
+      waves.forEach((w, i) => { const q = (t * 0.9 + i * 0.5) % 1; size(w, rings ? 0.55 + q * 0.8 : 0); });
+      smoke.forEach((m, i) => { const q = (t * 0.45 + i / 4) % 1; m.position.set(1.88 + 0.12 * Math.sin(t + i * 2), 0.35 + q * 0.95, 0.62 + q * 0.3); size(m, heat > 0.45 ? arc(q) * 1.3 * clamp(heat * 2 - 0.9) : 0); });
     };
   } },
 

@@ -122,6 +122,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .chart .zero { stroke: var(--color-ink); }
 .chart .band { fill: color-mix(in oklab, var(--color-mine) 24%, transparent); }
 .chart .line { fill: none; stroke: var(--color-mine); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dash { fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.chart .ring { stroke: var(--color-lost); stroke-width: 3; }
 .chart .step { fill: color-mix(in oklab, var(--color-mine) 26%, transparent); }
 .chart .step--on { fill: var(--color-mine); }
 .chart .step__value { fill: var(--color-ink); font-size: 18px; font-weight: 800; }
@@ -139,6 +141,11 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .try__tip--wide { max-width: min(300px, 60%); white-space: normal; line-height: 1.35; }
 .try .bar::before { animation: none; }
 .try .bad .bar::before { background: var(--color-lost); }
+.keys { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.keys li { display: flex; align-items: center; gap: var(--space-xs); }
+.keys li::before { content: ""; width: 26px; border-top: 4px solid var(--color-mine); }
+.keys .keys__dash::before { border-top: 2px dashed var(--color-ink); }
+.keys .keys__band::before { height: 14px; border: 0; background: color-mix(in oklab, var(--color-mine) 24%, transparent); }
 .try__warn { font-weight: 700; color: var(--color-lost); }
 .try__warn:empty { display: none; }
 .try figcaption { font-size: var(--text-sm); }
@@ -385,7 +392,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .try__head { order: -4; }
   .try figure { display: contents; }
   .try__says { order: -3; min-height: 0; }
-  .try__plot, .spread, .spread__title { order: -2; }
+  .try__plot, .keys, .spread, .spread__title { order: -2; }
   .try__warn { order: -1; }
   .record { gap: var(--space-lg); }
   .honest { padding-inline: var(--space-lg); }
