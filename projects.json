@@ -23,11 +23,21 @@
     "scene_text": "Three piles of coins grow, one coin for every answer; a pile that reaches over the bar gets a tick, the others a cross",
     "problem": "Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it.",
     "group": "ml",
-    "field": "Finance",
-    "wip": "DRAFT",
-    "runs": "DRAFT",
+    "headline": {
+      "show": "0.79 to 0.95",
+      "text": "how much better a model looks with a column that is rewritten after a loan goes bad; I found it and took it out"
+    },
+    "runs": "the scorecard itself, unchanged, and a small set of 150 trees; they give the same answers as the Python version on 300 test inputs",
     "fields": [],
-    "tech": ["scorecard", "LightGBM", "TabICLv2", "time-respecting tests", "EU AI Act papers", "FastAPI"]
+    "measure": "How often a bad loan is ranked as riskier than a good one; 50% is chance",
+    "bars": [
+      { "label": "One rule", "value": 72.0, "of": 100, "show": "72.0%" },
+      { "label": "Scorecard", "value": 76.7, "of": 100, "show": "76.7%", "mine": true },
+      { "label": "LightGBM", "value": 78.6, "of": 100, "show": "78.6%" },
+      { "label": "LightGBM with the column that knew the answer", "value": 95.4, "of": 100, "show": "95.4%" }
+    ],
+    "note": "The source calls that column the length of the loan term. I compared the same 789,227 loans in two snapshots half a year apart: of the loans that went bad in between, 19% had a new term, of the others under 2%. Without it LightGBM wins on average, but in 2023 the scorecard was ahead, a split by year that I made after the test. In late 2023 both expected fewer than half of the loans that went bad. These are loans to businesses, so the papers along the EU AI Act are an exercise. Not financial advice.",
+    "tech": ["scorecard", "LightGBM", "TabICLv2", "leak audit", "time-respecting tests", "EU AI Act papers", "FastAPI"]
   },
   {
     "repo": "Power-Price-Forecast-ML",

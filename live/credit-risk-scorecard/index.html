@@ -29,7 +29,7 @@
     <div>
       <h1>Credit-<wbr>Risk-<wbr>Scorecard-<wbr>ML</h1>
       <p class="lead">Judges loans to small businesses with a page of points that a person can add up, and measures what a complex model wins over it.</p>
-      <p class="lost lost--top">In progress: the results are not final</p>
+      
       <div class="actions"><a class="btn" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML">Code on GitHub</a></div>
     </div>
     <div class="scene" data-scene="credit" role="img" aria-label="Three piles of coins grow, one coin for every answer; a pile that reaches over the bar gets a tick, the others a cross"><img src="../../posters/credit.webp" alt="" width="1200" height="640"></div>
@@ -82,7 +82,7 @@
       </figure>
     </article>
     <dl class="honest">
-      <div><dt>Runs in your browser</dt><dd>DRAFT.</dd></div>
+      <div><dt>Runs in your browser</dt><dd>the scorecard itself, unchanged, and a small set of 150 trees; they give the same answers as the Python version on 300 test inputs.</dd></div>
       
     </dl>
 </div>
@@ -90,9 +90,16 @@
   <div class="container">
     <h2>What I measured</h2>
     <div class="measure">
-      <p class="lead">DRAFT</p>
-      <p class="tech">Built with scorecard, LightGBM, TabICLv2, time-respecting tests, EU AI Act papers, FastAPI.</p>
-      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML">Read the code so far</a></div>
+            <p class="measure__title">How often a bad loan is ranked as riskier than a good one; 50% is chance</p>
+      <ul class="bars">
+        <li><span>One rule</span><span class="value">72.0%</span><span class="bar" style="--v:0.7200"></span></li>
+        <li class="mine"><span>Scorecard</span><span class="value">76.7%</span><span class="bar" style="--v:0.7670"></span></li>
+        <li><span>LightGBM</span><span class="value">78.6%</span><span class="bar" style="--v:0.7860"></span></li>
+        <li><span>LightGBM with the column that knew the answer</span><span class="value">95.4%</span><span class="bar" style="--v:0.9540"></span></li>
+      </ul>
+      <p>The source calls that column the length of the loan term. I compared the same 789,227 loans in two snapshots half a year apart: of the loans that went bad in between, 19% had a new term, of the others under 2%. Without it LightGBM wins on average, but in 2023 the scorecard was ahead, a split by year that I made after the test. In late 2023 both expected fewer than half of the loans that went bad. These are loans to businesses, so the papers along the EU AI Act are an exercise. Not financial advice.</p>
+      <p class="tech">Built with scorecard, LightGBM, TabICLv2, leak audit, time-respecting tests, EU AI Act papers, FastAPI.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML">Read the code and the full results</a></div>
     </div>
   </div>
 </section>
