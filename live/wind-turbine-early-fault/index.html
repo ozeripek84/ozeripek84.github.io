@@ -82,6 +82,8 @@
         <li><span>Chronos-3 mini, ready-made</span><span class="value">10</span><span class="bar" style="--v:0.3571"></span></li>
       </ul>
       <p>With 28 faults no difference between the three can be shown. The false alarms per turbine and year were 6.3 for the limit, 11.3 for LightGBM and 5.6 for the ready-made model. Only the limit rang more often before faults than chance would (p = 0.020, weak evidence when three methods are tried). The trained model does not travel: on another wind farm it is 12 to 20 °C off. With assumed costs, only a limit set to one alarm a year pays for its visits. Not for operating a turbine.</p>
+      <p class="measure__title">Why the score stops here</p>
+      <p>Mostly the data. There are only 28 faults to test on, and they range from a damaged gearbox to a missing cap; many of them cannot be seen in any temperature. Three very different methods all stop at half or below. It is not only the data, though: my model had the same readings as the plain limit and did no better, so I would ask for more faults before I ask for a bigger model.</p>
       <p class="tech">Built with LightGBM, Chronos-3, SCADA data, cluster bootstrap, FastAPI.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Wind-Turbine-Early-Fault-ML">Read the code and the full results</a></div>
     </div>

@@ -12,7 +12,7 @@ python3 build.py --check  # fails if a page is out of date
 
 A record holds the repository name, the group it stands in, one sentence on the problem, the number for its card, what was
 measured, the bars (`mine` marks my own result, all bars start at zero), a note and the techniques. `"lost": true` marks a
-project in which my own idea did not win. `runs` and `recorded` say on the live page what is computed there and what is not.
+project in which my own idea did not win. `why` says what holds a weak score down. `runs` and `recorded` say on the live page what is computed there and what is not.
 Every number comes from the result files or the README of its repository.
 
 | Part | What it is |

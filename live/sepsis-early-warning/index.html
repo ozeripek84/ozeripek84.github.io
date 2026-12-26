@@ -88,6 +88,8 @@
         <li><span>Trained in B, moved to A</span><span class="value">72.1%</span><span class="bar" style="--v:0.7210"></span></li>
       </ul>
       <p>Tested once, on 4,048 patients of hospital A and 3,997 of hospital B, both in the United States. Moved from B to A, the model sets off an alarm for 76% of the patients who never get sepsis. A model that sees no value at all, only which test was asked for and when, still reaches 71.3% in A and 76.1% in B: the order gives the illness away. The records carry no dates, so ageing over the years could not be measured. A flaw in the logistic regression was found after the test; it is written down, not repaired. Not medical advice, and not for the care of patients.</p>
+      <p class="measure__title">Why the score stops here</p>
+      <p>The data of one hospital, not the method. A model that learned from both hospitals is level with the local one in each. A foundation model and a recurrent network, learned in one hospital, did not beat LightGBM.</p>
       <p class="tech">Built with LightGBM, GRU network, TabICLv2, external validation, calibration, decision curves, FastAPI.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Sepsis-Early-Warning-ML">Read the code and the full results</a><a class="btn" href="https://github.com/ozeripek84/Sepsis-Early-Warning-ML/blob/main/walkthrough.ipynb">Notebook<span class="sr"> Sepsis-Early-Warning-ML</span></a></div>
     </div>

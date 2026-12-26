@@ -97,6 +97,7 @@ def measured(p):
         *(bar(b) for b in p["bars"]),
         "      </ul>",
         f'      <p>{escape(p["note"])}</p>',
+        f'      <p class="measure__title">Why the score stops here</p>\n      <p>{escape(p["why"])}</p>' if "why" in p else "",
     ]))
 
 

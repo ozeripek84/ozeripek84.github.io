@@ -98,6 +98,8 @@
         <li><span>LightGBM with the column that knew the answer</span><span class="value">95.4%</span><span class="bar" style="--v:0.9540"></span></li>
       </ul>
       <p>The source calls that column the length of the loan term. I compared the same 789,227 loans in two snapshots half a year apart: of the loans that went bad in between, 19% had a new term, of the others under 2%. Without it LightGBM wins on average, but in 2023 the scorecard was ahead, a split by year that I made after the test. In late 2023 both expected fewer than half of the loans that went bad. These are loans to businesses, so the papers along the EU AI Act are an exercise. Not financial advice.</p>
+      <p class="measure__title">Why the score stops here</p>
+      <p>The data. The agency publishes no income, no cash flow and no credit history, and a bank knows more. With the same 10,000 loans a ready-made model for tables came out level with my trees, so another method was not the missing piece. And the truth about a loan comes three years late, so even training again every year did not catch the rise in bad loans of 2023.</p>
       <p class="tech">Built with scorecard, LightGBM, TabICLv2, leak audit, time-respecting tests, EU AI Act papers, FastAPI.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML">Read the code and the full results</a><a class="btn" href="https://github.com/ozeripek84/Credit-Risk-Scorecard-ML/blob/main/walkthrough.ipynb">Notebook<span class="sr"> Credit-Risk-Scorecard-ML</span></a></div>
     </div>

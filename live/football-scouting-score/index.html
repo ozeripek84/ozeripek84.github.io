@@ -89,6 +89,8 @@
         <li><span>Twelve numbers, linear</span><span class="value">0.42</span><span class="bar" style="--v:0.8400"></span></li>
       </ul>
       <p>Tested once. The 0.38 lies between 0.31 and 0.44, the lead over age and minutes between 0.21 and 0.40. The score is not shown to beat expected goals and assists (+0.07, between −0.01 and 0.14), and the heavy model was not needed: twelve numbers of a box score did as well. It fades where scouts need it: 0.46 for players who stayed, 0.28 for those who changed clubs, and under 23 nothing could be shown (0.10, between −0.07 and 0.27). Those who disappear are not a random group: 37% are no longer in the five leagues, and weighted for that the 0.38 falls to 0.31. Data: StatsBomb and Wyscout. Not affiliated with any club, league or data provider.</p>
+      <p class="measure__title">Why the score stops here</p>
+      <p>Mostly the data. One season is a small sample: even if no player had changed at all, chance would hold the agreement to about 0.45, so 0.38 is not far from what can be reached. Injuries, pay and market value are not in the data, and players who leave the five leagues cannot be followed. A heavier model did not help.</p>
       <p class="tech">Built with LightGBM, action values, record linkage, shrinkage and ranges, FastAPI.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/Football-Scouting-Score-ML">Read the code and the full results</a><a class="btn" href="https://github.com/ozeripek84/Football-Scouting-Score-ML/blob/main/walkthrough.ipynb">Notebook<span class="sr"> Football-Scouting-Score-ML</span></a></div>
     </div>
