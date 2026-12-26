@@ -227,6 +227,7 @@
   },
   {
     "repo": "Graph-vs-Agentic-RAG",
+    "notebook": true,
     "scene": "graph",
     "scene_text": "A small red agent hops from fact to fact across a network",
     "problem": "Asks whether a knowledge graph is still worth building once an agent can simply search again.",
