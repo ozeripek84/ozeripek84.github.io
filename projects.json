@@ -287,6 +287,7 @@
   },
   {
     "repo": "Agent-Memory-RAG",
+    "notebook": true,
     "scene": "memory",
     "scene_text": "Chat bubbles become cards in a box; the card for Rome replaces the one for Paris",
     "problem": "Asks whether an assistant needs a memory of extracted facts, or whether searching old conversations is enough.",
