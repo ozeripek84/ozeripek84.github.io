@@ -1,0 +1,26 @@
+      <div class="try__head">
+        <h2>Cut the text yourself</h2>
+        <p>Before a RAG system can search a document, it cuts it into pieces. The old way counts letters and cuts anywhere. The new way waits for the end of a paragraph or a sentence. Choose a size and see where the scissors land.</p>
+        <div class="try__days" role="group" aria-label="Texts to try"></div>
+      </div>
+      <form aria-label="Scissors">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <fieldset class="people people--wide"><legend>How to cut</legend></fieldset>
+        <label>Largest piece <output></output><input type="range" name="size" min="0" max="4" step="1"></label>
+        <label class="try__ask">The text, or your own <textarea name="text" rows="6" maxlength="8000" autocomplete="off" spellcheck="false"></textarea></label>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The text is loading.</p>
+        <div class="cuts" tabindex="0" role="group" aria-label="The text, cut into pieces"></div>
+        <p class="queue__key"><span class="cuts__bad">Cut in the middle of a sentence</span></p>
+        <p class="measure__title among"></p>
+        <ul class="bars shares"></ul>
+        <figcaption>Colours only show where one piece ends and the next begins. The scores were recorded with eight Turkish Wikipedia articles, 64 questions and room for 2,000 characters per question. Articles: <a href="https://tr.wikipedia.org/wiki/Mars">Turkish Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+      </figure>
+      <div class="try__head talk">
+        <h2>One conversation, two bots</h2>
+        <p>Five questions, asked one after the other in Turkish. Both bots use the same small model and the same eight articles. Only the code around the model differs: the new one keeps the conversation and may search again.</p>
+        <div class="try__days talk__pick" role="group" aria-label="Recorded questions"></div>
+        <p class="try__says talk__q"></p>
+        <ul class="hunt talk__a"></ul>
+      </div>

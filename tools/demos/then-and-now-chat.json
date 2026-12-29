@@ -1,0 +1,71 @@
+[
+ {
+  "chip": "1. Triton",
+  "en": "Which planet does Triton orbit?",
+  "old": {
+   "ok": true,
+   "en": "As the sources state, Triton is the largest and most important moon of Neptune.",
+   "tr": "Kaynaklarda belirtildiği üzere Triton, Neptün'ün en büyük ve en önemli uydusudur."
+  },
+  "new": {
+   "ok": true,
+   "en": "Triton is the largest and most important moon of the planet Neptune.",
+   "tr": "Triton, Neptün gezegeninin en büyük ve en önemli uydusudur."
+  }
+ },
+ {
+  "chip": "2. Its tilt",
+  "en": "And how many degrees is that planet tilted?",
+  "old": {
+   "silent": true,
+   "en": "I don't know.",
+   "tr": "Bilmiyorum"
+  },
+  "new": {
+   "ok": true,
+   "en": "The axis of the planet Neptune is tilted by 28.32°.",
+   "tr": "Neptün gezegeninin ekseni 28,32°'lik bir açıyla eğiktir."
+  }
+ },
+ {
+  "chip": "3. The wind",
+  "en": "How fast does the wind blow there at most?",
+  "old": {
+   "en": "The sources state that the winds on Neptune can reach 600 m/s (that is, 600 km/h).",
+   "tr": "Kaynaklarda Neptün'deki rüzgarların 600 m/s'ye (yani 600 km/saat) kadar çıkabildiği belirtilmektedir."
+  },
+  "new": {
+   "ok": true,
+   "en": "The winds on Neptune blow at about 2,100 kilometres per hour, the strongest in the Solar System.",
+   "tr": "Neptün'deki rüzgarlar saatte yaklaşık 2100 kilometre hızla eser ve bu, Güneş Sistemi'ndeki en güçlü rüzgarlardır."
+  }
+ },
+ {
+  "chip": "4. Compare",
+  "en": "Is it slower on Uranus?",
+  "old": {
+   "silent": true,
+   "en": "I don't know.",
+   "tr": "Bilmiyorum"
+  },
+  "new": {
+   "ok": true,
+   "en": "Yes, the winds on Uranus are slower than on Neptune. The top speed on Uranus is 900 kilometres per hour, while on Neptune it reaches about 2,100.",
+   "tr": "Evet, Uranüs'teki rüzgarlar Neptün'e göre daha yavaş. Uranüs'te en yüksek rüzgar hızı saatte 900 kilometre iken, Neptün'de bu hız saatte yaklaşık 2100 kilometreye kadar çıkabiliyor."
+  }
+ },
+ {
+  "chip": "5. Not in the articles",
+  "en": "When will people go there?",
+  "old": {
+   "ok": true,
+   "en": "I don't know.",
+   "tr": "Bilmiyorum"
+  },
+  "new": {
+   "ok": true,
+   "en": "I don't know.",
+   "tr": "Bilmiyorum."
+  }
+ }
+]

@@ -43,6 +43,7 @@ shows what it wrote in the measured run and says so.
 | Visa-Rules-Citation-RAG | source check, keyword search | 432 |
 | Graph-vs-Agentic-RAG | counting over 150 recorded questions | totals of its README |
 | Multilingual-Support-RAG | the checks of an answer | 956 |
+| Then-and-Now-RAG | cutting a text in three ways | 120 cuts of its eight articles |
 | Hybrid-Retrieval-Lab-RAG | the redrawing of the questions | 36 published values |
 | Codebase-QA-RAG | keyword search, list of callers | 5,800 |
 | Company-Risk-Brief-RAG | the check of every number | 2,210 |

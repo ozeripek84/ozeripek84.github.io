@@ -133,6 +133,29 @@ export const scenes = {
     };
   } },
 
+  // Then-and-Now-RAG: the scissors wait for the end of a section, then every piece gets its address
+  scissors: { still: 5.4, fov: 23, look: [0, 1.62, 0], yaw: 0, build(g) {
+    const shade = [C.lilac, C.sky, C.butter, C.mint, C.coral], wide = 1.16;
+    put(g, box(7.4, 0.22, 1.3, C.ink, 0.1), 0, 0.11, -0.1);
+    const parts = shade.map((c, i) => {
+      const f = put(g, group(), 0, 1.22, 0); put(f, slab(wide - 0.05, 1.9, C.white, { d: 0.12, r: 0.05 })); put(f, slab(wide - 0.05, 0.3, c, { d: 0.05, r: 0.05 }), 0, 0.79, 0.09);
+      range(4).forEach((j) => put(f, box([0.82, 0.74, 0.84, 0.5][(i + j) % 4], 0.09, 0.03, C.grey, 0.015), -0.46 + [0.82, 0.74, 0.84, 0.5][(i + j) % 4] / 2, 0.36 - j * 0.3, 0.09));
+      const flag = put(f, group(), 0, 1.02, 0); put(flag, cyl(0.03, 0.42, C.ink), 0, 0.18, 0); put(flag, slab(0.66, 0.3, c, { d: 0.07, r: 0.08 }), 0, 0.46, 0); put(flag, box(0.4, 0.06, 0.03, C.ink, 0.01), 0, 0.46, 0.08);
+      return Object.assign(f, { flag });
+    });
+    const tool = put(g, group()), sides = [-1, 1].map((d) => { const a = put(tool, group()); put(a, box(0.19, 1.5, 0.07, C.grey, 0.05, { metalness: 0.35, roughness: 0.25 }), 0, -0.72, d * 0.045); const h = put(a, ring(0.3, 0.095, C.red), d * -0.24, 0.62, d * 0.045); h.scale.y = 1.25; put(a, box(0.17, 0.42, 0.1, C.red, 0.05), d * -0.05, 0.18, d * 0.045); return a; });
+    const pin = put(tool, cyl(0.09, 0.24, C.ink)); pin.rotation.x = Math.PI / 2;
+    return (t) => {
+      const p = (t / 11) % 1, cut = range(4).map((j) => s(p, 0.13 + j * 0.13, 0.17 + j * 0.13)), back = s(p, 0.93, 1), gap = 0.27;
+      const all = cut.reduce((a, k) => a + k, 0), X = parts.map((_, i) => (i - 2) * wide + gap * (1 - back) * (cut.slice(0, i).reduce((a, k) => a + k, 0) - all / 2));
+      parts.forEach((f, i) => { f.position.x = X[i]; f.position.y = 1.22 + 0.07 * arc(s(p, 0.66 + i * 0.02, 0.76 + i * 0.02)); size(f.flag, pop(s(p, 0.66 + i * 0.02, 0.73 + i * 0.02)) * (1 - s(p, 0.88, 0.92))); });
+      const q = clamp((p - 0.06) / 0.13) + Math.max(0, p - 0.19) / 0.13, j = Math.min(3, Math.max(0, Math.floor(q) - 1)), seam = (i) => (X[i] + X[i + 1]) / 2;
+      const go = q < 1 ? 0 : s(q - Math.floor(q), 0.42, 0.95), to = Math.min(3, j + 1), away = s(p, 0.6, 0.68), dive = q < 1 ? s(q, 0.5, 1) : 1 - 0.9 * arc(go);
+      tool.position.set(lerp(seam(j), seam(to), go) + 2.6 * away, 2.98 - 0.42 * dive + 0.7 * away + 2 * (1 - s(p, 0, 0.06)), 0.42); tool.rotation.z = -0.5 * away;
+      const open = 0.3 - 0.25 * Math.max(...cut.map((_, i) => on(p, 0.125 + i * 0.13, 0.185 + i * 0.13, 0.02))); sides.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * open)); size(tool, 0.8 * (1 - s(p, 0.6, 0.68)) * s(p, 0, 0.03));
+    };
+  } },
+
   // Company-Risk-Brief-RAG: every sentence goes through the scanner; what the reports do not say ends in the bin
   brief: { still: 6.95, fov: 23, look: [0, 1.35, 0], build(g) {
     ['2023', '2024', '2025'].forEach((y, i) => { const b = put(g, group(), -2.75 + [0.06, -0.08, 0.03][i], 0.24 + i * 0.47, 0); b.rotation.y = [0.12, -0.06, 0.08][i]; put(b, box(1.75, 0.45, 1.3, [C.lilac, C.sky, C.cobalt][i], 0.07)); put(b, box(1.66, 0.31, 1.3, C.white, 0.03), 0.07, 0, 0.02); put(b, plate(y, 0.72, 0.29, C.butter, { size: 0.21, d: 0.05, r: 0.06 }), -0.1, 0, 0.7); });

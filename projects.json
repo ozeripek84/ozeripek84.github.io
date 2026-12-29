@@ -368,6 +368,27 @@
     "tech": ["PDF table parsing", "vision model for charts", "Qdrant", "arithmetic in Python"]
   },
   {
+    "repo": "Then-and-Now-RAG",
+    "notebook": "2_old_rag_new_rag.ipynb",
+    "scene": "scissors",
+    "scene_text": "Scissors cut a long document at the end of each section, and every piece gets a label",
+    "problem": "Builds a chatbot the 2023 way and the 2026 way, side by side, and scores both on the same questions.",
+    "group": "search",
+    "headline": {"show": "43 of 46", "text": "questions right with the 2026 bot; the 2023 recipe got 17"},
+    "runs": "cutting the text, with the rules of the project; you can paste your own",
+    "recorded": "the search scores and the answers of the two bots, written by a small open model",
+    "fields": ["genai", "ml"],
+    "measure": "Right answers, of 46 questions",
+    "bars": [
+      {"label": "2023, naive RAG", "value": 17, "of": 46, "show": "17"},
+      {"label": "2024, hybrid RAG", "value": 30, "of": 46, "show": "30"},
+      {"label": "2026, agent with search", "value": 43, "of": 46, "show": "43", "mine": true}
+    ],
+    "note": "In the search alone, the biggest gains came from better chunks (30 to 47 of 80) and a good embedding model from 2024 (68). Nothing newer beat that. The agent wins because it can search again, and it takes about 7 times as long as hybrid RAG.",
+    "model": "The answers were written by qwen3.5:9b, an open model that runs on a free GPU, in all systems. I expect a larger model to raise the scores of all of them, but that was not measured.",
+    "tech": ["chunking", "late interaction", "reranking", "agentic RAG", "grep agent", "bootstrap"]
+  },
+  {
     "repo": "Hybrid-Retrieval-Lab-RAG",
     "notebook": true,
     "scene": "hybrid",

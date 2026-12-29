@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file> cut=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -28,6 +28,11 @@ if (files.law) {
   for (const [text, d, chain] of want.asked) { const p = search(data, text, d)[0]; if (process.env.SHOW && p?.chain !== chain) console.log('  ', text, '->', p?.id); }
   for (const [id, when, ok] of want.valid) if (VALID(data.passages.find((p) => p.id === id), when) !== ok) wrong.push({ id, when, ok });
   report('law', want.days.length + want.valid.length, wrong);
+}
+if (files.cut) { // every article, cut in three ways and five sizes: the same places, and the same share of broken sentences
+  const logic = await import(here('then-and-now/logic.js')), want = read(files.cut), wrong = [];
+  for (const [name, size, way, spans, share] of want.rows) { const text = want.docs[name], got = logic[way](text, size), bad = got.filter(([, b]) => logic.broken(text, b)).length / got.length; if (!same(got, spans) || Math.abs(bad - share) > 1e-9) wrong.push({ name, size, way, pieces: spans.length, got: got.length, share, bad }); }
+  report('cut', want.rows.length, wrong);
 }
 if (files.sql) {
   const { check } = await import(here('text2sql-analyst/logic.js')), data = read(here('text2sql-analyst/data.json')), want = read(files.sql);

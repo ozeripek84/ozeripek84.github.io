@@ -280,6 +280,20 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .hunt .tag { font-size: var(--text-sm); }
 .hunt .is-full > b::after { content: " found them all"; font-weight: 500; }
 
+/* a text cut into pieces: neighbours differ in colour, a piece that ends too early shows the cut */
+.cuts { max-height: 26rem; overflow: auto; overscroll-behavior: contain; display: grid; gap: 4px; padding: var(--space-xs); border-radius: var(--space-sm); background: color-mix(in oklab, var(--color-ink) 7%, transparent); font-size: var(--text-sm); line-height: 1.5; }
+.cut { min-width: 0; padding: var(--space-2xs) var(--space-sm); border-left: 6px solid var(--color-mine); border-radius: var(--radius-tag); background: color-mix(in oklab, var(--color-mine) 14%, var(--color-paper)); overflow-wrap: anywhere; white-space: pre-line; }
+.cut:nth-child(even) { border-color: var(--color-hero-paper); background: color-mix(in oklab, var(--color-hero-paper) 20%, var(--color-paper)); }
+.cut--bad::after { content: ""; display: inline-block; width: 1.4em; height: 0.95em; margin-left: 0.2em; border-left: 4px solid var(--color-lost); vertical-align: -0.15em; }
+.queue__key .cuts__bad::before { width: 4px; border-radius: 0; background: var(--color-lost); }
+.try .talk { order: 1; padding-top: var(--space-lg); border-top: 2px solid color-mix(in oklab, var(--color-ink) 18%, transparent); }
+.talk .try__says { order: 0; min-height: 0; margin-top: var(--space-sm); }
+.talk .talk__line { flex-basis: 100%; font-size: var(--text-lead); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.talk .tag { padding: 0 var(--space-xs); border-radius: var(--radius-tag); background: var(--color-lost); color: var(--color-paper); font-weight: 700; }
+.talk .is-right .tag { background: var(--color-mine); color: var(--color-on-mine); }
+.talk .is-silent .tag { background: color-mix(in oklab, var(--color-ink) 16%, transparent); color: inherit; }
+.talk .chip[aria-pressed="true"] { background: var(--color-ink); color: var(--color-on-ink); }
+
 /* two notes, the old one struck out when it no longer holds */
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 .notes li { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-md); border-radius: var(--space-md); background: var(--color-hero-paper); color: var(--color-mark); }
@@ -392,7 +406,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .try__head { order: -4; }
   .try figure { display: contents; }
   .try__says { order: -3; min-height: 0; }
-  .try__plot, .keys, .spread, .spread__title { order: -2; }
+  .try__plot, .keys, .spread, .spread__title, .cuts, .cuts + .queue__key { order: -2; }
+  .cuts { max-height: 20rem; }
   .try__warn { order: -1; }
   .record { gap: var(--space-lg); }
   .honest { padding-inline: var(--space-lg); }

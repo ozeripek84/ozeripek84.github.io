@@ -44,7 +44,7 @@ def scene(p, up="", lazy=True):
 
 def notebook(p):
     """the executed notebook, which GitHub shows with its charts"""
-    return f'<a class="btn" href="{OWNER}{p["repo"]}/blob/main/walkthrough.ipynb">Notebook<span class="sr"> {escape(p["repo"])}</span></a>' if p.get("notebook") else ""
+    return f'<a class="btn" href="{OWNER}{p["repo"]}/blob/main/{p["notebook"] if isinstance(p["notebook"], str) else "walkthrough.ipynb"}">Notebook<span class="sr"> {escape(p["repo"])}</span></a>' if p.get("notebook") else ""
 
 
 def card(p):
