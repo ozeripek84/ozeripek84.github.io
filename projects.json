@@ -268,6 +268,28 @@
     "tech": ["confidence calibration", "conformal risk control", "Qdrant", "open 4B model"]
   },
   {
+    "repo": "Mission-Control-RAG",
+    "notebook": "mission_control.ipynb",
+    "scene": "mission",
+    "scene_text": "A robot at a row of five doors, Text, SQL, Graph, Agent and Chat, sends each question through one of them; a hostile one bounces off",
+    "problem": "Answers questions about 204 scanned NASA pages, whether the answer is in a sentence, a table, a drawing or two documents at once.",
+    "group": "data",
+    "headline": {"show": "81%", "text": "of 90 exam questions right; a RAG system in the style of 2023 got 36% on the same scans"},
+    "runs": "the counting over 90 questions, and the search for a connection in the knowledge graph",
+    "recorded": "the answers of the five systems, the way each question took and the grades of the judge model, from the measured run",
+    "fields": ["genai"],
+    "measure": "Right answers, of 90 questions (partly right counts half)",
+    "bars": [
+      {"label": "Plain RAG, 2023 style", "value": 35.6, "of": 100, "show": "36%"},
+      {"label": "Hybrid search and reranker", "value": 66.1, "of": 100, "show": "66%"},
+      {"label": "One agent for everything", "value": 83.9, "of": 100, "show": "84%"},
+      {"label": "Router with five doors", "value": 81.1, "of": 100, "show": "81%", "mine": true}
+    ],
+    "note": "One agent for everything did as well as my router; the gap is within chance. The router is about a quarter cheaper. The part that matters most is the check of every answer with a second chance: without it the score falls to 68%. SQL and the graph added nothing measurable, and two goals I had set before the exam were missed.",
+    "model": "The answers were written by qwen3.5:9b, an open model that runs on a free GPU, in all five systems. A larger model would probably raise the scores and might change the order; that was not measured.",
+    "tech": ["OCR", "text-to-SQL", "knowledge graph", "agent with tools", "router", "LLM judge", "LangGraph", "MCP"]
+  },
+  {
     "repo": "Company-Risk-Brief-RAG",
     "scene": "brief",
     "scene_text": "Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin",

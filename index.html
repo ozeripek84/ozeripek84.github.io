@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Özer İpek, AI and GenAI engineer</title>
-<meta name="description" content="AI and GenAI engineer, maker of Vitreno. 16 open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
+<meta name="description" content="AI and GenAI engineer, maker of Vitreno. 17 open projects in retrieval, agents, evaluation and AI automation, each with its measured result, including the ideas that did not win.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Özer İpek, AI and GenAI engineer">
-<meta property="og:description" content="16 open projects, each with its measured result, including the ideas that did not win.">
+<meta property="og:description" content="17 open projects, each with its measured result, including the ideas that did not win.">
 <meta property="og:url" content="https://ozeripek84.github.io/">
 <link rel="canonical" href="https://ozeripek84.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5c10697c">
+<link rel="stylesheet" href="style.css?v=26492f05">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -123,7 +123,7 @@
 </section>
 <section class="shelves container" id="rag">
   <h2>Live RAG</h2>
-  <p class="lead">16 assistants that answer from documents, each measured. Rules and search run on your device; what a language model wrote is a recording and says so. In 2 of them my own idea did not win, and I say why.</p>
+  <p class="lead">17 assistants that answer from documents, each measured. Rules and search run on your device; what a language model wrote is a recording and says so. In 2 of them my own idea did not win, and I say why.</p>
   <p class="lead">The answers come from small, free models that run on an ordinary computer, so the scores show what a method gets out of a weak model. With the same passages, going from 0.5 to 4 billion parameters raised exact answers from 4.7% to 26.4%. I expect more from a strong hosted model; I have not measured one.</p>
     <section class="group group--trust" aria-labelledby="g-trust">
       <h3 id="g-trust">Answers you can trust</h3>
@@ -220,8 +220,17 @@
     </section>
     <section class="group group--data" aria-labelledby="g-data">
       <h3 id="g-data">Reports and databases</h3>
-      <p>Figures from annual reports, risk sections and SQL tables.</p>
-      <div class="cards cards--3">
+      <p>Figures from annual reports, risk sections, scanned pages and SQL tables.</p>
+      <div class="cards cards--4">
+      <article class="card">
+        <div class="scene" data-scene="mission" role="img" aria-label="A robot at a row of five doors, Text, SQL, Graph, Agent and Chat, sends each question through one of them; a hostile one bounces off"><img src="posters/mission.webp" alt="" width="1200" height="640" loading="lazy"></div>
+        <div class="card__text">
+          <h4>Mission-<wbr>Control-<wbr>RAG</h4>
+          <p>Answers questions about 204 scanned NASA pages, whether the answer is in a sentence, a table, a drawing or two documents at once.</p>
+        </div>
+        <p class="headline"><strong>81%</strong> of 90 exam questions right; a RAG system in the style of 2023 got 36% on the same scans</p>
+        <div class="actions"><a class="btn btn--primary" href="live/mission-control/">Try it live<span class="sr"> Mission-Control-RAG</span></a><a class="btn" href="https://github.com/ozeripek84/Mission-Control-RAG/blob/main/mission_control.ipynb">Notebook<span class="sr"> Mission-Control-RAG</span></a><a class="btn" href="https://github.com/ozeripek84/Mission-Control-RAG">GitHub<span class="sr"> Mission-Control-RAG</span></a></div>
+      </article>
       <article class="card">
         <div class="scene" data-scene="brief" role="img" aria-label="Sentences fly from a stack of yearly reports through a scanner; the supported ones land on a page, the others drop into a bin"><img src="posters/brief.webp" alt="" width="1200" height="640" loading="lazy"></div>
         <div class="card__text">

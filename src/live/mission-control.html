@@ -1,0 +1,28 @@
+      <div class="try__head">
+        <h2>Which door does a question take?</h2>
+        <p>Five typed NASA press kits from the seventies, 204 scanned pages. A guard reads every question and sends it to the text, the tables, the graph or the agent. Pick one of the 90 exam questions and follow it.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Exam questions">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Where the answer is <select name="way"><option value="">anywhere</option><option value="docs">in one passage</option><option value="sql">in a table</option><option value="graph">in two documents</option><option value="agent">in several steps</option><option value="none">nowhere</option><option value="direct">no document needed</option></select></label>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="squares__won">Router right, plain RAG not</span> <span class="queue__on">Both right</span> <span class="squares__gone">Only plain RAG right</span> <span class="queue__off">Neither</span></p>
+        <div class="actions"><button class="chip" type="button" data-do="-1">Previous question</button><button class="chip" type="button" data-do="1">Next question</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The questions are loading.</p>
+        <ol class="hunt route"></ol>
+        <p class="hunt__answer"></p>
+        <p class="measure__title">Five systems, the same question</p>
+        <ul class="hunt both"></ul>
+        <p class="measure__title among"></p>
+        <ul class="bars shares"></ul>
+      </figure>
+      <div class="talk talk--wide">
+        <h3>Ask the graph yourself</h3>
+        <p>A small model read the names and links from the scanned pages, so some are wrong: it even found the James Webb telescope in a paper from 1973. Choose two names; your browser finds what connects them.</p>
+        <div class="try__pair"><label>From <select name="from"></select></label><label>To <select name="to"></select></label></div>
+        <p class="try__says linked" role="status"></p>
+        <ul class="hunt chain"></ul>
+      </div>

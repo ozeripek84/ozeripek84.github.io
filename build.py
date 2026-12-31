@@ -12,7 +12,7 @@ FIELDS = {"genai": "GenAI / RAG", "ml": "RAG evaluation", "automation": "AI auto
 GROUPS = {  # the headings of the RAG section
     "trust": ("Answers you can trust", "They quote the page, know the date, keep secrets and stay silent when unsure."),
     "search": ("Finding the right page", "Across languages, across code, and across facts that hang together."),
-    "data": ("Reports and databases", "Figures from annual reports, risk sections and SQL tables."),
+    "data": ("Reports and databases", "Figures from annual reports, risk sections, scanned pages and SQL tables."),
     "agents": ("Agents and running systems", "They plan, remember, stay up when a part fails, and get graded."),
 }
 

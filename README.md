@@ -48,6 +48,7 @@ shows what it wrote in the measured run and says so.
 | Codebase-QA-RAG | keyword search, list of callers | 5,800 |
 | Company-Risk-Brief-RAG | the check of every number | 2,210 |
 | Financial-Reports-Multimodal-RAG | the calculator | 1,070 |
+| Mission-Control-RAG | the shared neighbours and the shortest way in its knowledge graph | 1,500 pairs of names |
 | Text2SQL-Analyst-RAG | the guard with its allowlist | 546 |
 | Production-API-RAG | queue, pause, limit and cache, around a pretended model | 3,600, and 43 measured values |
 | Defence-Research-Agentic-RAG | the planner | 1,008 |

@@ -474,6 +474,28 @@ export const scenes = {
     };
   } },
 
+  // Mission-Control-RAG: the guard looks at every question and sends it through one of five doors; a hostile one bounces off
+  mission: { still: 1.32, fov: 25, look: [0, 1.62, 0], yaw: 0, build(g) {
+    const names = ['Text', 'SQL', 'Graph', 'Agent', 'Chat'], tone = [C.coral, C.sky, C.mint, C.butter, C.white], X = names.map((_, i) => (i - 2) * 1.62), order = [1, 2, -1, 3, 0, 4];
+    put(g, box(8.6, 0.16, 3.6, C.white, 0.08), 0, 0.02, 0.2); put(g, box(8.5, 0.72, 1.3, C.lilac, 0.12), 0, 0.4, -0.95);
+    const doors = names.map((n, i) => {
+      const d = put(g, group(), X[i], 0.74, -0.95 + 0.06 * Math.abs(i - 2)); d.rotation.y = -0.09 * (i - 2);
+      put(d, box(1.4, 2.1, 0.5, tone[i], 0.2), 0, 1.05, 0); const hole = put(d, slab(0.86, 1.2, C.ink, { d: 0.06, r: 0.42 }), 0, 0.72, 0.25);
+      const glow = put(d, slab(0.86, 1.2, C.butter, { d: 0.06, r: 0.42, emissive: 0xffc21f, emissiveIntensity: 0.55 }), 0, 0.72, 0.27);
+      const sign = put(d, plate(n, 1.2, 0.46, C.white, { size: 0.29, d: 0.1 }), 0, 1.72, 0.32); return Object.assign(d, { hole, glow, sign });
+    });
+    const bot = robot(C.cobalt); put(g, bot.g, 0, 0.1, 0.95); bot.g.scale.setScalar(0.72);
+    const good = put(g, ball(0.25, C.cobalt, { roughness: 0.2 })), bad = put(g, plate('DROP', 0.98, 0.5, C.red, { fg: '#fff', size: 0.29, d: 0.22 }));
+    return (t) => {
+      const u = (t / 2.1) % order.length, i = Math.floor(u), k = u - i, to = order[i], stop = to < 0, m = stop ? bad : good, came = s(k, 0, 0.3), go = clamp((k - 0.42) / 0.34), aim = s(k, 0.26, 0.42) * (1 - s(k, 0.86, 1));
+      const from = [lerp(-4.6, -1.05, came), 0.36, 1.75]; size(good, stop ? 0 : s(k, 0, 0.06) * (1 - s(k, 0.72, 0.78))); size(bad, stop ? s(k, 0, 0.06) * (1 - s(k, 0.84, 0.92)) : 0);
+      if (stop) { m.position.set(lerp(from[0], -4.4, go), 0.5 + 1.5 * arc(go), 1.75); m.rotation.z = 3 * go; } else { m.position.set(lerp(from[0], X[to], go), 0.36 + 1.05 * go + 1.05 * arc(go), lerp(1.75, -0.6, go)); m.rotation.set(0, 0, -came * 9); }
+      const turn = stop ? -0.75 : clamp(X[to] / 3.3); bot.head.rotation.y = lerp(-0.7 * on(k, 0.02, 0.4, 0.1), turn, aim); bot.body.rotation.y = 0.3 * turn * aim; bot.blink(t);
+      bot.arms.forEach((a) => { const mine = stop || (X[to] === 0 ? a.side > 0 : Math.sign(X[to]) === a.side); a.rotation.z = a.side * (0.12 + (mine ? 1.75 : 0.1) * aim); });
+      doors.forEach((d, j) => { const h = j === to ? on(k, 0.68, 1, 0.08) : 0; size(d.glow, h); d.scale.setScalar(1 + 0.06 * arc(clamp((k - 0.7) / 0.22)) * (j === to)); });
+    };
+  } },
+
   // for a record without a scene of its own: its two results as jars of marbles
   jars: { still: 3, build(g, bars) {
     const list = (bars?.length ? bars : [{ v: 0.3 }, { v: 0.8, mine: true }]).slice(0, 3), all = [];

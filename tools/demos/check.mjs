@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file> cut=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file> cut=<file> mission=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -113,5 +113,9 @@ if (files.api) { // the guards against Python, and the whole simulation against 
     if (m.seconds_for_all) { n++; if (Math.abs(s.now - m.seconds_for_all) > 0.15 * m.seconds_for_all) off.push({ name, measured: m.seconds_for_all, got: s.now }); }
   }
   report('api simulation against the measured service', n, off);
+}
+if (files.mission) {
+  const { graph } = await import(here('mission-control/logic.js')), net = graph(read(here('mission-control/data.json'))), want = read(files.mission);
+  report('mission', want.length, want.map(([a, b, both, way]) => ({ a, b, both, way, got: [net.shared(a, b), net.way(a, b)] })).filter((r) => !same(r.got, [r.both, r.way])));
 }
 process.exit(bad ? 1 : 0);
