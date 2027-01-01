@@ -194,10 +194,31 @@
     "tech": ["LangGraph", "multi-agent", "parallel workers", "structured output", "source checks", "conflicting sources"]
   },
   {
+    "repo": "PR-Review-Agent",
+    "notebook": true,
+    "scene": "review",
+    "scene_text": "A magnifying glass finds something on a page of code, a machine runs it, and only when its red lamp lights up does a comment appear",
+    "problem": "Reads a change in code and comments only if it can show the bug with a test that fails. A person reads every comment before it is posted.",
+    "group": "agentic",
+    "headline": {"show": "3", "text": "wrong comments on 40 pull requests, against 17 from a plain prompt; the plain prompt found more bugs, 16 against 12"},
+    "runs": "your own search for the bug, and the counting over 40 pull requests",
+    "recorded": "the comments, tests and dropped suspicions of three reviewers, from the measured runs",
+    "fields": ["genai", "automation"],
+    "measure": "Comments that are true",
+    "bars": [
+      {"label": "The same agent without proof", "value": 44, "of": 100, "show": "44%"},
+      {"label": "One prompt with the whole change", "value": 48, "of": 100, "show": "48%"},
+      {"label": "The agent that has to prove it", "value": 80, "of": 100, "show": "80%", "mine": true}
+    ],
+    "note": "The proof does not make the model see more, it keeps it from talking nonsense. In three repeats with more chance it found 8, 9 and 11 bugs of 20 with 3 or 4 wrong comments; the plain prompt found 8, 14 and 15 with 18 to 22 wrong ones. A review takes more than three minutes in place of half a minute. My first version was too shy, so I repaired it and measured it on a second exam.",
+    "model": "All reviewers use qwen3.5:9b, an open model that runs on a free machine without a graphics card. A larger model was not measured. The code and the bugs are invented.",
+    "tech": ["LangGraph", "code review", "sandbox", "test generation", "human approval", "GitHub Actions"]
+  },
+  {
     "repo": "Enterprise-Document-Intelligence",
     "notebook": true,
-    "scene": "desk",
-    "scene_text": "A robot at a desk compares an invoice with the contract beside it, and a wrong price gets a red stamp",
+    "scene": "invoices",
+    "scene_text": "Invoices ride through a gate that holds the contract; a wrong one gets a red cross and lands on the tray for a person",
     "problem": "Reads contracts, amendments and invoices, and says of every invoice whether it matches what was agreed on that day.",
     "group": "agentic",
     "headline": {"show": "40 of 40", "text": "invoices judged right in the exam; the same model with all papers in one prompt got 22"},

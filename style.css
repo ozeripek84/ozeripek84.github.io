@@ -334,6 +334,18 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 .lines li { padding: 2px var(--space-sm); border-left: 4px solid color-mix(in oklab, var(--color-ink) 20%, transparent); overflow-wrap: anywhere; }
 .lines[hidden] { display: none; }
 .lines .is-bad { border-color: var(--color-lost); font-weight: 700; }
+.lines--code { max-width: 100%; }
+.lines--code button { display: block; width: 100%; min-height: 32px; padding: var(--space-2xs) var(--space-sm); border: 0; border-left: 4px solid color-mix(in oklab, var(--color-ink) 20%, transparent); background: color-mix(in oklab, var(--color-ink) 5%, transparent); color: inherit; font: inherit; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
+.lines--code button:hover { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.lines--code button i { display: inline-block; min-width: 2.2em; font-style: normal; opacity: 0.75; }
+.lines--code button i + i { min-width: 1.4em; }
+.lines--code .is-bug { border-color: var(--color-lost); background: color-mix(in oklab, var(--color-lost) 16%, transparent); font-weight: 700; }
+.lines--code .is-guess { border-color: var(--color-ink); text-decoration: underline; }
+.lines__file { margin: var(--space-xs) 0 0; font-weight: 700; }
+.lines pre { margin: 0; padding: var(--space-2xs) var(--space-sm); border-left: 4px solid color-mix(in oklab, var(--color-ink) 20%, transparent); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fix pre { border-color: var(--color-mine); }
+.after { display: grid; gap: var(--space-sm); }
+.after[hidden], .fix[hidden] { display: none; }
 .seen { display: grid; gap: var(--space-sm); min-width: 0; }
 .seen[hidden] { display: none; }
 .verdict { min-height: 3em; font-size: var(--text-lead); font-weight: 700; line-height: 1.35; }

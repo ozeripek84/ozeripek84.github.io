@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR-Review-Agent, live demo by Özer İpek</title>
+<meta name="description" content="Reads a change in code and comments only if it can show the bug with a test that fails. A person reads every comment before it is posted. Try it in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PR-Review-Agent, live demo by Özer İpek">
+<meta property="og:description" content="Reads a change in code and comments only if it can show the bug with a test that fails. A person reads every comment before it is posted.">
+<meta property="og:url" content="https://ozeripek84.github.io/live/pr-review/">
+<link rel="canonical" href="https://ozeripek84.github.io/live/pr-review/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=4cdff3d6">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="group--agentic top">
+  <nav class="nav container" aria-label="Page">
+    <a class="nav__name" href="../../">Özer İpek</a>
+    <a href="../../#models">Live ML models</a>
+    <a href="../../#agentic">Agentic AI</a>
+    <a href="../../#rag">Live RAG</a>
+    <a href="../../#contact">Contact</a>
+    <button class="pause" type="button" hidden>Pause motion</button>
+  </nav>
+  <div class="top__head container">
+    <div>
+      <h1>PR-<wbr>Review-<wbr>Agent</h1>
+      <p class="lead">Reads a change in code and comments only if it can show the bug with a test that fails. A person reads every comment before it is posted.</p>
+      
+      <div class="actions"><a class="btn" href="https://github.com/ozeripek84/PR-Review-Agent">Code on GitHub</a><a class="btn" href="https://github.com/ozeripek84/PR-Review-Agent/blob/main/walkthrough.ipynb">Notebook<span class="sr"> PR-Review-Agent</span></a></div>
+    </div>
+    <div class="scene" data-scene="review" role="img" aria-label="A magnifying glass finds something on a page of code, a machine runs it, and only when its red lamp lights up does a comment appear"><img src="../../posters/review.webp" alt="" width="1200" height="640"></div>
+  </div>
+</header>
+<main class="group--agentic">
+<div class="stage container">
+    <article class="try" id="demo">
+      <div class="try__head">
+        <h2>Find the bug before the agent</h2>
+        <p>Every pull request below exists twice: once right, and once with one bug. You see one of the two and nobody tells you which. Click the wrong line, or say that the change is fine. Then see what three reviewers wrote.</p>
+        <div class="try__days" role="group" aria-label="Pull requests to try"></div>
+      </div>
+      <form aria-label="Exam pull requests">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Pull request <select name="pr"></select></label>
+        <p class="sum score" role="status"></p>
+        <div class="actions"><button class="chip" type="button" data-do="fine">This change is fine</button><button class="chip" type="button" data-do="show">Show the answer</button><button class="chip" type="button" data-do="twin">See the other twin</button><button class="chip" type="button" data-do="next">Next pull request</button></div>
+      </form>
+      <figure>
+        <p class="try__says"></p>
+        <p class="promise"></p>
+        <div class="lines lines--code" role="group" aria-label="The changed code. Press a line to say that the bug is there"></div>
+        <p class="measure__title told" role="status"></p>
+        <div class="after" hidden>
+          <div class="lines fix"><p class="lines__file">The right version has here</p><pre></pre></div>
+          <p class="measure__title">The agent that has to prove it</p>
+          <ul class="hunt mine"></ul>
+          <p class="measure__title">The same model without proof</p>
+          <ul class="hunt both"></ul>
+        </div>
+        <p class="measure__title">All 20 pull requests, 40 versions</p>
+        <ul class="bars shares"></ul>
+      </figure>
+    </article>
+    <dl class="honest">
+      <div><dt>Runs in your browser</dt><dd>your own search for the bug, and the counting over 40 pull requests.</dd></div>
+      <div><dt>Recorded earlier</dt><dd>the comments, tests and dropped suspicions of three reviewers, from the measured runs.</dd></div>
+    </dl>
+</div>
+<section class="result">
+  <div class="container">
+    <h2>What I measured</h2>
+    <div class="measure">
+            <p class="measure__title">Comments that are true</p>
+      <ul class="bars">
+        <li><span>The same agent without proof</span><span class="value">44%</span><span class="bar" style="--v:0.4400"></span></li>
+        <li><span>One prompt with the whole change</span><span class="value">48%</span><span class="bar" style="--v:0.4800"></span></li>
+        <li class="mine"><span>The agent that has to prove it</span><span class="value">80%</span><span class="bar" style="--v:0.8000"></span></li>
+      </ul>
+      <p>The proof does not make the model see more, it keeps it from talking nonsense. In three repeats with more chance it found 8, 9 and 11 bugs of 20 with 3 or 4 wrong comments; the plain prompt found 8, 14 and 15 with 18 to 22 wrong ones. A review takes more than three minutes in place of half a minute. My first version was too shy, so I repaired it and measured it on a second exam.</p>
+      <p class="measure__title">The model is small, on purpose</p>
+      <p>All reviewers use qwen3.5:9b, an open model that runs on a free machine without a graphics card. A larger model was not measured. The code and the bugs are invented.</p>
+      <p class="tech">Built with LangGraph, code review, sandbox, test generation, human approval, GitHub Actions.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/ozeripek84/PR-Review-Agent">Read the code and the full results</a><a class="btn" href="https://github.com/ozeripek84/PR-Review-Agent/blob/main/walkthrough.ipynb">Notebook<span class="sr"> PR-Review-Agent</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="more container" aria-labelledby="more">
+  <h2 id="more">More to try</h2>
+  <div class="more__list">
+    <a class="more__link group--agentic" href="../customer-support/"><img src="../../posters/support.webp" alt="" width="1200" height="640" loading="lazy"><b>Customer-<wbr>Support-<wbr>Agent</b></a>
+    <a class="more__link group--agentic" href="../multi-agent-deep/"><img src="../../posters/team.webp" alt="" width="1200" height="640" loading="lazy"><b>Multi-<wbr>Agent-<wbr>Deep-<wbr>Research</b></a>
+    <a class="more__link group--agentic" href="../enterprise-document/"><img src="../../posters/invoices.webp" alt="" width="1200" height="640" loading="lazy"><b>Enterprise-<wbr>Document-<wbr>Intelligence</b></a>
+    <a class="more__link group--agentic" href="../ai-incident-triage/"><img src="../../posters/triage.webp" alt="" width="1200" height="640" loading="lazy"><b>AI-<wbr>Incident-<wbr>Triage-<wbr>Agent</b></a>
+  </div>
+</nav>
+<footer class="foot container"><small>Independent work on public or invented data, not on systems or data of an employer. This page sets no cookies and tracks nobody.</small></footer>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('../../js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
+}
+import('./demo.js').catch((e) => { document.querySelector('.try__says').textContent = 'This demo could not be loaded.'; console.error(e); });
+</script>
+</body>
+</html>
