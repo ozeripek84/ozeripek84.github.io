@@ -194,6 +194,26 @@
     "tech": ["LangGraph", "multi-agent", "parallel workers", "structured output", "source checks", "conflicting sources"]
   },
   {
+    "repo": "Enterprise-Document-Intelligence",
+    "notebook": true,
+    "scene": "desk",
+    "scene_text": "A robot at a desk compares an invoice with the contract beside it, and a wrong price gets a red stamp",
+    "problem": "Reads contracts, amendments and invoices, and says of every invoice whether it matches what was agreed on that day.",
+    "group": "agentic",
+    "headline": {"show": "40 of 40", "text": "invoices judged right in the exam; the same model with all papers in one prompt got 22"},
+    "runs": "the audit of an invoice that you change yourself",
+    "recorded": "what the two systems said about the 40 invoices, from the measured runs",
+    "fields": ["genai", "automation"],
+    "measure": "Invoices judged right, of 40",
+    "bars": [
+      {"label": "One prompt with all papers", "value": 22, "of": 40, "show": "22"},
+      {"label": "The desk", "value": 40, "of": 40, "show": "40", "mine": true}
+    ],
+    "note": "One clean run is not a promise: in three repeats with more chance the desk got 39, 31 and 37, the one prompt 15, 18 and 16. In all four runs the desk let no wrong invoice pass. My first version held back too many right invoices, so I repaired it and measured it on a second exam with eight new suppliers.",
+    "model": "Both systems use qwen3.5:4b, an open model that runs on a free machine without a graphics card. A larger model was not measured. All companies are invented.",
+    "tech": ["document extraction", "structured output", "contract versions", "invoice audit", "human approval", "PDF"]
+  },
+  {
     "repo": "AI-Incident-Triage-Agent",
     "notebook": true,
     "scene": "triage",

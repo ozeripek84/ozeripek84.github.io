@@ -466,6 +466,9 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
   .btn { padding: var(--space-xs) var(--space-lg); white-space: normal; text-align: center; justify-content: center; }
   .try { gap: var(--space-lg); }
   .try form { gap: var(--space-sm); }
+  .agreed li { grid-template-columns: 1fr auto; row-gap: 0; }
+  .agreed small { order: -1; grid-column: 2; grid-row: 1; }
+  .agreed span { grid-column: 1 / -1; }
 }
 @media (max-width: 23rem) {
   .people { grid-template-columns: minmax(0, 1fr); }

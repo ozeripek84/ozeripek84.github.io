@@ -2,11 +2,11 @@
 import { $, chips, el, form, load, many, ready, says, steps } from '../../js/demo.js';
 
 const { rows, systems } = await load(import.meta.url), pick = form.elements.pr, code = $('.lines'), after = $('.after');
-const LABEL = { proof: 'Agent that has to prove it', no_proof: 'Same suspicions, no proof', one_prompt: 'One prompt with the whole diff' };
+const LABEL = { proof: 'Agent that has to prove it', no_proof: 'Same agent without proof', one_prompt: 'One prompt with the whole diff' };
 // which twin comes first is fixed by chance, so that the list gives nothing away
 const FIRST = rows.map((_, i) => ((i * 7919 + 13) % 17) % 2);
 const at = (title) => rows.findIndex((r) => r.title.startsWith(title));
-chips([['Remember who took it', at('Remember')], ['Leap year', at('Is it a leap')], ['Urgent stops', at('Put urgent')], ['Discount codes', at('Discount')], ['Grams or kilograms', at('Weights')]], (i) => show(i, FIRST[i]));
+chips([['Running total', at('Running')], ['Two holidays', at('Do two')], ['A parcel comes back', at('All places')], ['Share the bill', at('Split a bill')], ['Copy of a store room', at('Copy')]], (i) => show(i, FIRST[i]));
 pick.append(...rows.map((r, i) => new Option(r.title, i)));
 
 const score = new Map();
@@ -53,5 +53,5 @@ $('.shares').append(...systems.map((s, i) => {
   const bar = (v) => { const b = el('span', 'bar'); b.style.setProperty('--v', v / all); return b; };
   return el('li', i ? '' : 'mine', el('span', '', `${LABEL[s]}: silent on the right version`), el('span', 'value', `${quiet} of ${all}`), bar(quiet), el('span', '', 'found the bug'), el('span', 'value', `${found} of ${all}`), bar(found));
 }));
-tell(); show(at('Remember'), 1);
-ready(() => { const i = at('Is it a leap'); steps([[() => show(i, 1), 3200], [() => answer(''), 4600], [() => show(i, 0), 2400], [() => answer(''), 4200]]); });
+tell(); show(at('Do two'), 1);
+ready(() => { const i = at('Running'); steps([[() => show(i, 1), 3200], [() => answer(''), 4600], [() => show(i, 0), 2400], [() => answer(''), 4200]]); });

@@ -1,4 +1,4 @@
-"""Data for the PR-Review-Agent demo: the 20 pull requests in both versions, where the bug is, and what three reviewers wrote.
+"""Data for the PR-Review-Agent demo: the 20 pull requests of the second exam in both versions, where the bug is, and what three reviewers wrote.
 
     uv run --project <clone of PR-Review-Agent> python tools/demos/pr-review.py <clone>
 
@@ -12,12 +12,12 @@ from pathlib import Path
 clone = Path(sys.argv[1])
 sys.path.insert(0, str(clone / "evals"))
 from build import build  # noqa: E402
-from prs import TEST  # noqa: E402
+from prs2 import TEST2  # noqa: E402
 
 from pr_review.change import changed_functions  # noqa: E402
 
 SYSTEMS = ["proof", "no_proof", "one_prompt"]
-runs = [{(r["id"], r["buggy"]): r for r in json.loads((clone / f"evals/results/test/{s}__0.json").read_text())["rows"]} for s in SYSTEMS]
+runs = [{(r["id"], r["buggy"]): r for r in json.loads((clone / f"evals/results/exam2/{s}__0.json").read_text())["rows"]} for s in SYSTEMS]
 
 
 def told(r):
@@ -27,7 +27,7 @@ def told(r):
 
 
 rows = []
-for pr in TEST:
+for pr in TEST2:
     twins = []
     for buggy in (False, True):
         with tempfile.TemporaryDirectory() as folder:

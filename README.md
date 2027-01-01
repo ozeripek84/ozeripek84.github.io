@@ -39,6 +39,7 @@ shows what it wrote in the measured run and says so.
 | Wind-Turbine-Early-Fault-ML | a small model of one bearing, 60 trees, on invented weather | in the project's own test |
 | Customer-Support-Agent | the refund rule, your yes or no | 4,968 decisions |
 | Multi-Agent-Deep-Research | the check of a finding | 1,242 findings |
+| Enterprise-Document-Intelligence | the audit of an invoice | 1,640 invoices |
 | AI-Incident-Triage-Agent | the check of a diagnosis | 10,120 diagnoses |
 | Secure-Access-RAG | access rule, search, filters | 1,295 results |
 | Calibrated-Clinical-Evidence-RAG | the threshold on 201 recorded answers | counted from its result file |
