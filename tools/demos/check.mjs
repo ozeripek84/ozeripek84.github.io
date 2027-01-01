@@ -1,4 +1,4 @@
-// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file> cut=<file> mission=<file>
+// Compares the browser versions with the answers of the Python projects: node tools/demos/check.mjs access=<file> law=<file> sql=<file> visa=<file> lab=yes lang=<file> code=<file> gate=<file> memory=<file> finance=<file> brief=<file> agent=<file> api=<file> cut=<file> mission=<file> support=<file> triage=<file> desk=<file> research=<file>
 import { readFileSync } from 'fs';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8')), here = (f) => new URL(`../../live/${f}`, import.meta.url), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const files = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -28,6 +28,22 @@ if (files.law) {
   for (const [text, d, chain] of want.asked) { const p = search(data, text, d)[0]; if (process.env.SHOW && p?.chain !== chain) console.log('  ', text, '->', p?.id); }
   for (const [id, when, ok] of want.valid) if (VALID(data.passages.find((p) => p.id === id), when) !== ok) wrong.push({ id, when, ok });
   report('law', want.days.length + want.valid.length, wrong);
+}
+if (files.support) { // the refund rule: every customer, every order, 46 days
+  const { decide, plus } = await import(here('customer-support/logic.js')), data = read(here('customer-support/data.json')), want = read(files.support);
+  report('support', want.length, want.map(([day, who, order, verdict]) => ({ day, who, order, verdict, got: decide(data, who, order, plus(data.today, day)) })).filter((r) => r.got !== r.verdict));
+}
+if (files.triage) { // every incident, every service and every cause, with one service open and with all of them
+  const { problem } = await import(here('ai-incident-triage/logic.js')), { rows, calls } = read(here('ai-incident-triage/data.json')), want = read(files.triage);
+  report('triage', want.length, want.map(([n, seen, s, cause, verdict]) => ({ n, seen, s, cause, verdict, got: problem(rows[n].shop, seen === 'all' ? Object.keys(calls) : [s], s, cause) })).filter((r) => r.got !== r.verdict));
+}
+if (files.desk) { // every invoice, and forty changed copies of each
+  const { audit } = await import(here('enterprise-document/logic.js')), data = read(here('enterprise-document/data.json')), want = read(files.desk);
+  report('desk', want.length, want.map(([n, bill, faults]) => ({ n, faults, got: audit(data, bill, data.bills[n].file).map((f) => [f.fault, f.text, f.file]) })).filter((r) => !same(r.got, r.faults)));
+}
+if (files.research) { // every recorded finding, and sentences of the library that were spoiled by chance
+  const { problem } = await import(here('multi-agent-deep/logic.js')), { docs } = read(here('multi-agent-deep/data.json')), want = read(files.research);
+  report('research', want.length, want.map(([finding, verdict]) => ({ finding, verdict, got: problem(docs, finding) })).filter((r) => r.got !== r.verdict));
 }
 if (files.cut) { // every article, cut in three ways and five sizes: the same places, and the same share of broken sentences
   const logic = await import(here('then-and-now/logic.js')), want = read(files.cut), wrong = [];

@@ -1,5 +1,5 @@
 // One machine per project. Each builder fills a group and returns update(seconds); nothing is random, so a frame can be repeated.
-import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, tube } from './kit.js';
+import { C, T, arc, ball, box, bubble, check, clamp, cross, curve, cyl, face, glass, group, lerp, mat, mesh, on, page, plate, pop, put, range, ring, robot, s, size, slab, text, tube } from './kit.js';
 import { credit, fraud, insure, scout, law, power, sepsis, turbine } from './shared.js';
 
 const belt = (g, w, y = 0.62, d = 1.15, color = C.ink) => {
@@ -493,6 +493,105 @@ export const scenes = {
       const turn = stop ? -0.75 : clamp(X[to] / 3.3); bot.head.rotation.y = lerp(-0.7 * on(k, 0.02, 0.4, 0.1), turn, aim); bot.body.rotation.y = 0.3 * turn * aim; bot.blink(t);
       bot.arms.forEach((a) => { const mine = stop || (X[to] === 0 ? a.side > 0 : Math.sign(X[to]) === a.side); a.rotation.z = a.side * (0.12 + (mine ? 1.75 : 0.1) * aim); });
       doors.forEach((d, j) => { const h = j === to ? on(k, 0.68, 1, 0.08) : 0; size(d.glow, h); d.scale.setScalar(1 + 0.06 * arc(clamp((k - 0.7) / 0.22)) * (j === to)); });
+    };
+  } },
+
+  // Customer-Support-Agent: questions are answered at once; a coin has to stop at the gate until a person presses the button
+  support: { still: 6.2, fov: 23.5, look: [0, 1.38, 0], yaw: -0.1, build(g) {
+    put(g, box(7.6, 0.5, 1.5, C.white, 0.14), 0, 0.25, 0.1); put(g, box(7.2, 0.1, 0.9, C.ink, 0.05), 0, 0.54, 0.1);
+    const rolls = range(13).map((i) => { const r = put(g, cyl(0.1, 0.86, C.grey), -3.3 + i * 0.55, 0.58, 0.1); r.rotation.x = Math.PI / 2; return r; });
+    const bot = robot(C.cobalt); put(g, bot.g, -2.45, 0.1, -1.35); bot.g.scale.setScalar(1.12);
+    const ask = put(g, bubble('?', 1.05, 0.8, C.white, { size: 0.52 }), -3.35, 3.05, 0.1), pay = put(g, bubble('£', 1.05, 0.8, C.butter, { size: 0.5 }), -3.35, 3.05, 0.1);
+    const note = put(g, page(0.95, 1.2, { lines: 5, mark: 2 })), tick = put(note, check(0.42), 0.36, -0.42, 0.14);
+    put(g, box(0.3, 2.6, 0.3, C.lilac, 0.1), 0.55, 1.3, -0.75);
+    put(g, box(0.34, 0.26, 1.3, C.lilac, 0.1), 0.55, 2.55, -0.25); const bar = put(g, box(0.22, 1.2, 0.95, C.coral, 0.09), 0.55, 1.24, 0.1);
+    const lamps = [C.butter, C.mint].map((c) => put(g, ball(0.24, c, { emissive: c, emissiveIntensity: 0.55 }), 0.55, 2.88, 0.1));
+    const desk = put(g, group(), 2.1, 0, 1.5); put(desk, box(1.5, 0.5, 1, C.ink, 0.14), 0, 0.25, 0); const knob = put(desk, cyl(0.34, 0.2, C.mint), 0, 0.6, 0);
+    const hand = put(g, group()); put(hand, cyl(0.2, 1.5, C.cobalt, 0.24), 0, 1.25, 0); put(hand, cyl(0.26, 0.2, C.white), 0, 0.48, 0); put(hand, ball(0.27, 0xffc9a6), 0, 0.24, 0); const tip = put(hand, cyl(0.09, 0.34, 0xffc9a6), 0, 0.02, 0.06); tip.castShadow = false;
+    const coin = group(); g.add(coin); const disc = put(coin, cyl(0.4, 0.14, C.butter)); disc.rotation.x = Math.PI / 2; for (const z of [0.075, -0.075]) { const f = put(coin, face(0.6, 0.6, text('£', 0.44)), 0, 0, z); if (z < 0) f.rotation.y = Math.PI; }
+    put(g, box(1.1, 0.14, 1.1, C.mint, 0.06), 3.35, 0.62, 0.1); const sides = [[0, 0.52], [0, -0.52]].map(([x, z]) => put(g, box(1.1, 0.72, 0.1, C.mint, 0.05), 3.35 + x, 0.94, 0.1 + z)); sides.push(put(g, box(0.1, 0.72, 1.1, C.mint, 0.05), 3.86, 0.94, 0.1));
+    return (t) => {
+      const u = t % 9, q = on(u, 0.2, 2.9, 0.25), r = on(u, 3.1, 8.5, 0.25);
+      size(ask, pop(s(u, 0.2, 0.55)) * (1 - s(u, 2.4, 2.7))); size(pay, pop(s(u, 3.1, 3.45)) * (1 - s(u, 4.2, 4.5)));
+      const give = s(u, 1, 1.9); note.position.set(lerp(-2.2, -1.1, give), lerp(1.4, 1.75, give) + 0.5 * arc(give), lerp(-0.6, 0.9, give)); note.rotation.y = 0.12; size(note, pop(s(u, 0.95, 1.3)) * (1 - s(u, 2.7, 2.95))); size(tick, pop(s(u, 1.85, 2.15)));
+      const a = s(u, 3.9, 5), b = s(u, 6.55, 7.5), x = lerp(lerp(-1.6, -0.12, a), 3.35, b); coin.position.set(x, 1.06 - 0.02 * b, 0.1); coin.rotation.z = -(x + 1.6) * 4.245; size(coin, pop(s(u, 3.6, 3.95)) * (1 - s(u, 8.5, 8.75)));
+      rolls.forEach((m) => { m.rotation.y = -(x + 1.6) / 0.1; });
+      const press = on(u, 5.9, 6.5, 0.16), ok = on(u, 6.05, 8, 0.05), near = on(u, 5.2, 7.2, 0.5); hand.position.set(2.1, lerp(3.4, 1.06, near) - 0.32 * press, 1.5); knob.position.y = 0.6 - 0.09 * press; size(hand, near > 0.01 ? 1 : 0);
+      bar.position.y = 1.24 + 1.12 * on(u, 6.2, 7.9, 0.3); size(lamps[0], 1 - ok); size(lamps[1], ok); lamps[0].scale.multiplyScalar(1 + 0.18 * on(u, 4.9, 6, 0.1) * Math.sin(t * 9));
+      bot.blink(t); bot.head.rotation.y = lerp(-0.5, 0.5, Math.max(give * q, a * r)); bot.arms.forEach((m) => { m.rotation.z = m.side * (0.12 + (m.side > 0 ? 1.1 * Math.max(on(u, 0.9, 2.2, 0.3), on(u, 3.6, 4.8, 0.3)) : 0)); });
+    };
+  } },
+
+  // AI-Incident-Triage-Agent: the front tower cries, the robot follows the red cable to the one that is broken and repairs it after a yes
+  triage: { still: 5.3, fov: 23, look: [0, 1.5, 0], yaw: -0.12, build(g) {
+    put(g, box(6.9, 0.2, 3.3, C.ink, 0.1), -0.4, 0.1, -0.05);
+    const X = [-2.7, -0.55, 1.6], Z = [-0.55, -0.55, -0.55], towers = X.map((x, i) => {
+      const w = put(g, group(), x, 0.2, Z[i]); put(w, box(1.25, 2.3, 1.1, [C.lilac, C.sky, C.cobalt][i], 0.16), 0, 1.15, 0);
+      const rows = range(3).map((k) => { const y = 0.5 + k * 0.62; put(w, box(0.95, 0.42, 0.1, C.ink, 0.06), 0, y, 0.56); return [C.mint, C.red].map((c) => put(w, ball(0.085, c, { emissive: c, emissiveIntensity: 0.7 }), -0.3, y, 0.63)).concat(put(w, box(0.42, 0.07, 0.04, C.grey, 0.02), 0.14, y, 0.62)); });
+      return { w, rows };
+    });
+    const bell = put(g, group(), X[0], 2.5, Z[0]); put(bell, cyl(0.34, 0.14, C.ink), 0, 0.07, 0); const dome = put(bell, ball(0.3, C.red, { emissive: 0xe5264a, emissiveIntensity: 0.5 }), 0, 0.24, 0), calm = put(bell, ball(0.3, C.mint), 0, 0.24, 0);
+    const wire = (a, b) => [C.red, C.mint].map((c) => { const m = tube([[a, 2.3, -0.9], [(a + b) / 2, 2.95, -0.9], [b, 2.3, -0.9]], 0.06, c, 40); g.add(m); return m; }), wires = [wire(X[0], X[1]), wire(X[1], X[2])];
+    const bot = robot(C.butter); g.add(bot.g); bot.g.scale.setScalar(0.92); const lamp = put(bot.g, group(), 0.78, 0.62, 0.42); put(lamp, cyl(0.16, 0.1, C.ink), 0, -0.17, 0); put(lamp, cyl(0.13, 0.26, C.butter, 0.13, { emissive: 0xffc21f, emissiveIntensity: 0.9 })); put(lamp, cyl(0.16, 0.08, C.ink), 0, 0.17, 0);
+    const ask = put(g, bubble('OK?', 1.15, 0.74, C.white, { size: 0.38 }), 2.55, 2.95, 0.95), yes = put(g, bubble('Yes', 1.15, 0.74, C.mint, { size: 0.38 }), 2.95, 1.75, 1.3);
+    return (t) => {
+      const u = t % 9.5, well = s(u, 6.9, 7.3) * (1 - s(u, 9.1, 9.4)), cry = 1 - well;
+      const x = [-2.7, -0.55, 1.6].reduce((at, goal, i) => (i ? lerp(at, goal, s(u, 0.5 + i * 1.45, 1.15 + i * 1.45)) : goal), -2.7), back = s(u, 8.3, 9.3);
+      bot.g.position.set(lerp(x, -2.7, back) - 0.05, 0.2 + 0.05 * Math.abs(Math.sin(t * 7)) * (on(u, 1.95, 2.6) + on(u, 3.4, 4.05) + on(u, 8.3, 9.3) > 0.2), 1.05); bot.g.rotation.y = 0.9 * (on(u, 1.85, 2.7, 0.15) + on(u, 3.3, 4.15, 0.15)) - 0.9 * on(u, 8.2, 9.3, 0.15); bot.blink(t); bot.arms[1].rotation.z = 0.35 + 1.2 * on(u, 6.3, 7.1, 0.2); bot.head.rotation.x = -0.14 * on(u, 0.3, 6, 0.2);
+      towers.forEach(({ w, rows }, i) => { const shake = i === 2 ? 0.035 * Math.sin(t * 34) * on(u, 4, 6.8, 0.2) : 0; w.rotation.z = shake; rows.forEach(([ok, bad], k) => { const hurt = cry * (i === 2 || k < 2 - i + (i === 0) ? 1 : 0), pulse = 0.85 + 0.25 * Math.sin(t * 8 + k); size(bad, hurt * pulse); size(ok, 1 - hurt); }); });
+      size(dome, cry); size(calm, well); bell.rotation.z = 0.14 * Math.sin(t * 22) * cry * (1 - s(u, 1.5, 2)); wires.forEach(([bad, ok]) => { bad.visible = well < 0.5; ok.visible = !bad.visible; });
+      size(ask, pop(s(u, 4.5, 4.85)) * (1 - s(u, 6.6, 6.8))); size(yes, pop(s(u, 5.5, 5.85)) * (1 - s(u, 7, 7.2)));
+    };
+  } },
+
+  // Multi-Agent-Deep-Research: one question becomes three errands, a slip without proof is thrown away, the rest becomes a report
+  team: { still: 7.2, fov: 24.5, look: [0.1, 1.4, 0], yaw: -0.08, build(g) {
+    const X = [-2.5, 0, 2.3], tone = [C.coral, C.mint, C.lilac];
+    put(g, box(2.1, 0.85, 1.2, C.ink, 0.14), 0, 0.42, -2.1); const boss = robot(C.cobalt); put(g, boss.g, 0, 0.85, -2.1); boss.g.scale.setScalar(0.95);
+    const crew = X.map((x, i) => { const d = put(g, group(), x, 0, 0); put(d, box(1.7, 0.7, 0.8, C.white, 0.14), 0, 0.35, 0.35); range(3).forEach((k) => { put(d, box(0.62, 0.14, 0.44, [C.cobalt, C.butter, C.coral][(k + i) % 3], 0.04), 0.46, 0.78 + k * 0.145, 0.35).rotation.y = 0.16 * (k - 1); }); const r = robot(tone[i]); put(d, r.g, -0.25, 0.1, -0.5); r.g.scale.setScalar(0.72); return r; });
+    const task = put(g, page(0.7, 0.9, { lines: 4, color: C.butter })), tasks = X.map(() => put(g, page(0.5, 0.62, { lines: 3, color: C.butter }))), slips = X.map(() => put(g, page(0.5, 0.62, { lines: 3, mark: 1 }))), no = put(slips[2], cross(0.42), 0, 0, 0.12);
+    const bin = put(g, mesh(new T.CylinderGeometry(0.44, 0.34, 0.7, 30, 1, true), C.grey, { side: T.DoubleSide }), 3.5, 0.35, 1.3); bin.receiveShadow = false;
+    const report = put(g, page(1.15, 1.5, { lines: 7, mark: 3 }), 0, 0.95, 1.75), seal = put(report, check(0.5), 0.42, -0.5, 0.14); report.rotation.x = -0.12;
+    return (t) => {
+      const u = t % 9; size(task, pop(s(u, 0.2, 0.6)) * (1 - s(u, 1.15, 1.35))); task.position.set(0.95, 2.35, -1.5);
+      tasks.forEach((m, i) => { const k = s(u, 1.2 + i * 0.12, 2 + i * 0.12); m.position.set(lerp(0.95, X[i] - 0.25, k), lerp(2.35, 0.95, k) + 0.9 * arc(k), lerp(-1.5, 0.35, k)); m.rotation.x = -0.9 * k; size(m, s(u, 1.15, 1.3) * (1 - s(u, 3.4, 3.6))); });
+      slips.forEach((m, i) => { const up = s(u, 3.5 + i * 0.1, 4 + i * 0.1), go = s(u, 5 + i * 0.1, 5.8 + i * 0.1), lost = i === 2; m.position.set(lerp(X[i] - 0.25, lost ? 3.5 : 0, go), lerp(1, 2.05, up) * (1 - go) + (lost ? 0.35 : 1.1) * go + 0.5 * arc(go), lerp(0.4, lost ? 1.3 : 1.6, go)); m.rotation.z = lost ? 2.4 * go : 0; size(m, pop(s(u, 3.45, 3.75)) * (1 - s(u, 5.75 + i * 0.1, 5.95 + i * 0.1) * 1)); }); size(no, pop(s(u, 4.3, 4.6)));
+      size(report, pop(s(u, 5.85, 6.35)) * (1 - s(u, 8.5, 8.8))); size(seal, pop(s(u, 6.8, 7.1)));
+      crew.forEach((r, i) => { const busy = on(u, 2.1, 3.5, 0.2); r.head.rotation.x = 0.35 * busy; r.head.rotation.y = busy * 0.3 * Math.sin(t * 3 + i * 2); r.arms.forEach((a) => { a.rotation.z = a.side * (0.15 + 0.5 * on(u, 3.6, 5, 0.2)); }); r.blink(t + i); });
+      boss.blink(t + 1); boss.arms.forEach((a) => { a.rotation.z = a.side * (0.15 + (a.side > 0 ? 1.5 : 0.2) * on(u, 0.3, 1.9, 0.25)); }); boss.head.rotation.y = 0.35 * Math.sin(t * 0.9) * on(u, 2, 8, 0.3);
+    };
+  } },
+
+  // PR-Review-Agent: a suspicion is only a guess; the machine runs the code, and a red lamp makes it a comment
+  review: { still: 6.1, fov: 23, look: [0, 1.5, 0], yaw: -0.12, build(g) {
+    const sheet = put(g, page(1.9, 2.5, { lines: 9, title: false, mark: 5 }), -2.75, 1.45, -0.3); sheet.rotation.y = 0.22; put(g, box(1.6, 0.2, 0.9, C.ink, 0.08), -2.75, 0.1, -0.3);
+    const bug = put(sheet, group(), 0.45, -0.42, 0.16); put(bug, ball(0.17, C.red)).scale.set(1.25, 0.9, 0.7); put(bug, ball(0.1, C.ink), 0.2, 0, 0.02); for (const k of [-0.1, 0, 0.1]) put(bug, box(0.03, 0.42, 0.03, C.ink, 0.01), k, 0, -0.02);
+    const glassy = put(g, group()); const hoop = put(glassy, ring(0.5, 0.07, C.ink)); hoop.castShadow = true; const lens = put(glassy, cyl(0.48, 0.03, glass({ color: 0x8cc4ff, opacity: 0.3 }))); lens.rotation.x = Math.PI / 2; put(glassy, box(0.14, 0.75, 0.14, C.coral, 0.05), 0.48, -0.66, 0).rotation.z = 0.62;
+    const lab = put(g, group(), 0.75, 0, -0.35); put(lab, box(2.1, 1.7, 1.5, C.cobalt, 0.24), 0, 0.85, 0); put(lab, plate('RUN', 1.15, 0.5, C.white, { size: 0.31, d: 0.1 }), 0, 0.62, 0.78); put(lab, box(1.3, 0.14, 0.7, C.ink, 0.05), 0, 1.7, 0.1);
+    const lights = [C.grey, C.red].map((c, i) => put(lab, ball(0.19, c, i ? { emissive: c, emissiveIntensity: 0.7 } : {}), 0.72, 1.24, 0.72)), dots = range(3).map((i) => put(lab, box(0.16, 0.1, 0.06, C.sky, 0.03), -0.72 + i * 0.24, 1.24, 0.76));
+    const guess = put(g, bubble('?', 0.95, 0.74, C.butter, { size: 0.46 })), card = put(g, page(0.62, 0.78, { lines: 3, mark: 1 }));
+    const note = put(g, group(), 2.95, 1.75, 0.1); put(note, slab(1.55, 1.05, C.white, { tail: true, r: 0.24, d: 0.16 })); put(note, face(1.4, 0.95, (x, w, h) => { text('390, not 0', 0.25)(x, w, h * 0.72); x.fillStyle = '#c9c8d8'; x.beginPath(); x.roundRect(w * 0.16, h * 0.62, w * 0.68, 0.1, 0.05); x.fill(); }), 0, 0, 0.12); const proof = put(note, check(0.4), 0.68, 0.5, 0.2);
+    return (t) => {
+      const u = t % 9, look = s(u, 0.2, 2); glassy.position.set(-3.2 + 0.85 * look + 0.12 * Math.sin(t * 2), lerp(2.35, 1.1, look), 0.35); bug.rotation.z = 0.25 * Math.sin(t * 5); bug.position.x = 0.4 + 0.12 * Math.sin(t * 1.3);
+      const fly = s(u, 2.9, 3.7); guess.position.set(lerp(-2.1, -0.9, s(u, 1.9, 2.3)), 2.95, 0.3); size(guess, pop(s(u, 1.9, 2.25)) * (1 - s(u, 2.9, 3.1)));
+      card.position.set(lerp(-0.9, 0.75, fly), lerp(2.75, 1.9, fly) + 0.45 * arc(fly) - 0.75 * s(u, 3.75, 4.2), lerp(0.3, -0.25, fly)); card.rotation.x = 0; size(card, pop(s(u, 2.9, 3.15)) * (1 - s(u, 4.1, 4.3)));
+      const run = on(u, 4.2, 5.4, 0.1); lab.position.y = 0.03 * Math.abs(Math.sin(t * 18)) * run; lab.rotation.z = 0.012 * Math.sin(t * 30) * run; dots.forEach((d, i) => size(d, 0.6 + 0.6 * run * (Math.floor(t * 6) % 3 === i) + 0.4 * (1 - run))); const red = s(u, 5.4, 5.5) * (1 - s(u, 8.3, 8.6)); size(lights[1], red * (1 + 0.12 * Math.sin(t * 8))); size(lights[0], 1 - red);
+      size(note, pop(s(u, 5.65, 6.05)) * (1 - s(u, 8.4, 8.7))); size(proof, pop(s(u, 6.3, 6.6)));
+    };
+  } },
+
+  // Enterprise-Document-Intelligence: every invoice passes the gate that knows the contract; a wrong one is put aside
+  invoices: { still: 6.3, fov: 25, look: [0, 1.42, 0], yaw: -0.12, build(g) {
+    belt(g, 7.4, 0.62, 1.3);
+    put(g, box(0.34, 2.9, 0.4, C.cobalt, 0.12), 0, 1.45, -0.95); put(g, box(0.34, 2.9, 0.4, C.cobalt, 0.12), 0, 1.45, 0.95).visible = false; const top = put(g, box(0.9, 0.5, 2, C.cobalt, 0.16), 0, 2.75, -0.1); put(g, box(0.1, 0.06, 1.5, C.ink, 0.02), 0, 2.48, 0);
+    const beam = put(g, mesh(new T.BoxGeometry(0.06, 1.55, 1.3), new T.MeshStandardMaterial({ color: 0x25bd8d, transparent: true, opacity: 0.35, depthWrite: false })), 0, 1.6, 0), alarm = put(g, mesh(new T.BoxGeometry(0.06, 1.55, 1.3), new T.MeshStandardMaterial({ color: 0xe5264a, transparent: true, opacity: 0.45, depthWrite: false })), 0, 1.6, 0); beam.castShadow = alarm.castShadow = false;
+    const pact = put(g, page(1.1, 1.4, { lines: 6, mark: 3, color: 0xfff3cf }), 1.35, 2.85, -1.05); pact.rotation.y = -0.15; put(pact, ball(0.13, C.coral), 0.35, -0.5, 0.06);
+    const bill = (sum) => { const b = group(), p = put(b, page(1, 1.3, { lines: 5 })); put(p, face(0.9, 0.34, text(sum, 0.26)), 0, -0.42, 0.065); g.add(b); return b; }, bills = [bill('£240'), bill('£910'), bill('£65')], marks = bills.map((b, i) => put(b, i === 1 ? cross(0.5, C.red) : check(0.5), 0.36, 0.45, 0.16));
+    const tray = put(g, group(), 2.45, 0, 1.55); put(tray, box(1.7, 0.16, 1.1, C.red, 0.06), 0, 0.12, 0); for (const z of [-0.52, 0.52]) put(tray, box(1.7, 0.4, 0.08, C.red, 0.03), 0, 0.3, z); put(tray, plate('HOLD', 1.05, 0.34, C.white, { size: 0.24, d: 0.05 }), 0, 0.32, 0.6);
+    return (t) => {
+      const u = t % 9; let bad = 0;
+      bills.forEach((b, i) => { const a = 0.1 + i * 2.5, k = clamp((u - a) / 3.6), x = lerp(-4, 4, k), wrong = i === 1; let y = 1.42, z = 0, out = 0; if (wrong) { out = s(u, 5.15, 6); bad = on(u, 4.35, 5.4, 0.1); } const stop = wrong && u > 4.55 ? 0.35 : x; b.position.set(wrong ? lerp(stop, 2.45, out) : x, lerp(y, 0.62, out) + 0.9 * arc(out), lerp(z, 1.55, out)); b.rotation.set(-1.15 * out, 0.16, 0); size(b, s(k, 0, 0.05) * (wrong ? 1 - s(u, 8.3, 8.6) : 1 - s(k, 0.95, 1))); size(marks[i], pop(s(x, 0.25, 0.6) * (wrong ? s(u, 4.5, 4.8) : 1))); });
+      beam.visible = bad < 0.3; alarm.visible = !beam.visible; beam.scale.y = alarm.scale.y = 0.96 + 0.04 * Math.sin(t * 9); top.position.y = 2.75 + 0.03 * bad * Math.sin(t * 40); pact.position.y = 2.85 + 0.05 * Math.sin(t * 1.4);
     };
   } },
 

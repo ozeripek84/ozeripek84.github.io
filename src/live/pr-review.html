@@ -1,0 +1,26 @@
+      <div class="try__head">
+        <h2>Find the bug before the agent</h2>
+        <p>Every pull request below exists twice: once right, and once with one bug. You see one of the two and nobody tells you which. Click the wrong line, or say that the change is fine. Then see what three reviewers wrote.</p>
+        <div class="try__days" role="group" aria-label="Pull requests to try"></div>
+      </div>
+      <form aria-label="Exam pull requests">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Pull request <select name="pr"></select></label>
+        <p class="sum score" role="status"></p>
+        <div class="actions"><button class="chip" type="button" data-do="fine">This change is fine</button><button class="chip" type="button" data-do="show">Show the answer</button><button class="chip" type="button" data-do="twin">See the other twin</button><button class="chip" type="button" data-do="next">Next pull request</button></div>
+      </form>
+      <figure>
+        <p class="try__says"></p>
+        <p class="promise"></p>
+        <div class="lines lines--code" role="group" aria-label="The changed code. Press a line to say that the bug is there"></div>
+        <p class="measure__title told" role="status"></p>
+        <div class="after" hidden>
+          <div class="lines fix"><p class="lines__file">The right version has here</p><pre></pre></div>
+          <p class="measure__title">The agent that has to prove it</p>
+          <ul class="hunt mine"></ul>
+          <p class="measure__title">The same model without proof</p>
+          <ul class="hunt both"></ul>
+        </div>
+        <p class="measure__title">All 20 pull requests, 40 versions</p>
+        <ul class="bars shares"></ul>
+      </figure>

@@ -9,6 +9,7 @@ from string import Template
 ROOT = Path(__file__).parent
 OWNER = "https://github.com/ozeripek84/"
 FIELDS = {"genai": "GenAI / RAG", "ml": "RAG evaluation", "automation": "AI automation"}
+AGENTIC = ("Agentic AI", "A model alone only talks. Here it gets tools, a plan and a job to finish, and plain code decides what it may do. Each agent was measured against simpler ways to do the same work.")
 GROUPS = {  # the headings of the RAG section
     "trust": ("Answers you can trust", "They quote the page, know the date, keep secrets and stay silent when unsure."),
     "search": ("Finding the right page", "Across languages, across code, and across facts that hang together."),
@@ -113,8 +114,8 @@ def others(p, projects):
 
 def pages():
     projects = json.loads((ROOT / "projects.json").read_text())
-    rag, ml = [p for p in projects if p["group"] != "ml"], [p for p in projects if p["group"] == "ml"]
-    unknown = [p["repo"] for p in projects if p["group"] not in {"ml", *GROUPS} or set(p["fields"]) - set(FIELDS)]
+    rag, ml, agentic = [p for p in projects if p["group"] in GROUPS], [p for p in projects if p["group"] == "ml"], [p for p in projects if p["group"] == "agentic"]
+    unknown = [p["repo"] for p in projects if p["group"] not in {"ml", "agentic", *GROUPS} or set(p["fields"]) - set(FIELDS)]
     if unknown:
         sys.exit(f"unknown group or field: {unknown}")
     version = hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:8]
@@ -122,6 +123,7 @@ def pages():
         version=version, count=len(rag), lost=sum(bool(p.get("lost")) for p in rag), portrait=portrait(),
         models=f'<div class="cards cards--{len(ml)}">\n' + "\n".join(card(p) for p in ml) + "\n    </div>",
         groups="\n".join(group(k, rag) for k in GROUPS),
+        agentic_title=AGENTIC[0], agentic_line=AGENTIC[1], agentic=f'<div class="cards cards--{len(agentic)}">\n' + "\n".join(card(p) for p in agentic) + "\n    </div>",
     )
     page = Template((ROOT / "src/live.html").read_text())
     for p in projects:
@@ -129,7 +131,7 @@ def pages():
             continue
         yield ROOT / "live" / slug(p) / "index.html", page.substitute(
             version=version, slug=slug(p), repo=p["repo"], name=name(p), problem=escape(p["problem"]), group=p["group"], github=OWNER + p["repo"], notebook=notebook(p),
-            kind="model" if p["group"] == "ml" else "RAG", scene=scene(p, "../../", lazy=False), demo=inside.rstrip(),
+            kind={"ml": "model", "agentic": "agent"}.get(p["group"], "RAG"), scene=scene(p, "../../", lazy=False), demo=inside.rstrip(),
             runs=escape(p["runs"]), recorded=f'<div><dt>Recorded earlier</dt><dd>{escape(p["recorded"])}.</dd></div>' if p.get("recorded") else "",
             state='<p class="lost lost--top">In progress: the results are not final</p>' if "wip" in p else "", read="Read the code so far" if "wip" in p else "Read the code and the full results",
             measured=measured(p), tech=escape(", ".join(p["tech"])), more=others(p, projects),

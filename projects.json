@@ -127,7 +127,8 @@
     "note": "Tested once. The 0.38 lies between 0.31 and 0.44, the lead over age and minutes between 0.21 and 0.40. The score is not shown to beat expected goals and assists (+0.07, between −0.01 and 0.14), and the heavy model was not needed: twelve numbers of a box score did as well. It fades where scouts need it: 0.46 for players who stayed, 0.28 for those who changed clubs, and under 23 nothing could be shown (0.10, between −0.07 and 0.27). Those who disappear are not a random group: 37% are no longer in the five leagues, and weighted for that the 0.38 falls to 0.31. Data: StatsBomb and Wyscout. Not affiliated with any club, league or data provider.",
     "why": "Mostly the data. One season is a small sample: even if no player had changed at all, chance would hold the agreement to about 0.45, so 0.38 is not far from what can be reached. Injuries, pay and market value are not in the data, and players who leave the five leagues cannot be followed. A heavier model did not help.",
     "tech": ["LightGBM", "action values", "record linkage", "shrinkage and ranges", "FastAPI"]
-  },  {
+  },
+  {
     "repo": "Wind-Turbine-Early-Fault-ML",
     "notebook": true,
     "scene": "turbine",
@@ -149,7 +150,28 @@
     "why": "Mostly the data. There are only 28 faults to test on, and they range from a damaged gearbox to a missing cap; many of them cannot be seen in any temperature. Three very different methods all stop at half or below. It is not only the data, though: my model had the same readings as the plain limit and did no better, so I would ask for more faults before I ask for a bigger model.",
     "tech": ["LightGBM", "Chronos-3", "SCADA data", "cluster bootstrap", "FastAPI"]
   },
-
+  {
+    "repo": "Customer-Support-Agent",
+    "notebook": true,
+    "scene": "support",
+    "scene_text": "A robot answers a question at once; a coin it sends out stops at a red gate until a hand presses the green button",
+    "problem": "Answers the customers of an invented bicycle shop, looks up their orders and prepares refunds. No money leaves before a person says yes.",
+    "group": "agentic",
+    "headline": {"show": "93%", "text": "of 60 new messages handled right, and nobody harmed; the same model as a free agent got 62% and did harm after 15 of them"},
+    "runs": "the refund rule for every customer, order and day, your yes or no, and the counting over 120 messages",
+    "recorded": "what the four systems wrote, the road the agent took and the money the free agent sent, from the measured runs",
+    "fields": ["genai", "automation"],
+    "measure": "Messages handled fully right, of 60",
+    "bars": [
+      {"label": "Plain RAG, no order access", "value": 31, "of": 60, "show": "31"},
+      {"label": "Free agent, rules in its prompt", "value": 37, "of": 60, "show": "37"},
+      {"label": "Free agent, tools that check", "value": 42, "of": 60, "show": "42"},
+      {"label": "Agent with a fixed map", "value": 56, "of": 60, "show": "56", "mine": true}
+    ],
+    "note": "The free agent was told that a person has to approve a refund. It still sent money without a yes, once 500 pounds because a delivery note said so. In my agent the amount comes from code, the program stops at the approval, and the customer comes from the login. In three repeats with more chance it got 47, 54 and 56 right, never with harm. These are the results of a second exam: the first one showed three faults, and I repaired them.",
+    "model": "All systems use qwen3.5:4b, an open model that runs on a free machine without a graphics card. A larger model would probably make the free agent more careful; that was not measured.",
+    "tech": ["LangGraph", "human approval", "durable state", "tool use", "hybrid search", "FastAPI", "prompt-injection tests"]
+  },
   {
     "repo": "Production-API-RAG",
     "scene": "production",

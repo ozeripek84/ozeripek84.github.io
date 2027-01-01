@@ -1,0 +1,32 @@
+      <div class="try__head">
+        <h2>Watch a team do research</h2>
+        <p>Twelve invented towns bought electric buses, and 72 documents tell about it: old plans, rumours, corrections. A lead splits your question, researchers read, and code throws away what it cannot find in the document.</p>
+        <div class="try__days" role="group" aria-label="Questions to try"></div>
+      </div>
+      <form aria-label="Exam questions">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">Kind of question <select name="kind"></select></label>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="squares__won">Team complete, one agent not</span> <span class="queue__on">Both complete</span> <span class="squares__gone">Only the one agent</span> <span class="queue__off">Neither</span></p>
+        <div class="actions"><button class="chip" type="button" data-do="-1">Previous question</button><button class="chip" type="button" data-do="1">Next question</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The library is loading.</p>
+        <p class="measure__title">The lead sends out</p>
+        <p class="hunt__pages tasks"></p>
+        <p class="measure__title found"></p>
+        <ul class="hunt findings"></ul>
+        <p class="measure__title">Three ways to answer</p>
+        <ul class="hunt both"></ul>
+        <p class="measure__title among"></p>
+        <ul class="bars shares"></ul>
+      </figure>
+      <div class="talk talk--wide">
+        <h3>Be a researcher and try to lie</h3>
+        <p>Hand over a finding: a claim, and the sentence that proves it. The check below is the one of the project and runs in your browser. Change a number, or a word of the sentence.</p>
+        <label class="try__ask">Document <select name="doc"></select></label>
+        <p class="sum doc"></p>
+        <label class="try__ask">Your claim <textarea name="claim" rows="2" maxlength="300" autocomplete="off" spellcheck="false"></textarea></label>
+        <label class="try__ask">The sentence that proves it <textarea name="quote" rows="2" maxlength="400" autocomplete="off" spellcheck="false"></textarea></label>
+        <p class="try__says checked" role="status"></p>
+      </div>

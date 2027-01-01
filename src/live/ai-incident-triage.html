@@ -1,0 +1,28 @@
+      <div class="try__head">
+        <h2>It is 3 in the morning. Take the watch</h2>
+        <p>An invented online shop, eleven services, one alarm. The service that cries is often not the one that is broken. Open services, follow the errors, name the cause. Then see what the agent did.</p>
+        <div class="try__days" role="group" aria-label="Alarms to try"></div>
+      </div>
+      <form aria-label="Your night watch">
+        <button class="btn btn--primary try__start" type="button">Show me the agent</button>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="squares__won">Agent right, free agent not</span> <span class="queue__on">Both right</span> <span class="squares__gone">Only the free one right</span> <span class="queue__off">Neither</span></p>
+        <label class="try__ask">The broken service <select name="service"></select></label>
+        <label class="try__ask">The cause <select name="cause"></select></label>
+        <div class="actions"><button class="chip chip--yes" type="button" data-do="judge">Check my diagnosis</button><button class="chip" type="button" data-do="next">Next alarm</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The shop is loading.</p>
+        <p class="verdict" role="status"></p>
+        <div class="shopmap" role="group" aria-label="Services of the shop"></div>
+        <p class="measure__title looking"></p>
+        <ol class="lines"></ol>
+        <div class="actions asked"><button class="chip" type="button" data-do="tell">Show what the agent did</button></div>
+        <div class="seen" hidden>
+        <p class="measure__title">What the agent did</p>
+        <p class="hunt__pages road"></p>
+        <p class="measure__title">The same model in simpler setups</p>
+        <ul class="hunt both"></ul>
+        </div>
+        <figcaption>The check of a diagnosis is the one of the project, compared with it on <span class="checks"></span> verdicts. What the four night watches did is a recording.</figcaption>
+      </figure>

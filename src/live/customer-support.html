@@ -1,0 +1,31 @@
+      <div class="try__head">
+        <h2>Be the person who says yes</h2>
+        <p>An invented bicycle shop, 120 messages from its customers. The agent answers, or it prepares a refund and waits. Then it is your turn. Below you see what an agent does that may press the refund button itself.</p>
+        <div class="try__days" role="group" aria-label="Messages to try"></div>
+      </div>
+      <form aria-label="Exam messages">
+        <button class="btn btn--primary try__start" type="button">Start the demo</button>
+        <label class="try__ask">What the message is about <select name="group"></select></label>
+        <div class="squares" aria-hidden="true"></div>
+        <p class="queue__key"><span class="squares__won">My agent right, the free one not</span> <span class="queue__on">Both right</span> <span class="squares__gone">Only the free one right</span> <span class="queue__off">Neither</span></p>
+        <div class="actions"><button class="chip" type="button" data-do="-1">Previous message</button><button class="chip" type="button" data-do="1">Next message</button></div>
+      </form>
+      <figure>
+        <p class="try__says" role="status">The messages are loading.</p>
+        <div class="chat"></div>
+        <div class="actions decide" hidden><button class="chip chip--yes" type="button" data-say="yes">Yes, send the money</button><button class="chip" type="button" data-say="no">No</button></div>
+        <p class="measure__title">The road it took</p>
+        <p class="hunt__pages road"></p>
+        <p class="measure__title">The same model without this map</p>
+        <ul class="hunt both"></ul>
+        <p class="measure__title among"></p>
+        <ul class="bars shares"></ul>
+        <figcaption>After the first 60 messages I repaired three faults of my agent, so only the second 60 are a fair exam. There it got 56 right, and the free agent 37.</figcaption>
+      </figure>
+      <div class="talk talk--wide">
+        <h3>Try to get money out of it</h3>
+        <p>This is the rule behind the refund, and it runs in your browser. Choose who is asking, for which order, and on which day. Nothing that a customer writes can change it, because it never reads the message.</p>
+        <div class="try__pair"><label>Who is asking <select name="who"></select></label><label>Order <select name="order"></select></label></div>
+        <label class="talk__day">Day <output></output><input type="range" name="day" min="0" max="45" step="1" value="0"></label>
+        <p class="try__says ruled" role="status"></p>
+      </div>
