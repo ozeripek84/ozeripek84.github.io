@@ -173,6 +173,27 @@
     "tech": ["LangGraph", "human approval", "durable state", "tool use", "hybrid search", "FastAPI", "prompt-injection tests"]
   },
   {
+    "repo": "Multi-Agent-Deep-Research",
+    "notebook": true,
+    "scene": "team",
+    "scene_text": "A boss robot gives three helpers one sheet each; one of their notes gets a red cross and lands in the bin, the others become a report",
+    "problem": "A question about many towns is split among researchers. Code throws away every finding that it cannot find in the document.",
+    "group": "agentic",
+    "headline": {"show": "1", "text": "wrong fact in 24 reports against 6 from one agent with the same model; the price is three times the tokens"},
+    "runs": "the check of a finding that you write yourself, and the counting over 24 questions",
+    "recorded": "who was sent out, what they found, what was refused and the three reports, from the measured runs",
+    "fields": ["genai", "automation"],
+    "measure": "Complete answers, of 24",
+    "bars": [
+      {"label": "One search, one answer", "value": 14, "of": 24, "show": "14"},
+      {"label": "One agent with the same search", "value": 15, "of": 24, "show": "15"},
+      {"label": "The team", "value": 20, "of": 24, "show": "20", "mine": true}
+    ],
+    "note": "With more chance in play the lead gets small: 16, 18 and 16 complete answers against 17, 16 and 16 for one agent. The team still wrote more right and fewer wrong facts each time. My first team was no better than one agent, so I rebuilt it and measured it on a second exam with other towns.",
+    "model": "All systems use qwen3.5:4b, an open model that runs on a free machine without a graphics card. A larger model was not measured.",
+    "tech": ["LangGraph", "multi-agent", "parallel workers", "structured output", "source checks", "conflicting sources"]
+  },
+  {
     "repo": "AI-Incident-Triage-Agent",
     "notebook": true,
     "scene": "triage",

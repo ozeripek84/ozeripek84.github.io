@@ -7,10 +7,10 @@ const LABEL = { team: 'The team', single_agent: 'One agent with the same search'
 const full = (r, i) => r.runs[i][1] === 1, mark = (r) => (full(r, 0) ? (full(r, ONE) ? 'on' : 'won') : full(r, ONE) ? 'gone' : '');
 const of = (test) => rows.find(test) ?? rows[0];
 const TRY = [
-  ['Five towns at once', of((r) => r.q.startsWith('What did the electric bus programmes'))],
-  ['The town is not named', of((r) => r.q.startsWith('In which town did a court case'))],
-  ['Corrected later', of((r) => r.q.startsWith('How many electric buses are in service in Brackmere'))],
-  ['A rumour', of((r) => r.q.startsWith('What did the electric bus programme in Harrowby'))],
+  ['Five towns at once', of((r) => r.q.startsWith('How often are the e-bikes hired on an average day in Birchley'))],
+  ['The town is not named', of((r) => r.q.startsWith('City Spokes runs'))],
+  ['Corrected later', of((r) => r.q.startsWith('How many e-bikes does Cranmoor'))],
+  ['A rumour', of((r) => r.q.startsWith('How much money did Lowbridge'))],
   ['Nobody knows', of((r) => r.kind === 'not known')],
   ['Where the team fails', of((r) => !full(r, 0))],
 ];
@@ -44,8 +44,8 @@ function open() { const [title, what, day, text] = docs[doc.value]; $('.doc').re
 function check() { const why = problem(docs, { claim: claim.value, source: doc.value, quote: quote.value }); $('.checked').textContent = why ? `Refused: ${why}.` : 'Accepted. The writer may use it.'; }
 doc.addEventListener('change', () => { open(); const s = docs[doc.value][3].split(/(?<=\.)\s/).find((x) => /\d/.test(x)) ?? docs[doc.value][3]; claim.value = quote.value = s; check(); });
 for (const e of [claim, quote]) e.addEventListener('input', check);
-const first = Object.entries(docs).find(([, d]) => d[1] === 'correction' && d[0].includes('Brackmere')) ?? Object.entries(docs)[0];
-doc.value = first[0]; quote.value = first[1][3].split(/(?<=\.)\s/).find((x) => x.includes('right number')) ?? ''; claim.value = 'In Brackmere 36 electric buses are in service.'; open(); check();
+const first = Object.entries(docs).find(([, d]) => d[1] === 'erratum' && `${d[0]} ${d[3]}`.includes('Cranmoor')) ?? Object.entries(docs)[0];
+doc.value = first[0]; quote.value = first[1][3].split(/(?<=\.)\s/).find((x) => x.includes('275')) ?? ''; claim.value = 'Cranmoor has 312 e-bikes on the road.'; open(); check();
 
 fill(); show(TRY[1][1]);
 ready(() => { kind.value = ''; fill(); steps(TRY.map(([, r]) => [() => show(r), 4600])); });

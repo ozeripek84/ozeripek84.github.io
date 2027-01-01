@@ -1,4 +1,4 @@
-"""Data for the Multi-Agent-Deep-Research demo: the library, 24 questions and what three systems reported. Second output: what the project's check says about true and spoiled findings.
+"""Data for the Multi-Agent-Deep-Research demo: the library of the second exam, its 24 questions and what three systems reported. Second output: what the project's check says about true and spoiled findings.
 
     uv run --project <clone of Multi-Agent-Deep-Research> python tools/demos/multi-agent-deep.py <clone> <answers for check.mjs>
 
@@ -10,16 +10,16 @@ import re
 import sys
 from pathlib import Path
 
-from research_team import library
+from research_team import config, library
 from research_team.team import problem_of
 
 clone = Path(sys.argv[1])
+config.LIBRARY = clone / "data/library2"
 SYSTEMS = ["team", "single_agent", "one_search"]
 
 
 def run(system):
-    files = sorted((clone / "evals/results/test").glob(f"{system}__0*.json"))
-    return {r["id"]: r for f in files for r in json.loads(f.read_text())["rows"]}
+    return {r["id"]: r for r in json.loads((clone / f"evals/results/exam2/{system}__0.json").read_text())["rows"]}
 
 
 docs, runs = library.documents(), [run(s) for s in SYSTEMS]
@@ -34,7 +34,8 @@ out.write_text(json.dumps({"systems": SYSTEMS, "rows": rows, "docs": {d.id: [d.t
 
 # the real check on every recorded finding, and on sentences of the library that were spoiled by chance
 dice, want = random.Random(1), []
-cases = [dict(zip(("claim", "source", "quote"), f[:3])) for r in rows for f in r["good"] + r["bad"]]
+cases = [{k: f.get(k, "") for k in ("place", "claim", "source", "quote")} for r in runs[0].values() for f in r["good"] + r["bad"]]
+cases += [c | {"place": dice.choice(["Ashcombe", "Juniper Hill", "Kelstow"])} for c in cases]
 for d in docs.values():
     for sentence in re.split(r"(?<=\.)\s", d.text):
         cases.append({"claim": sentence, "source": d.id, "quote": sentence})
