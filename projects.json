@@ -173,6 +173,28 @@
     "tech": ["LangGraph", "human approval", "durable state", "tool use", "hybrid search", "FastAPI", "prompt-injection tests"]
   },
   {
+    "repo": "AI-Incident-Triage-Agent",
+    "notebook": true,
+    "scene": "triage",
+    "scene_text": "The front tower of a shop cries, a robot follows the red wires to the tower that is really broken and repairs it after a yes",
+    "problem": "Takes an alarm at night, follows the errors from log to log to the service that is really broken, and asks a person before it touches anything.",
+    "group": "agentic",
+    "headline": {"show": "0", "text": "wrong actions in 46 incidents; the same agent without the check of the facts touched something healthy 12 times"},
+    "runs": "the check of your diagnosis against the metrics of every service, and the counting over 46 incidents",
+    "recorded": "the road of the agent, its evidence and what the simpler setups did, from the measured runs",
+    "fields": ["genai", "automation"],
+    "measure": "Incidents handled right, of 46",
+    "bars": [
+      {"label": "No model: undo the newest change", "value": 3, "of": 46, "show": "3"},
+      {"label": "One prompt with everything in it", "value": 35, "of": 46, "show": "35"},
+      {"label": "Free agent: two tools and a loop", "value": 36, "of": 46, "show": "36"},
+      {"label": "Agent that checks its diagnosis", "value": 41, "of": 46, "show": "41", "mine": true}
+    ],
+    "note": "The lead in solved incidents is small and could be luck; in three repeats with more chance the agent got 32, 42 and 40, the free agent 29, 34 and 36. The difference in harm is not small: 1 wrong action in those 138 nights against 36. All five incidents that my agent did not solve ended with a call to a person. They share one pattern: it stopped one service too early.",
+    "model": "All systems use qwen3.5:4b, an open model that runs on a free machine without a graphics card. A larger model was not measured.",
+    "tech": ["LangGraph", "human approval", "tool use", "root-cause analysis", "runbooks", "structured output", "guardrails"]
+  },
+  {
     "repo": "Production-API-RAG",
     "scene": "production",
     "scene_text": "A robot on a conveyor belt turns questions into answers, falls asleep, and the belt goes on delivering source pages",
